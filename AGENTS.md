@@ -23,6 +23,10 @@ Edit those files when an agent repeats a mistake. Use `.mdc` only (plain `.md` i
 
 ## Cursor Cloud specific instructions
 
+Standards come from the Cursor playbook plugin (matthummel-pa/ai-dev-standards-playbook). Do not copy those rules into this repo. When a playbook rule and a project rule disagree, follow this file for the text domain, local commands, target size, and deploy.
+
+The Build runs the playbook `cloud-install.sh` (PHP, Composer, WP-CLI), then this repo's `bin/setup-wp.sh`. Node is already on the image.
+
 ### What this repo is
 This repository is only the **theme** (`wp-content/themes/acreline`). WordPress core is not part of the repo — a throwaway local WordPress install is created outside the repo to run/test the theme.
 
