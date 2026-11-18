@@ -266,11 +266,19 @@ function ks_render_support_tab(string $topic = ''): void
 function ks_render_support_topics(string $topic, bool $fetch = true, string $tab = 'support'): void
 {
     $topics = $fetch ? ks_docs_index()['topics'] : ks_docs_saved_topics();
-    $overviewCurrent = ($tab === 'support' && $topic === '') ? ' aria-current="page"' : '';
-    $ticketCurrent = $tab === 'ticket' ? ' aria-current="page"' : '';
     echo '<ul class="cobble-nav-help" role="list">';
-    echo '<li><a class="cobble-nav-support" href="'.esc_url(ks_support_topic_url()).'" data-acreline-topic=""'.$overviewCurrent.'><span class="cobble-nav-label">'.esc_html__('Overview', 'acreline').'</span></a></li>';
-    echo '<li><a class="cobble-nav-support" href="'.esc_url(ks_settings_url('ticket')).'"'.$ticketCurrent.'><span class="cobble-nav-label">'.esc_html__('Create a ticket', 'acreline').'</span></a></li>';
+    printf(
+        '<li><a class="cobble-nav-support" href="%1$s" data-acreline-topic=""%2$s><span class="cobble-nav-label">%3$s</span></a></li>',
+        esc_url(ks_support_topic_url()),
+        ($tab === 'support' && $topic === '') ? ' aria-current="page"' : '',
+        esc_html__('Overview', 'acreline')
+    );
+    printf(
+        '<li><a class="cobble-nav-support" href="%1$s"%2$s><span class="cobble-nav-label">%3$s</span></a></li>',
+        esc_url(ks_settings_url('ticket')),
+        $tab === 'ticket' ? ' aria-current="page"' : '',
+        esc_html__('Create a ticket', 'acreline')
+    );
     echo '</ul>';
     if ($topics === []) {
         if ($fetch && ks_docs_enabled()) {
