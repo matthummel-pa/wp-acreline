@@ -11,9 +11,9 @@ namespace App;
 
 function ks_support_email(): string
 {
-    $email = sanitize_email((string) apply_filters('acreline/support_email', 'hello@matthummel.com'));
+    $email = sanitize_email((string) apply_filters('acreline/support_email', 'matt@matthummel.com'));
 
-    return is_email($email) ? $email : 'hello@matthummel.com';
+    return is_email($email) ? $email : 'matt@matthummel.com';
 }
 
 function ks_support_current_topic(): string

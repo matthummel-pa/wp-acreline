@@ -6,7 +6,7 @@
   <a href="https://github.com/matthummel-pa/wp-acreline/actions/workflows/main.yml"><img src="https://github.com/matthummel-pa/wp-acreline/actions/workflows/main.yml/badge.svg" alt="Build and lint" /></a>
   <a href="https://github.com/matthummel-pa/wp-acreline/actions/workflows/deploy.yml"><img src="https://github.com/matthummel-pa/wp-acreline/actions/workflows/deploy.yml/badge.svg" alt="Theme zip" /></a>
   <a href="https://github.com/matthummel-pa/wp-acreline/releases/tag/theme-latest"><img src="https://img.shields.io/badge/release-theme--latest-1f6b4a" alt="theme-latest release" /></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.5.12-155539" alt="Version 1.5.12" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.5.13-155539" alt="Version 1.5.13" /></a>
   <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.3+" />
   <img src="https://img.shields.io/badge/WordPress-6.6%2B-21759B?logo=wordpress&logoColor=white" alt="WordPress 6.6+" />
   <img src="https://img.shields.io/badge/Sage-11-525DDC" alt="Sage 11" />
