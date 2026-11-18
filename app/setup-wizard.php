@@ -44,7 +44,7 @@ function ks_wizard_current_step(): string
 
 function ks_wizard_url(string $step = ''): string
 {
-    $args = ['page' => KS_WIZARD_PAGE];
+    $args = ['page' => 'acreline-settings', 'tab' => 'setup'];
     if ($step !== '' && in_array($step, ks_wizard_steps(), true)) {
         $args['step'] = $step;
     }
@@ -74,16 +74,6 @@ function ks_wizard_prev_step(string $step): string
     return $steps[$index - 1];
 }
 
-add_action('admin_menu', function (): void {
-    add_theme_page(
-        __('Acreline Setup', 'acreline'),
-        __('Acreline Setup', 'acreline'),
-        'edit_theme_options',
-        KS_WIZARD_PAGE,
-        __NAMESPACE__.'\\ks_render_setup_wizard'
-    );
-});
-
 add_action('after_switch_theme', function (): void {
     if (get_template() !== 'acreline') {
         return;
@@ -111,7 +101,9 @@ add_action('admin_notices', function (): void {
         return;
     }
     $screen = get_current_screen();
-    if ($screen && $screen->id === 'appearance_page_'.KS_WIZARD_PAGE) {
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- hiding the notice on the setup step itself.
+    $onSetup = $screen && $screen->id === 'appearance_page_acreline-settings' && (sanitize_key(wp_unslash((string) ($_GET['tab'] ?? ''))) === 'setup');
+    if ($onSetup) {
         return;
     }
     echo '<div class="notice notice-info is-dismissible"><p>';
@@ -121,7 +113,9 @@ add_action('admin_notices', function (): void {
 });
 
 add_action('admin_enqueue_scripts', function (string $hook): void {
-    if ($hook !== 'appearance_page_'.KS_WIZARD_PAGE) {
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which settings tab is open.
+    $onSetup = $hook === 'appearance_page_acreline-settings' && (sanitize_key(wp_unslash((string) ($_GET['tab'] ?? ''))) === 'setup');
+    if (! $onSetup) {
         return;
     }
     $css = '
@@ -274,9 +268,12 @@ function ks_handle_setup_wizard(): void
     exit;
 }
 
-function ks_render_setup_wizard(): void
+function ks_render_setup_wizard(bool $embedded = false): void
 {
     if (! current_user_can('edit_theme_options')) {
+        if ($embedded) {
+            return;
+        }
         wp_die(esc_html__('You do not have permission to edit theme options.', 'acreline'));
     }
 
@@ -292,9 +289,11 @@ function ks_render_setup_wizard(): void
     ];
     $currentIndex = (int) array_search($step, $steps, true);
 
-    echo '<div class="wrap ks-wizard">';
-    echo '<h1>'.esc_html__('Acreline Setup', 'acreline').'</h1>';
-    echo '<p class="ks-wizard__intro">'.esc_html__('A short wizard to brand your office, pick a color style, and optionally load demo listings. No upsells — everything stays in this theme.', 'acreline').'</p>';
+    echo '<div class="ks-wizard">';
+    if (! $embedded) {
+        echo '<h1>'.esc_html__('Acreline Setup', 'acreline').'</h1>';
+    }
+    echo '<p class="ks-wizard__intro">'.esc_html__('Brand the office, pick a color style, and optionally load demo listings. No upsells. You can leave and come back from Theme Settings.', 'acreline').'</p>';
 
     echo '<ol class="ks-wizard__steps" aria-label="'.esc_attr__('Setup steps', 'acreline').'">';
     foreach ($steps as $index => $key) {
@@ -504,7 +503,7 @@ function ks_wizard_step_finish(): void
     echo '<a class="button button-primary" href="'.esc_url($front).'">'.esc_html__('View site', 'acreline').'</a>';
     echo '<a class="button" href="'.esc_url(wp_nonce_url(admin_url('admin-post.php?action=ks_setup_wizard_restart'), 'ks_setup_wizard_restart')).'">'.esc_html__('Run wizard again', 'acreline').'</a>';
     echo '</div>';
-    echo '<p class="ks-wizard__note">'.esc_html__('Re-open this screen anytime from Appearance → Acreline Setup.', 'acreline').'</p>';
+    echo '<p class="ks-wizard__note">'.esc_html__('Re-open this screen anytime from Appearance → Theme Settings → Office setup.', 'acreline').'</p>';
 }
 
 add_action('admin_post_ks_setup_wizard_restart', function (): void {

@@ -48,7 +48,7 @@ The array passed to `fs_dynamic_init()` stays literal. Do not assign it to a var
 
 ## License menu
 
-When both values are set, Freemius adds the account page under **Appearance** (`themes.php`). That is the license and account screen. The support forum tab is off (`support` => false). Buyer help stays on **Appearance → Acreline Support** and `SUPPORT.md`.
+When both values are set, Freemius adds the account page under **Appearance** (`themes.php`). That is the license and account screen. The support forum tab is off (`support` => false). Buyer help stays on **Appearance → Theme Settings → Support** and `SUPPORT.md`.
 
 ## Updates
 
@@ -102,7 +102,7 @@ This repo cannot create the product. In the Freemius dashboard:
 ## Releasing a version
 
 1. Bump `Version:` in `style.css` and `Stable tag` in `readme.txt` together. Add a short note to `CHANGELOG.md`.
-2. Merge to `main`, then tag: `git tag v1.5.11 && git push origin v1.5.11` (the tag must match `style.css`).
+2. Merge to `main`, then tag: `git tag v1.5.12 && git push origin v1.5.12` (the tag must match `style.css`).
 3. `.github/workflows/release-freemius.yml` builds `dist-theme/acreline.zip` and, on a tag, attaches it to the GitHub Release and uploads it to Freemius as **pending**. Actions → Release (GitHub + Freemius) → Run workflow is a dry run: it builds and checks the zip and does not publish.
 4. In Freemius → **Deployment**, install the pending zip on a staging site, then set the release mode to **Released** (or **Beta**).
 
