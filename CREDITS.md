@@ -6,6 +6,7 @@ Everything in a store zip must be GPL-compatible. This list is the Theme Check /
 
 - Acreline theme code — Matt Hummel — [GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html)
 - Sage 11 / Acorn — Roots Software LLC — [MIT](https://opensource.org/licenses/MIT) (see `LICENSE.md`)
+- [Freemius WordPress SDK](https://github.com/Freemius/wordpress-sdk) — GPL-3.0-only — licensing and updates for the paid theme. Inert until the product id and public key are set. The public key is not a secret. The secret key is not in this repo.
 
 MIT is GPL-compatible. The distributed theme is offered under GPLv2 or later.
 

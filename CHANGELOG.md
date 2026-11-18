@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.11
+
+- **Shop** — Freemius licensing and updates, wired the same way as Cobble & Candle. Product id, public key, and plan ids are empty until they are pasted in, so the theme does not ask for a license yet. Plans match Cobble: 1 site $59.99, 5 sites $99.99, unlimited $199.99, yearly. See `docs/FREEMIUS.md`.
+- **Demo** — Purchase bar plugin (`plugins/acreline-demo-bar`) for https://acreline.matthummel.com/ only. “Get this theme” goes to the existing shop product page. It is not in the buyer zip.
+- **Updates** — Buyer installs that have Freemius configured hide Appearance → Update Theme and the Customizer GitHub token. Author and concept-demo installs still pull `theme-latest`.
+- **Demo banner** — The fiction-only note names sample listings, 555 phones, and `@acreline-concept.test` emails.
+
 ## 1.5.10
 
 - **Fonts** — All 10 Customizer fonts ship with the theme (latin + latin-ext `.woff2`). No requests to Google Fonts: faster first paint, no visitor IPs sent to Google, and in line with WordPress.org theme rules.

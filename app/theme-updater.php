@@ -16,6 +16,20 @@
 namespace App;
 
 /**
+ * GitHub "Update Theme" screen.
+ *
+ * Buyer installs that have Freemius configured update from Freemius instead.
+ * Author and concept-demo installs (empty product id) keep this screen.
+ * Force it back on with the `acreline/show_github_updater` filter.
+ */
+function github_updater_screen_enabled(): bool
+{
+    $freemius = function_exists('acreline_fs') && acreline_fs() !== null;
+
+    return (bool) apply_filters('acreline/show_github_updater', ! $freemius);
+}
+
+/**
  * @return array{owner: string, repo: string, workflow: string, ref: string, tag: string}
  */
 function updater_repo(): array
@@ -152,7 +166,12 @@ function updater_dispatch(): array
         );
     }
 
-    return [false, sprintf(__('GitHub returned %1$d: %2$s', 'acreline'), $code, $msg)];
+    return [false, sprintf(
+        /* translators: 1: HTTP status code. 2: error message from GitHub. */
+        __('GitHub returned %1$d: %2$s', 'acreline'),
+        $code,
+        $msg
+    )];
 }
 
 /**
@@ -214,9 +233,14 @@ function updater_pull(): array
         if ($code !== 200) {
             wp_delete_file($tmp);
 
-            return [false, sprintf(__('GitHub returned %d while downloading the zip. Contents: Read on the token?', 'acreline'), $code)];
+            return [false, sprintf(
+                /* translators: %d: HTTP status code. */
+                __('GitHub returned %d while downloading the zip. Contents: Read on the token?', 'acreline'),
+                $code
+            )];
         }
-        if (file_put_contents($tmp, (string) wp_remote_retrieve_body($res)) === false) {
+        // Temp zip for Theme_Upgrader. Not a write into the theme directory.
+        if (file_put_contents($tmp, (string) wp_remote_retrieve_body($res)) === false) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
             return [false, __('Could not write the downloaded zip to disk.', 'acreline')];
         }
     }
@@ -259,13 +283,18 @@ function updater_pull(): array
     $when = (string) ($release['published_at'] ?? '');
 
     return [true, sprintf(
-        __('Installed theme-latest%s%s. Theme files only — pages, posts, and uploads were not changed.', 'acreline'),
+        /* translators: 1: short commit SHA, or empty. 2: publish time, or empty. */
+        __('Installed theme-latest%1$s%2$s. Theme files only — pages, posts, and uploads were not changed.', 'acreline'),
         $sha !== '' ? ' ('.$sha.')' : '',
         $when !== '' ? ' · '.$when : ''
     )];
 }
 
 add_action('admin_menu', function () {
+    if (! github_updater_screen_enabled()) {
+        return;
+    }
+
     add_theme_page(
         __('Update Theme', 'acreline'),
         __('Update Theme', 'acreline'),
@@ -276,6 +305,10 @@ add_action('admin_menu', function () {
 });
 
 add_action('customize_register', function (\WP_Customize_Manager $wp): void {
+    if (! github_updater_screen_enabled()) {
+        return;
+    }
+
     $wp->add_section('ks_github', [
         'title' => __('GitHub', 'acreline'),
         'description' => __('Token used by Appearance → Update Theme to download the built zip from GitHub.', 'acreline'),
@@ -301,7 +334,11 @@ function render_theme_updater_page(): void
 
     $notice = null;
 
-    if ('POST' === ($_SERVER['REQUEST_METHOD'] ?? '')) {
+    $requestMethod = isset($_SERVER['REQUEST_METHOD'])
+        ? sanitize_text_field(wp_unslash((string) $_SERVER['REQUEST_METHOD']))
+        : '';
+
+    if ($requestMethod === 'POST') {
         if (isset($_POST['ks_updater_save_nonce'])) {
             check_admin_referer('ks_theme_token', 'ks_updater_save_nonce');
             $incoming = sanitize_text_field(wp_unslash((string) ($_POST['ks_gh_token'] ?? '')));
@@ -340,14 +377,14 @@ function render_theme_updater_page(): void
 
     if ($release && $asset) {
         $when = ! empty($release['published_at'])
-            ? esc_html(human_time_diff(strtotime((string) $release['published_at'])).' '.__('ago', 'acreline'))
+            ? human_time_diff(strtotime((string) $release['published_at'])).' '.__('ago', 'acreline')
             : '';
         $size = size_format((int) ($asset['size'] ?? 0));
         printf(
             '<div class="notice notice-info inline"><p>%1$s <span class="description">%2$s · %3$s</span> — <a href="%4$s" target="_blank" rel="noopener">%5$s</a></p></div>',
             esc_html__('Latest GitHub zip is ready.', 'acreline'),
             esc_html($size ?: ''),
-            $when,
+            esc_html($when),
             esc_url((string) ($release['html_url'] ?? '')),
             esc_html__('view release', 'acreline')
         );
@@ -361,17 +398,21 @@ function render_theme_updater_page(): void
             $label = esc_html__('✓ Last GitHub build succeeded.', 'acreline');
             $cls = 'notice-success';
         } else {
-            $label = esc_html(sprintf(__('Last GitHub build: %s.', 'acreline'), $run['conclusion'] ?: 'unknown'));
+            $label = esc_html(sprintf(
+                /* translators: %s: GitHub Actions conclusion, such as failure. */
+                __('Last GitHub build: %s.', 'acreline'),
+                $run['conclusion'] ?: 'unknown'
+            ));
             $cls = 'notice-error';
         }
         $when = $run['created_at'] ? esc_html(human_time_diff(strtotime($run['created_at'])).' '.__('ago', 'acreline')) : '';
         printf(
             '<div class="notice %1$s inline"><p>%2$s <span class="description">#%3$d · %4$s · %5$s</span> — <a href="%6$s" target="_blank" rel="noopener">%7$s</a></p></div>',
             esc_attr($cls),
-            $label,
+            esc_html($label),
             (int) $run['number'],
             esc_html($run['event']),
-            $when,
+            esc_html($when),
             esc_url($run['html_url']),
             esc_html__('view run on GitHub', 'acreline')
         );
@@ -417,6 +458,7 @@ function render_theme_updater_page(): void
         printf(
             '<p class="description">%s</p>',
             esc_html(sprintf(
+                /* translators: 1: owner/repo. 2: git branch. */
                 __('Runs %1$s@%2$s. When it finishes, come back and install the zip.', 'acreline'),
                 $r['owner'].'/'.$r['repo'],
                 $r['ref']

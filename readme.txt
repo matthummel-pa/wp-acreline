@@ -3,7 +3,7 @@ Contributors: matthummel
 Requires at least: 6.6
 Tested up to: 7.0.1
 Requires PHP: 8.3
-Stable tag: 1.5.10
+Stable tag: 1.5.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, custom-colors, custom-logo, custom-menu, featured-images, footer-widgets, theme-options, threaded-comments, translation-ready
@@ -110,9 +110,15 @@ Link to the Book a showing page with `?listing_id=123` (the listing post ID). Do
 
 No. Sample inventory is concept data. There is no IDX/RETS feed.
 
-= How do I update from GitHub? =
+= How do I update the theme? =
 
-Appearance → Update Theme. Fine-grained PAT: Contents: Read. Add Actions: Read and write only to trigger rebuilds. Repo: matthummel-pa/wp-acreline.
+Shop installs with a Freemius license update from wp-admin (Dashboard → Updates, or the account screen under Appearance). You do not need a GitHub token. An expired license stops updates and support. The theme keeps working.
+
+Author and concept-demo installs, before a product id is set, use Appearance → Update Theme. Fine-grained PAT: Contents: Read. Add Actions: Read and write only to trigger rebuilds. Repo: matthummel-pa/wp-acreline. See docs/FREEMIUS.md.
+
+= Where is the license screen? =
+
+Appearance, after the product id and public key are set in the theme. Until then there is no license menu and the theme runs in full. The public key is not a secret. Do not paste the secret key into the theme.
 
 == Screenshots ==
 
@@ -141,6 +147,12 @@ Original house mark and horizontal lockup (not NAR / HUD / MLS artwork):
 Upload your office logo under Customize → Site Identity. Colors: Forest sample ink #141210, paper #f5f4f1, accent #1f6b4a. Footer “Equal Housing Opportunity (concept)” is sample copy — use official artwork on a licensed office. See docs/marketplace/branding.html (Documentation/branding.html in the seller pack).
 
 == Changelog ==
+
+= 1.5.11 =
+* Own-site licensing and updates can run through Freemius, same pattern as Cobble & Candle. Product id, public key, and plan ids stay empty until pasted in. Plans: 1 site $59.99, 5 sites $99.99, unlimited $199.99, yearly.
+* Demo purchase bar (color styles and Get this theme) is a separate plugin for https://acreline.matthummel.com/ and is not in the buyer zip.
+* Buyer installs that have Freemius configured hide the GitHub token screen. Author installs still use Appearance → Update Theme.
+* Concept demo banner reads as a fiction-only note (sample listings, 555 phones, concept emails).
 
 = 1.5.10 =
 * Fonts are bundled with the theme. All 10 Customizer fonts load from the theme folder; no requests to Google Fonts.
@@ -343,6 +355,7 @@ GitHub: README.md, SUPPORT.md, docs/marketplace/. Product landing: https://matth
 * Outfit, Google Fonts, SIL OFL
 * Lato, Google Fonts, SIL OFL
 * Sage / Acorn, Roots, MIT, https://roots.io/sage/
+* Freemius WordPress SDK, GPL-3.0-only, https://github.com/Freemius/wordpress-sdk — licensing and updates; inert until the product id and public key are set. No secret key is bundled.
 * Acreline house mark and lockup SVG, Matt Hummel, GPLv2 or later
 * Theme placeholders and SVG marks, Matt Hummel, GPLv2 or later
 * Unsplash photographs used as hotlinked concept images only — not bundled in the theme zip

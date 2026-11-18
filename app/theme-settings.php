@@ -413,12 +413,21 @@ function ks_sync_hero_settings_from_theme_mods(): void
 
 add_action('admin_menu', function () {
     add_theme_page(
-        __('Acreline Settings', 'acreline'),
-        __('Acreline Settings', 'acreline'),
+        __('Theme Settings', 'acreline'),
+        __('Theme Settings', 'acreline'),
         'manage_options',
         'acreline-settings',
         __NAMESPACE__.'\\render_settings_page'
     );
+});
+
+add_filter('admin_body_class', function (string $classes): string {
+    $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+    if ($screen && $screen->id === 'appearance_page_acreline-settings') {
+        $classes .= ' cobble-admin-page';
+    }
+
+    return $classes;
 });
 
 // ─── Inline CSS + JS for settings page ───────────────────────────────────────
@@ -439,13 +448,15 @@ add_action('admin_post_ks_save_settings', function () {
     }
     check_admin_referer('ks_settings_save');
 
-    $raw = isset($_POST['ks']) && is_array($_POST['ks']) ? $_POST['ks'] : [];
+    $raw = isset($_POST['ks']) && is_array($_POST['ks'])
+        ? wp_unslash($_POST['ks']) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each field is sanitized by type in the loop below.
+        : [];
     $defaults = ks_default_settings();
     $existing = get_option(KS_SETTINGS_OPTION, []);
     if (! is_array($existing)) {
         $existing = [];
     }
-    $tab = isset($_POST['ks_active_tab']) ? sanitize_key((string) $_POST['ks_active_tab']) : 'listings';
+    $tab = isset($_POST['ks_active_tab']) ? sanitize_key(wp_unslash((string) $_POST['ks_active_tab'])) : 'general';
     $tabKeys = ks_settings_tab_keys()[$tab] ?? [];
     $clean = [];
 
@@ -480,12 +491,22 @@ add_action('admin_post_ks_save_settings', function () {
     }
 
     update_option(KS_SETTINGS_OPTION, $clean);
+    if (in_array($tab, ['general', 'labels'], true)) {
+        $done = get_option('acreline_setup_done', []);
+        $done = is_array($done) ? $done : [];
+        if (! in_array($tab, $done, true)) {
+            $done[] = $tab;
+            update_option('acreline_setup_done', $done);
+        }
+    }
     ks_sync_hero_theme_mods($clean);
     if ($tab === 'general') {
         ks_sync_color_theme_mods($clean);
     }
     if ($tab === 'compliance') {
-        $modRaw = isset($_POST['ks_mod']) && is_array($_POST['ks_mod']) ? $_POST['ks_mod'] : [];
+        $modRaw = isset($_POST['ks_mod']) && is_array($_POST['ks_mod'])
+            ? wp_unslash($_POST['ks_mod']) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Compliance::saveFromPost sanitizes each key.
+            : [];
         Compliance::saveFromPost($modRaw);
     }
 
@@ -503,72 +524,201 @@ add_action('customize_save_after', function () {
 
 // ─── Render ───────────────────────────────────────────────────────────────────
 
+/**
+ * Tabs, in Cobble's two groups. Support sits under those groups and is not a setup step.
+ *
+ * @return array<string, array{0: string, 1: array<string, string>}>
+ */
+function ks_settings_groups(): array
+{
+    return [
+        'setup' => [
+            __('Set up your site', 'acreline'),
+            [
+                'general' => __('General', 'acreline'),
+                'labels' => __('Labels', 'acreline'),
+            ],
+        ],
+        'features' => [
+            __('Features', 'acreline'),
+            [
+                'listings' => __('Listings', 'acreline'),
+                'agents' => __('Agents', 'acreline'),
+                'bookings' => __('Bookings', 'acreline'),
+                'market' => __('Market', 'acreline'),
+                'compliance' => __('Compliance', 'acreline'),
+            ],
+        ],
+    ];
+}
+
+/**
+ * @return list<string>
+ */
+function ks_setup_done(): array
+{
+    $done = get_option('acreline_setup_done', []);
+
+    return is_array($done) ? array_values(array_intersect($done, ['general', 'labels'])) : [];
+}
+
+function ks_settings_url(string $tab = ''): string
+{
+    $url = admin_url('themes.php?page=acreline-settings');
+
+    return $tab === '' ? $url : add_query_arg('tab', $tab, $url);
+}
+
+function ks_settings_crest(): string
+{
+    $name = wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES);
+    $mono = $name !== '' ? mb_strtoupper(mb_substr($name, 0, 1)) : 'A';
+
+    return '<svg class="cobble-crest" viewBox="0 0 80 80" width="52" height="52" aria-hidden="true" focusable="false">'
+        .'<circle cx="40" cy="40" r="38" fill="none" stroke="currentColor" stroke-width="1.5"/>'
+        .'<circle cx="40" cy="40" r="32" fill="none" stroke="currentColor" stroke-width=".75" stroke-dasharray="2 3"/>'
+        .'<text x="40" y="51" text-anchor="middle" font-size="32" fill="currentColor" class="cobble-crest-m">'.esc_html($mono).'</text>'
+        .'</svg>';
+}
+
+/**
+ * @param  array<string, string>  $labels
+ */
+function ks_render_settings_nav(string $activeTab, array $labels): void
+{
+    $done = ks_setup_done();
+    $total = 2;
+    $finished = count($done);
+    ?>
+    <nav class="cobble-nav" aria-label="<?php esc_attr_e('Theme settings', 'acreline'); ?>">
+      <div class="cobble-nav-progress">
+        <p class="cobble-nav-progress-text" id="acreline-nav-progress-text">
+          <?php
+            echo esc_html(sprintf(
+                /* translators: 1: steps finished, 2: number of steps. */
+                __('%1$d of %2$d setup steps done', 'acreline'),
+                $finished,
+                $total
+            ));
+    ?>
+        </p>
+        <progress class="cobble-meter" max="<?php echo esc_attr((string) $total); ?>" value="<?php echo esc_attr((string) $finished); ?>" aria-labelledby="acreline-nav-progress-text"></progress>
+      </div>
+      <?php foreach (ks_settings_groups() as $groupKey => $group) { ?>
+        <?php
+        [$groupLabel, $steps] = $group;
+          $open = array_key_exists($activeTab, $steps);
+          $n = 0;
+          ?>
+        <details class="cobble-nav-group" id="acreline-nav-<?php echo esc_attr($groupKey); ?>"<?php echo $open ? ' open' : ''; ?>>
+          <summary>
+            <span class="cobble-nav-group-title"><?php echo esc_html($groupLabel); ?></span>
+            <?php if ($open) { ?>
+              <span class="cobble-nav-here"><span class="screen-reader-text"><?php esc_html_e('Open now:', 'acreline'); ?> </span><?php echo esc_html($labels[$activeTab]); ?></span>
+            <?php } ?>
+          </summary>
+          <ol class="cobble-nav-steps" role="list">
+            <?php foreach ($steps as $key => $label) { ?>
+              <?php
+                $n++;
+                $isStep = $groupKey === 'setup';
+                $isDone = $isStep && in_array($key, $done, true);
+                $mark = $isDone ? '&#10003;' : ($isStep ? esc_html((string) $n) : '&#8226;');
+                ?>
+              <li class="<?php echo esc_attr(trim(($isDone ? 'is-done ' : '').($key === $activeTab ? 'is-current' : ''))); ?>">
+                <a href="<?php echo esc_url(ks_settings_url($key)); ?>"<?php echo $key === $activeTab ? ' aria-current="step"' : ''; ?>>
+                  <span class="cobble-nav-num" aria-hidden="true"><?php echo $mark; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed entity or an escaped number.?></span>
+                  <span class="cobble-nav-label"><?php echo esc_html($label); ?></span>
+                  <?php if ($isDone) { ?>
+                    <span class="screen-reader-text"><?php esc_html_e('(done)', 'acreline'); ?></span>
+                  <?php } ?>
+                </a>
+              </li>
+            <?php } ?>
+          </ol>
+        </details>
+      <?php } ?>
+      <details class="cobble-nav-group" id="acreline-nav-help"<?php echo $activeTab === 'support' ? ' open' : ''; ?>>
+        <summary>
+          <span class="cobble-nav-group-title"><?php esc_html_e('Support', 'acreline'); ?></span>
+        </summary>
+        <ul class="cobble-nav-help" role="list">
+          <li>
+            <a class="cobble-nav-support" href="<?php echo esc_url(ks_settings_url('support')); ?>"<?php echo $activeTab === 'support' ? ' aria-current="page"' : ''; ?>>
+              <span class="cobble-nav-label"><?php esc_html_e('Guides', 'acreline'); ?></span>
+            </a>
+          </li>
+        </ul>
+      </details>
+    </nav>
+    <?php
+}
+
 function render_settings_page(): void
 {
     if (! current_user_can('manage_options')) {
         return;
     }
 
+    // phpcs:disable WordPress.Security.NonceVerification.Recommended -- tab and saved flag are navigation, not a form submit.
     $saved = isset($_GET['ks_saved']);
-    $activeTab = sanitize_key((string) ($_GET['tab'] ?? 'listings'));
-    $validTabs = ['labels', 'listings', 'agents', 'bookings', 'market', 'compliance', 'general'];
-    if (! in_array($activeTab, $validTabs, true)) {
-        $activeTab = 'listings';
+    $activeTab = sanitize_key(wp_unslash((string) ($_GET['tab'] ?? 'general')));
+    // phpcs:enable WordPress.Security.NonceVerification.Recommended
+    $labels = [];
+    foreach (ks_settings_groups() as $group) {
+        $labels += $group[1];
+    }
+    $labels['support'] = __('Guides', 'acreline');
+    if (! array_key_exists($activeTab, $labels)) {
+        $activeTab = 'general';
     }
 
-    $tabs = [
-        'listings' => ['icon' => '🏡', 'label' => __('Listings', 'acreline')],
-        'agents' => ['icon' => '👤', 'label' => __('Agents', 'acreline')],
-        'bookings' => ['icon' => '📅', 'label' => __('Bookings', 'acreline')],
-        'market' => ['icon' => '📊', 'label' => __('Market', 'acreline')],
-        'compliance' => ['icon' => '⚖️', 'label' => __('Compliance', 'acreline')],
-        'labels' => ['icon' => '✏️', 'label' => __('Labels', 'acreline')],
-        'general' => ['icon' => '⚙️', 'label' => __('General', 'acreline')],
-    ];
-
-    $supportUrl = admin_url('themes.php?page=acreline-support');
-    $themeVer = wp_get_theme()->get('Version');
+    $scheme = ColorSchemes::all()[ColorSchemes::currentKey()];
+    $style = sprintf(
+        '--acre-accent:%1$s;--acre-paper:%2$s;--acre-ink:%3$s;--cobble-ink:%3$s;--cobble-ink-2:%3$s;--cobble-cream:%2$s;--cobble-muted:color-mix(in srgb, %2$s 70%%, %3$s);--cobble-gold:%1$s;--cobble-gold-dark:color-mix(in srgb, %1$s 72%%, #000);--cobble-paper:%2$s;--cobble-line:color-mix(in srgb, %3$s 14%%, %2$s);--cobble-display:Georgia,"Iowan Old Style",Palatino,serif;',
+        $scheme['accent'],
+        $scheme['paper'],
+        $scheme['ink']
+    );
     ?>
-    <div class="ks-page">
-
-      <!-- Header -->
-      <div class="ks-header">
-        <div class="ks-header-brand">
-          <span class="ks-logo-mark" aria-hidden="true">A</span>
+    <div class="wrap cobble-admin" style="<?php echo esc_attr($style); ?>">
+      <header class="cobble-hero">
+        <div class="cobble-hero-brand">
+          <?php echo ks_settings_crest(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG is built here; the monogram is escaped.?>
           <div>
-            <h1 class="ks-header-title"><?php esc_html_e('Acreline Settings', 'acreline'); ?></h1>
-            <p class="ks-header-sub"><?php echo esc_html(sprintf(__('Theme version %s', 'acreline'), $themeVer)); ?></p>
+            <p class="cobble-hero-kicker"><?php esc_html_e('Acreline', 'acreline'); ?></p>
+            <h1 class="cobble-hero-title"><?php esc_html_e('Theme Settings', 'acreline'); ?></h1>
+            <p class="cobble-hero-intro"><?php esc_html_e('Set up the office, then turn listing, agent, and showing sections on or off. You can change any of this later. Nothing already published is deleted.', 'acreline'); ?></p>
           </div>
         </div>
-        <a href="<?php echo esc_url($supportUrl); ?>" class="ks-header-support-link">
-          <?php esc_html_e('Getting started &amp; support →', 'acreline'); ?>
-        </a>
-      </div>
+      </header>
+      <hr class="wp-header-end">
 
       <?php if ($saved) { ?>
-      <div class="ks-saved-toast" id="ksSavedToast" role="status">
-        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-        <?php esc_html_e('Settings saved', 'acreline'); ?>
-      </div>
+      <div class="notice notice-success inline" id="ksSavedToast" role="status"><p><?php esc_html_e('Saved.', 'acreline'); ?></p></div>
       <?php } ?>
 
-      <!-- Tab nav -->
-      <nav class="ks-tabs" aria-label="<?php esc_attr_e('Settings sections', 'acreline'); ?>">
-        <?php foreach ($tabs as $slug => $tab) { ?>
-          <a href="<?php echo esc_url(add_query_arg(['page' => 'acreline-settings', 'tab' => $slug], admin_url('themes.php'))); ?>"
-             class="ks-tab<?php echo $activeTab === $slug ? ' is-active' : ''; ?>"
-             aria-current="<?php echo $activeTab === $slug ? 'page' : 'false'; ?>">
-            <span class="ks-tab-icon" aria-hidden="true"><?php echo $tab['icon']; ?></span>
-            <?php echo esc_html($tab['label']); ?>
-          </a>
-        <?php } ?>
-      </nav>
+      <div class="cobble-shell">
+      <?php ks_render_settings_nav($activeTab, $labels); ?>
+      <div class="cobble-main">
 
-      <!-- Settings form -->
+      <?php if ($activeTab === 'support') { ?>
+        <section class="cobble-card cobble-support">
+          <h2 class="cobble-support-title"><?php esc_html_e('Guides', 'acreline'); ?></h2>
+          <p class="cobble-docs-lede"><?php esc_html_e('How to install the theme, edit listings, and get help. The concept demo uses sample fiction only.', 'acreline'); ?></p>
+          <ul class="cobble-docs-list">
+            <li><a href="https://github.com/matthummel-pa/wp-acreline-docs"><?php esc_html_e('Owner guides', 'acreline'); ?></a></li>
+            <li><a href="<?php echo esc_url(admin_url('themes.php?page=acreline-support')); ?>"><?php esc_html_e('Getting started in wp-admin', 'acreline'); ?></a></li>
+            <li><a href="https://acreline.matthummel.com/"><?php esc_html_e('Concept demo', 'acreline'); ?></a></li>
+          </ul>
+        </section>
+      <?php } else { ?>
+
       <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" class="ks-form" id="ksSettingsForm">
         <?php wp_nonce_field('ks_settings_save'); ?>
         <input type="hidden" name="action" value="ks_save_settings">
         <input type="hidden" name="ks_active_tab" value="<?php echo esc_attr($activeTab); ?>">
+        <section class="cobble-card">
 
         <!-- ── LISTINGS ── -->
         <?php if ($activeTab === 'listings') { ?>
@@ -950,16 +1100,17 @@ function render_settings_page(): void
         </div>
         <?php } ?>
 
-        <!-- Sticky save bar -->
-        <div class="ks-save-bar">
+        <p class="cobble-actions">
           <span class="ks-save-status" id="ksSaveStatus"></span>
-          <button type="submit" class="ks-save-btn">
-            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17 3H5a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2V5l-2-2zm-5 14a3 3 0 110-6 3 3 0 010 6zm3-10H5V5h10v2z"/></svg>
-            <?php esc_html_e('Save settings', 'acreline'); ?>
+          <button type="submit" class="button button-primary">
+            <?php esc_html_e('Save', 'acreline'); ?>
           </button>
-        </div>
-
+        </p>
+        </section>
       </form>
+      <?php } ?>
+      </div>
+      </div>
     </div>
     <?php
 }
@@ -969,85 +1120,96 @@ function render_settings_page(): void
 function ks_settings_css(): string
 {
     return '
-/* ── Acreline Settings page ─────────────────────────────────────────────── */
-#wpwrap { background: #f0f0f1; }
-
-.ks-page {
-  max-width: 900px;
-  margin: 20px auto 100px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+/* Theme Settings uses Cobble’s shell. Colors come from the active Acreline palette. */
+.cobble-admin { --cobble-display: Georgia, "Iowan Old Style", Palatino, serif; }
+.cobble-hero {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 18px 32px; margin: 16px 0 20px; padding: 26px 30px 22px;
+  color: var(--cobble-cream);
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--acre-accent) 28%, transparent), transparent 55%),
+    linear-gradient(180deg, var(--cobble-ink-2), var(--cobble-ink));
+  border-radius: 10px; border-bottom: 3px solid var(--acre-accent);
+  box-shadow: 0 10px 30px -18px rgba(20, 18, 16, 0.7);
 }
-
-/* Header */
-.ks-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #155539;
-  border-radius: 12px 12px 0 0;
-  padding: 20px 28px;
-  gap: 16px;
-  flex-wrap: wrap;
+.cobble-hero-brand { display: flex; align-items: center; gap: 18px; }
+.cobble-crest { flex: none; color: var(--acre-accent); }
+.cobble-crest-m { font-family: var(--cobble-display); }
+.cobble-hero-kicker {
+  margin: 0 0 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--acre-accent);
 }
-.ks-header-brand { display: flex; align-items: center; gap: 14px; }
-.ks-logo-mark {
-  width: 40px; height: 40px;
-  background: #fff;
-  color: #155539;
-  font-weight: 900;
-  font-size: 1.2rem;
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
+.cobble-admin .cobble-hero-title {
+  margin: 0; padding: 0; font-family: var(--cobble-display); font-size: 30px; font-weight: 400;
+  line-height: 1.15; color: var(--cobble-cream);
 }
-.ks-header-title {
-  color: #fff; font-size: 1.2rem; font-weight: 700;
-  margin: 0; padding: 0; line-height: 1.2;
+.cobble-hero-intro { margin: 6px 0 0; max-width: 62ch; color: var(--cobble-muted); font-size: 14px; }
+.cobble-admin .cobble-shell { display: grid; grid-template-columns: 252px minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 18px; }
+.cobble-admin .cobble-main { min-width: 0; }
+.cobble-admin .cobble-main > .cobble-card { margin-top: 0; }
+.cobble-nav {
+  position: sticky; top: 48px; max-height: calc(100vh - 64px); overflow-y: auto;
+  padding: 14px 12px 16px; background: #fff; border: 1px solid var(--cobble-line); border-radius: 12px;
 }
-.ks-header-sub { color: rgba(255,255,255,.65); font-size: .8rem; margin: 2px 0 0; }
-.ks-header-support-link {
-  color: rgba(255,255,255,.8); font-size: .82rem;
-  text-decoration: none; white-space: nowrap;
-  border: 1px solid rgba(255,255,255,.3);
-  padding: 6px 14px; border-radius: 20px;
-  transition: background .15s, color .15s;
+.cobble-nav ol, .cobble-nav ul { margin: 0; padding: 0; list-style: none; }
+.cobble-nav-progress { padding: 0 6px 12px; margin-bottom: 4px; border-bottom: 1px solid var(--cobble-line); }
+.cobble-nav-progress-text { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: #50575e; }
+.cobble-meter { display: block; width: 100%; height: 8px; border: 0; border-radius: 99px; background: var(--cobble-line); overflow: hidden; -webkit-appearance: none; appearance: none; }
+.cobble-meter::-webkit-progress-bar { background: var(--cobble-line); }
+.cobble-meter::-webkit-progress-value { background: var(--cobble-gold-dark); border-radius: 99px; }
+.cobble-meter::-moz-progress-bar { background: var(--cobble-gold-dark); border-radius: 99px; }
+.cobble-nav-group { margin-top: 8px; border-top: 1px solid var(--cobble-line); padding-top: 6px; }
+.cobble-nav-group > summary {
+  display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 8px;
+  border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; list-style: none;
 }
-.ks-header-support-link:hover { background: rgba(255,255,255,.15); color: #fff; }
-
-/* Saved toast */
-.ks-saved-toast {
-  display: flex; align-items: center; gap: 8px;
-  background: #dcfce7; color: #166534;
-  border: 1px solid #bbf7d0; border-radius: 8px;
-  padding: 12px 18px; margin: 12px 0 0;
-  font-size: .875rem; font-weight: 600;
-  animation: ksToastIn .3s ease;
+.cobble-nav-group > summary::-webkit-details-marker { display: none; }
+.cobble-nav-group > summary::after {
+  content: ""; flex: none; width: 7px; height: 7px; margin: 0 4px 3px 2px;
+  border-right: 2px solid #50575e; border-bottom: 2px solid #50575e; transform: rotate(45deg);
 }
-.ks-saved-toast svg { width: 18px; height: 18px; flex-shrink: 0; }
-@keyframes ksToastIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
-
-/* Tabs */
-.ks-tabs {
-  display: flex;
-  background: #fff;
-  border-bottom: 1px solid #e0e0e0;
-  overflow-x: auto;
-  gap: 0;
-  scrollbar-width: none;
+.cobble-nav-group[open] > summary::after { transform: rotate(-135deg); margin-bottom: -2px; }
+.cobble-nav-group > summary:hover { background: var(--cobble-paper); }
+.cobble-nav-group > summary:focus-visible { outline: 2px solid var(--cobble-gold-dark); outline-offset: 1px; }
+.cobble-nav-group-title { flex: none; }
+.cobble-nav-here { flex: 1 1 auto; min-width: 0; margin-left: auto; text-align: right; font-size: 12px; font-weight: 400; color: #50575e; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cobble-nav-group[open] .cobble-nav-here { visibility: hidden; }
+.cobble-nav-steps a, .cobble-nav-support {
+  display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 6px 8px;
+  border-radius: 8px; color: #1d2327; font-size: 13px; text-decoration: none;
 }
-.ks-tabs::-webkit-scrollbar { display: none; }
-.ks-tab {
-  display: flex; align-items: center; gap: 6px;
-  padding: 14px 20px;
-  font-size: .875rem; font-weight: 600;
-  color: #666; text-decoration: none;
-  border-bottom: 3px solid transparent;
-  white-space: nowrap; transition: color .15s, border-color .15s;
-  margin-bottom: -1px;
+.cobble-nav a:hover { background: var(--cobble-paper); }
+.cobble-nav a:focus-visible { outline: 2px solid var(--cobble-gold-dark); outline-offset: 1px; }
+.cobble-nav a[aria-current] { background: var(--cobble-ink); color: var(--cobble-cream); }
+.cobble-nav-num {
+  flex: none; display: grid; place-items: center; width: 22px; height: 22px;
+  border: 1px solid var(--cobble-line); border-radius: 50%; background: #fff; color: #50575e; font-size: 11px; font-weight: 600;
 }
-.ks-tab:hover { color: #155539; }
-.ks-tab.is-active { color: #155539; border-bottom-color: #155539; }
-.ks-tab-icon { font-size: 1rem; line-height: 1; }
+.cobble-nav li.is-done > a .cobble-nav-num { background: var(--cobble-gold-dark); border-color: var(--cobble-gold-dark); color: #fff; }
+.cobble-nav a[aria-current] .cobble-nav-num { background: var(--cobble-cream); border-color: var(--cobble-cream); color: var(--cobble-ink); }
+.cobble-admin .cobble-card {
+  max-width: 1100px; margin: 0 0 20px; padding: 22px 26px; background: #fff;
+  border: 1px solid var(--cobble-line); border-top: 3px solid var(--acre-accent); border-radius: 8px;
+}
+.cobble-admin .cobble-card h2 { font-family: var(--cobble-display); font-size: 22px; font-weight: 400; color: var(--cobble-ink); }
+.cobble-admin .button-primary {
+  background: var(--acre-accent); border-color: var(--cobble-gold-dark); color: #fff; font-weight: 600;
+}
+.cobble-admin .button-primary:hover, .cobble-admin .button-primary:focus {
+  background: color-mix(in srgb, var(--acre-accent) 86%, #fff); border-color: var(--cobble-gold-dark); color: #fff;
+}
+.cobble-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
+.cobble-support { max-width: 800px; }
+.cobble-docs-lede { margin: -2px 0 18px; font-size: 15px; color: #50575e; }
+.cobble-docs-list { margin: 0 0 16px 20px; list-style: disc; }
+@media (max-width: 960px) {
+  .cobble-admin .cobble-shell { grid-template-columns: minmax(0, 1fr); }
+  .cobble-nav { position: static; max-height: none; }
+}
+@media (max-width: 782px) {
+  .cobble-hero { padding: 20px; }
+  .cobble-admin .cobble-hero-title { font-size: 24px; }
+}
 
 /* Form wrapper */
 .ks-form { display: flex; flex-direction: column; gap: 0; }
@@ -1110,9 +1272,9 @@ function ks_settings_css(): string
   transition: transform .2s, box-shadow .2s;
   box-shadow: 0 1px 3px rgba(0,0,0,.2);
 }
-.ks-toggle-input:checked + .ks-toggle-switch { background: #155539; }
+.ks-toggle-input:checked + .ks-toggle-switch { background: var(--acre-accent); }
 .ks-toggle-input:checked + .ks-toggle-switch::after { transform: translateX(18px); }
-.ks-toggle-input:focus-visible + .ks-toggle-switch { outline: 3px solid #155539; outline-offset: 2px; }
+.ks-toggle-input:focus-visible + .ks-toggle-switch { outline: 3px solid var(--acre-accent); outline-offset: 2px; }
 .ks-toggle-text { font-size: .85rem; font-weight: 500; color: #333; line-height: 1.3; }
 
 /* Select field */
@@ -1149,7 +1311,7 @@ function ks_settings_css(): string
 }
 .ks-scheme input { position: absolute; opacity: 0; pointer-events: none; }
 .ks-scheme:has(input:checked),
-.ks-scheme:has(input:focus-visible) { border-color: #155539; box-shadow: 0 0 0 1px #155539; }
+.ks-scheme:has(input:focus-visible) { border-color: var(--acre-accent); box-shadow: 0 0 0 1px var(--acre-accent); }
 .ks-scheme-swatch { display: flex; height: 28px; border-radius: 6px; overflow: hidden; border: 1px solid #eee; }
 .ks-scheme-swatch span { flex: 1; }
 .ks-scheme strong { font-size: .8rem; font-weight: 650; color: #222; }
@@ -1172,7 +1334,7 @@ function ks_settings_css(): string
 .ks-field textarea { min-height: 5.5rem; resize: vertical; }
 .ks-field input:focus,
 .ks-field textarea:focus {
-  border-color: #155539; outline: none;
+  border-color: var(--acre-accent); outline: none;
   box-shadow: 0 0 0 3px rgba(21,85,57,.12);
 }
 .ks-field-hint { font-size: .76rem; color: #888; margin: 4px 0 0; }
@@ -1181,7 +1343,7 @@ function ks_settings_css(): string
 .ks-market-preview { padding: 16px 24px 20px; border-top: 1px solid #f0f0f0; }
 .ks-preview-label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #888; margin: 0 0 10px; }
 .ks-preview-band {
-  background: #155539; border-radius: 10px;
+  background: var(--acre-accent); border-radius: 10px;
   display: flex; flex-wrap: wrap; gap: 0;
   padding: 16px 20px;
 }
@@ -1204,7 +1366,7 @@ function ks_settings_css(): string
 .ks-save-status { font-size: .82rem; color: #166534; font-weight: 600; }
 .ks-save-btn {
   display: inline-flex; align-items: center; gap: 7px;
-  background: #155539; color: #fff;
+  background: var(--acre-accent); color: #fff;
   border: none; border-radius: 8px;
   padding: 10px 22px; font-size: .9rem; font-weight: 700;
   cursor: pointer; transition: background .15s, transform .1s;
@@ -1212,7 +1374,7 @@ function ks_settings_css(): string
 .ks-save-btn svg { width: 16px; height: 16px; }
 .ks-save-btn:hover { background: #1a6a47; }
 .ks-save-btn:active { transform: scale(.98); }
-.ks-save-btn:focus-visible { outline: 3px solid #155539; outline-offset: 3px; }
+.ks-save-btn:focus-visible { outline: 3px solid var(--acre-accent); outline-offset: 3px; }
 ';
 }
 

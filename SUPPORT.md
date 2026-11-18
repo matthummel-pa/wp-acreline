@@ -52,8 +52,12 @@ Identity, colors, header, typography, and logo: **Appearance → Customize**. Co
 
 ## Marketplace buyers
 
-If you bought a pack (theme + child + Acreline Core), start with **Documentation/index.html**. ThemeForest / own-site purchase questions go through that marketplace’s support channel; GitHub issues are still welcome for reproducible theme bugs.
+If you bought a pack (theme + child + Acreline Core), start with **Documentation/index.html**. ThemeForest questions go through that marketplace’s channel. Own-site purchases use Freemius: the license and account screen is under **Appearance** once the product is configured (`docs/FREEMIUS.md`). GitHub issues are still welcome for reproducible theme bugs.
+
+Shop links stay [matthummel.com/shop](https://matthummel.com/shop/) and [matthummel.com/product/acreline](https://matthummel.com/product/acreline/).
 
 ## Security
 
 Do not commit GitHub tokens. The updater PAT lives in Customizer → GitHub, the Update Theme screen, or `KS_GITHUB_TOKEN` on the host. **Contents: Read** to install the zip. Add **Actions: Read and write** only to trigger rebuilds. Repo: `matthummel-pa/wp-acreline`.
+
+Do not commit a Freemius secret key or API token. The product id and `pk_` public key are not secrets. Where they go: `docs/FREEMIUS.md`.

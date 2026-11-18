@@ -6,7 +6,7 @@
   <a href="https://github.com/matthummel-pa/wp-acreline/actions/workflows/main.yml"><img src="https://github.com/matthummel-pa/wp-acreline/actions/workflows/main.yml/badge.svg" alt="Build and lint" /></a>
   <a href="https://github.com/matthummel-pa/wp-acreline/actions/workflows/deploy.yml"><img src="https://github.com/matthummel-pa/wp-acreline/actions/workflows/deploy.yml/badge.svg" alt="Theme zip" /></a>
   <a href="https://github.com/matthummel-pa/wp-acreline/releases/tag/theme-latest"><img src="https://img.shields.io/badge/release-theme--latest-1f6b4a" alt="theme-latest release" /></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.5.10-155539" alt="Version 1.5.10" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.5.11-155539" alt="Version 1.5.11" /></a>
   <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.3+" />
   <img src="https://img.shields.io/badge/WordPress-6.6%2B-21759B?logo=wordpress&logoColor=white" alt="WordPress 6.6+" />
   <img src="https://img.shields.io/badge/Sage-11-525DDC" alt="Sage 11" />
@@ -16,6 +16,20 @@
 # Acreline
 
 **Acreline** is a WordPress theme for **solo real estate agents and small teams**: featured homes, agent bios, and showing requests on Gutenberg marketing pages that the office edits itself. It ships listings, agents, and bookings as proper post types, a five-step setup wizard, eight color styles, and a one-click updater — with **no page builder, no ACF, and no IDX subscription** required on day one.
+
+Screenshots from the live concept demo at [acreline.matthummel.com](https://acreline.matthummel.com/). Sample listings, agents, and phones are fiction.
+
+| Home | Listings |
+| --- | --- |
+| [![Home: hero search, sample listings, and a showing request](docs/marketplace/screenshots/live/01-homepage.webp)](docs/marketplace/screenshots/live/01-homepage.webp) | [![Listings grid with type, price, acreage, and area filters](docs/marketplace/screenshots/live/02-listings.webp)](docs/marketplace/screenshots/live/02-listings.webp) |
+| **Listing** | **Agents** |
+| [![Listing detail with price, open house, and the listing agent](docs/marketplace/screenshots/live/03-listing.webp)](docs/marketplace/screenshots/live/03-listing.webp) | [![Agents page with sample team profiles](docs/marketplace/screenshots/live/04-agents.webp)](docs/marketplace/screenshots/live/04-agents.webp) |
+| **Book a showing** | **Contact** |
+| [![Showing request form](docs/marketplace/screenshots/live/05-book.webp)](docs/marketplace/screenshots/live/05-book.webp) | [![Contact the office](docs/marketplace/screenshots/live/06-contact.webp)](docs/marketplace/screenshots/live/06-contact.webp) |
+| **Areas** | **Guide** |
+| [![Neighborhood pages for the sample areas](docs/marketplace/screenshots/live/07-areas.webp)](docs/marketplace/screenshots/live/07-areas.webp) | [![Buyer guide page](docs/marketplace/screenshots/live/08-guide.webp)](docs/marketplace/screenshots/live/08-guide.webp) |
+| **Blog** | |
+| [![Blog for agent notes](docs/marketplace/screenshots/live/09-blog.webp)](docs/marketplace/screenshots/live/09-blog.webp) | |
 
 This README is for three readers: **buyers** evaluating the theme, **developers** who will extend or review it, and **hiring managers** who want to see how I take a WordPress product from an empty scaffold to a marketplace-ready release.
 
@@ -30,22 +44,7 @@ This README is for three readers: **buyers** evaluating the theme, **developers*
 | **Ships as** | `acreline.zip` (compiled assets + production vendor), optional `acreline-child.zip` and `acreline-core.zip`, HTML buyer docs |
 | **License** | [GPLv2 or later](LICENSE.md) · Sage and Acorn remain MIT |
 
-<table>
-  <tr>
-    <td align="center"><a href="docs/marketplace/screenshots/01-homepage.png"><img src="docs/marketplace/screenshots/01-homepage.png" alt="Home: hero listing search, spotlight cards, Book a showing" width="420" /></a><br /><sub><strong>Home</strong> — hero search, spotlight listings</sub></td>
-    <td align="center"><a href="docs/marketplace/screenshots/02-listings.png"><img src="docs/marketplace/screenshots/02-listings.png" alt="Listings grid with filters, status pills, MLS and compare" width="420" /></a><br /><sub><strong>Listings</strong> — filters, status pills, compare</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="docs/marketplace/screenshots/03-listing.png"><img src="docs/marketplace/screenshots/03-listing.png" alt="Listing detail with photo, price per square foot, specs, agent, open house" width="420" /></a><br /><sub><strong>Listing</strong> — specs, agent, open house, mortgage calculator</sub></td>
-    <td align="center"><a href="docs/marketplace/screenshots/04-agents.png"><img src="docs/marketplace/screenshots/04-agents.png" alt="Agents page with featured badge, specialty pills, reviews, and stats" width="420" /></a><br /><sub><strong>Agents</strong> — bios, specialties, reviews, stats</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="docs/marketplace/screenshots/07-book.png"><img src="docs/marketplace/screenshots/07-book.png" alt="Book a showing form: property, date, type, notes" width="420" /></a><br /><sub><strong>Book a showing</strong> — request → confirmed → completed</sub></td>
-    <td align="center"><a href="docs/marketplace/screenshots/m-homepage.png"><img src="docs/marketplace/screenshots/m-homepage.png" alt="Home page on a phone" width="200" /></a> <a href="docs/marketplace/screenshots/m-listing.png"><img src="docs/marketplace/screenshots/m-listing.png" alt="Listing detail on a phone" width="200" /></a><br /><sub><strong>Mobile</strong> — home and listing</sub></td>
-  </tr>
-</table>
-
-<p align="center"><sub>Twenty content-area and phone captures live in <a href="docs/marketplace/screenshots/">docs/marketplace/screenshots/</a>.</sub></p>
+Earlier marketplace captures, including phone screens, stay in [`docs/marketplace/screenshots/`](docs/marketplace/screenshots/).
 
 ## Contents
 
@@ -120,7 +119,8 @@ Home Hero (Ken Burns photo, mobile tilt), Page Hero, Intent Cards, Featured List
 <details open>
 <summary><strong>Operations</strong></summary>
 
-- **Appearance → Update Theme**: installs the `theme-latest` GitHub Release zip with a read-only PAT (Customizer → GitHub or `KS_GITHUB_TOKEN`). Content and settings are untouched.
+- **Buyer updates**: Freemius, once the product id and public key are set ([docs/FREEMIUS.md](docs/FREEMIUS.md)). Plans match Cobble (1 site, 5 sites, unlimited, yearly). The account screen is under Appearance. An expired license stops updates and support only. Live demo: [acreline.matthummel.com](https://acreline.matthummel.com/).
+- **Author / demo updates**: Appearance → Update Theme installs the `theme-latest` GitHub Release zip with a read-only PAT (Customizer → GitHub or `KS_GITHUB_TOKEN`). That screen hides when Freemius is on. Content and settings are untouched.
 - **Demo seed** (Tools → Seed Acreline demo) and `bin/seed-cpts.php` for local data.
 - **Packs**: `bin/build-theme-zip.sh`, `bin/build-install-pack.sh`, `bin/build-marketplace-pack.sh` produce the WordPress zip, a regular-host install pack, and the ThemeForest-style pack with HTML docs.
 </details>
@@ -135,7 +135,7 @@ Home Hero (Ken Burns photo, mobile tilt), Page Hero, Intent Cards, Featured List
 
 **Buyer tools.** Calculators, compare, saved listings, and the market snapshot are small JS modules and shortcodes — no external APIs, no accounts. SEO tags are native and defer to a plugin when one is active.
 
-**Ship.** Pull requests run Pint, `wp-review` (WordPress Coding Standards on changed lines), the Vite build on Node 20 and 22, Pint on PHP 8.3–8.5, and `theme.json` validation. Merging to `main` builds `acreline.zip` and the install pack and publishes Release `theme-latest`; `release.yml` cuts version tags. Buyer sites update from wp-admin.
+**Ship.** Pull requests run Pint, `wp-review` (WordPress Coding Standards on changed lines), the Vite build on Node 20 and 22, Pint on PHP 8.3–8.5, and `theme.json` validation. Merging to `main` builds `acreline.zip` and the install pack and publishes Release `theme-latest`. A version tag runs `release-freemius.yml` (GitHub Release plus a pending Freemius upload). Buyer sites update from wp-admin.
 
 Design tokens: Forest ink `#141210`, paper `#f5f4f1`, accent `#1f6b4a` (hover `#155539`) — see [`BRAND.md`](BRAND.md). Marks: `public/images/brand/acreline-mark.svg` and `acreline-lockup.svg`.
 
@@ -226,7 +226,9 @@ PR merged to main
 release.yml (manual): bump style.css, commit, tag vX.Y.Z
 ```
 
-Updates never touch pages, posts, uploads, or settings. [One-click updates](docs/marketplace/buyer-guide.html) need a fine-grained PAT with **Contents: Read**.
+Updates never touch pages, posts, uploads, or settings.
+
+Shop buyers, after the Freemius product id is filled in, update through Freemius. They do not need a GitHub token. Author and concept-demo installs keep [Appearance → Update Theme](docs/marketplace/buyer-guide.html) and a fine-grained PAT with **Contents: Read**. Sell links stay [matthummel.com/shop](https://matthummel.com/shop/) and [matthummel.com/product/acreline](https://matthummel.com/product/acreline/). Details: [`docs/FREEMIUS.md`](docs/FREEMIUS.md).
 
 ## Repository map
 
@@ -248,6 +250,7 @@ docs/assets/readme/  README graphics · docs/archive/ previous READMEs
 | File | Purpose |
 | --- | --- |
 | [`SUPPORT.md`](SUPPORT.md) | Support channels, what the theme does not do, security |
+| [`docs/FREEMIUS.md`](docs/FREEMIUS.md) | Where to paste the Freemius product id and public key, license menu, updater |
 | [`DEVELOPMENT.md`](DEVELOPMENT.md) | Local setup, build, file locations, blocks, packaging, deploy |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version history |
 | [`BRAND.md`](BRAND.md) | Palette and marks |

@@ -1,0 +1,136 @@
+# Tag push: build acreline.zip, attach it to the GitHub Release, and upload it to Freemius as a
+# pending version. Freemius does not show it to customers until the release mode is Released
+# (or Beta) in Developer Dashboard → Deployment.
+#
+# The tag must match Version: in style.css (v1.5.11 for Version 1.5.11).
+#
+# Setup (docs/FREEMIUS.md): repository secret FREEMIUS_API_TOKEN and repository variable
+# FREEMIUS_PRODUCT_ID. Without them the job still attaches the zip and skips the upload.
+#
+# Manual run (Actions → Release (GitHub + Freemius) → Run workflow) builds and checks the zip
+# and publishes nothing.
+
+name: Release (GitHub + Freemius)
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+*']
+  workflow_dispatch:
+
+concurrency:
+  group: theme-freemius-release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  THEME_SLUG: acreline
+
+jobs:
+  release:
+    name: Build, attach, upload pending
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Tag matches style.css Version
+        if: github.ref_type == 'tag'
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(sed -n 's/^Version:[[:space:]]*//p' style.css | head -n1 | tr -d '[:space:]')"
+          [[ -n "$version" ]] || { echo "No Version: header in style.css" >&2; exit 1; }
+          [[ "v$version" == "$TAG" ]] || { echo "Tag $TAG does not match style.css Version $version" >&2; exit 1; }
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package.json
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Pack WordPress theme zip
+        run: bash bin/build-theme-zip.sh
+
+      - name: Zip has the theme, the init, and the Freemius SDK
+        run: |
+          listing="$(unzip -Z1 "dist-theme/${THEME_SLUG}.zip")"
+          grep -qx "${THEME_SLUG}/style.css" <<<"$listing"
+          grep -qx "${THEME_SLUG}/functions.php" <<<"$listing"
+          grep -qx "${THEME_SLUG}/vendor/freemius/wordpress-sdk/start.php" <<<"$listing"
+          unzip -p "dist-theme/${THEME_SLUG}.zip" "${THEME_SLUG}/functions.php" | grep -q "define('ACRELINE_FREEMIUS_ID'"
+          unzip -p "dist-theme/${THEME_SLUG}.zip" "${THEME_SLUG}/functions.php" | grep -q "define('ACRELINE_FREEMIUS_PUBLIC_KEY'"
+          # The secret key and the API token must not ship in the zip.
+          if unzip -p "dist-theme/${THEME_SLUG}.zip" "${THEME_SLUG}/functions.php" | grep -Eiq 'sk_|FREEMIUS_API_TOKEN|SECRET_KEY'; then
+            echo "::error::functions.php in the zip mentions a Freemius secret" >&2
+            exit 1
+          fi
+          if unzip -Z1 "dist-theme/${THEME_SLUG}.zip" | grep -Eiq 'demo-bar'; then
+            echo "::error::the theme zip contains the demo purchase bar" >&2
+            exit 1
+          fi
+
+      - name: Pack the demo-only purchase bar
+        run: bash bin/pack-demo-bar.sh
+
+      - name: Demo bar zip is not the theme
+        run: |
+          unzip -Z1 dist-theme/acreline-demo-bar.zip | grep -qx 'acreline-demo-bar/acreline-demo-bar.php'
+
+      - name: Attach to the GitHub Release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist-theme/acreline.zip
+            dist-theme/acreline-demo-bar.zip
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+
+      - name: Upload to Freemius (pending)
+        if: github.ref_type == 'tag'
+        env:
+          FREEMIUS_API_TOKEN: ${{ secrets.FREEMIUS_API_TOKEN }}
+          FREEMIUS_PRODUCT_ID: ${{ vars.FREEMIUS_PRODUCT_ID }}
+        run: |
+          if [[ -z "$FREEMIUS_API_TOKEN" || -z "$FREEMIUS_PRODUCT_ID" ]]; then
+            echo "::warning title=Freemius upload skipped::FREEMIUS_API_TOKEN (secret) or FREEMIUS_PRODUCT_ID (variable) is not set, so this version was NOT uploaded to Freemius. The GitHub Release still has the zip."
+            {
+              echo "### Freemius upload skipped"
+              echo
+              echo "This version is on the GitHub Release but **not** in Freemius. Set the \`FREEMIUS_API_TOKEN\` secret and the \`FREEMIUS_PRODUCT_ID\` variable (docs/FREEMIUS.md), then re-run this workflow."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          [[ "$FREEMIUS_PRODUCT_ID" =~ ^[0-9]+$ ]] || { echo "FREEMIUS_PRODUCT_ID must be numeric" >&2; exit 1; }
+          status="$(curl -sS -o response.json -w '%{http_code}' -X POST \
+            "https://api.freemius.com/v1/products/${FREEMIUS_PRODUCT_ID}/tags.json" \
+            -H "Authorization: Bearer ${FREEMIUS_API_TOKEN}" \
+            -F "file=@dist-theme/${THEME_SLUG}.zip;type=application/zip")"
+          if [[ "$status" != 2* ]]; then
+            echo "Freemius answered HTTP $status:" >&2
+            cat response.json >&2
+            exit 1
+          fi
+          echo "Uploaded to Freemius (HTTP $status). Release it from Developer Dashboard → Deployment."
+
+      - name: Dry run summary
+        if: github.ref_type != 'tag'
+        run: |
+          {
+            echo "### Dry run: nothing was published"
+            echo
+            echo "The zip built and contains the theme, the Freemius init, and the SDK. A tag push would attach it to a GitHub Release and upload it to Freemius as pending."
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -8,13 +8,13 @@ Realtor themes on Envato move when the demo looks like a working agent site: sea
 
 Position against Houzez, RealHomes, and WPResidence as **overshoot for a solo agent**: those kits solve MLS-first portals. Acreline is the middle path — featured homes first, IDX optional later. Do not trash them.
 
-Price band for an agent theme: **$39–$69** on ThemeForest, **$79** on your own checkout ([matthummel.com/product/acreline/](https://matthummel.com/product/acreline/), also listed on [matthummel.com/shop](https://matthummel.com/shop/)). Product landing / ads: [matthummel.com/projects/acreline/](https://matthummel.com/projects/acreline/) (legacy `/concept/acreline/` redirects here). Keep the own-site price higher; Envato takes a large cut. Do **not** invent a second product URL.
+Price band for an agent theme: **$39–$69** on ThemeForest. Own-site Freemius matches Cobble’s ladder: **$59.99** (1 site), **$99.99** (5 sites), **$199.99** (unlimited), yearly. Checkout stays on [matthummel.com/product/acreline/](https://matthummel.com/product/acreline/) and [matthummel.com/shop](https://matthummel.com/shop/). Live demo: [acreline.matthummel.com](https://acreline.matthummel.com/). Product landing: [matthummel.com/projects/acreline/](https://matthummel.com/projects/acreline/). Do **not** invent a second product URL. Paste ids using `docs/FREEMIUS.md`.
 
 ## Channel by channel
 
 | Channel | Ship | Do not claim |
 | --- | --- | --- |
-| **Own site** | Full pack + WooCommerce on matthummel.com/shop | Nothing. Best margin. Checkout: `/product/acreline/`. Landing: `/projects/acreline/`. |
+| **Own site** | `acreline.zip` on Freemius. Shop page stays [matthummel.com/shop](https://matthummel.com/shop/) and [matthummel.com/product/acreline/](https://matthummel.com/product/acreline/). | A second checkout URL. The catalog `freemius` block lives in `matthummel-theme` and is still coming soon until the product id exists. |
 | **ThemeForest / Creative Market** | Same pack + live preview URL | “#1 realtor theme.” Show the sample-county real-estate concept honestly. |
 | **WordPress.org** | Theme zip only. No plugin inside the theme. CPTs off (`KS_DISABLE_THEME_CPTS`). `readme.txt` + 1200×900 screenshot | “Approved” or “in the picker” until a reviewer says so. Sage + Acorn is a common rejection. Use WP.org later as a **lite** traffic listing, or list **Acreline Core** as a free plugin and sell setup. |
 

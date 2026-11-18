@@ -51,7 +51,11 @@ function render_support_page(): void
           <div>
             <h1 class="kss-title"><?php esc_html_e('Acreline — Theme Support', 'acreline'); ?></h1>
             <p class="kss-subtitle">
-              <?php echo esc_html(sprintf(__('Version %s · Sage 11 / Acorn / Tailwind CSS v4', 'acreline'), $themeVer)); ?>
+              <?php echo esc_html(sprintf(
+                  /* translators: %s: theme version number. */
+                  __('Version %s · Sage 11 / Acorn / Tailwind CSS v4', 'acreline'),
+                  $themeVer
+              )); ?>
             </p>
           </div>
         </div>
@@ -135,7 +139,7 @@ function render_support_page(): void
     ];
     foreach ($features as $f) { ?>
           <div class="kss-feature-card">
-            <span class="kss-feature-icon" aria-hidden="true"><?php echo $f['icon']; ?></span>
+            <span class="kss-feature-icon" aria-hidden="true"><?php echo esc_html($f['icon']); ?></span>
             <h3><?php echo esc_html($f['title']); ?></h3>
             <p><?php echo esc_html($f['desc']); ?></p>
           </div>
@@ -188,7 +192,7 @@ function render_support_page(): void
           ];
     foreach ($settingsTabs as $t) { ?>
           <div class="kss-ref-row">
-            <span class="kss-ref-icon" aria-hidden="true"><?php echo $t[0]; ?></span>
+            <span class="kss-ref-icon" aria-hidden="true"><?php echo esc_html($t[0]); ?></span>
             <strong><?php echo esc_html($t[1]); ?></strong>
             <span><?php echo esc_html($t[2]); ?></span>
           </div>
@@ -218,7 +222,9 @@ function render_support_page(): void
         [__('Does the mortgage calculator require an API?', 'acreline'),
             __('No. It runs entirely in the browser using standard amortization math. No third-party service, no API key, no tracking.', 'acreline')],
         [__('How do I update the theme on a live host?', 'acreline'),
-            __('The GitHub CI workflow publishes a ready-to-install zip on the "theme-latest" release. Enter your GitHub token in Customizer → GitHub Token, then click Update Theme.', 'acreline')],
+            __('Shop buyers with a Freemius license get updates in wp-admin. You do not need a GitHub token. Author and concept-demo installs, before a product id is set, use Appearance → Update Theme and the theme-latest GitHub zip.', 'acreline')],
+        [__('Where do I enter a license?', 'acreline'),
+            __('Under Appearance, after the Freemius product id and public key are set. Until then there is no license screen and every feature stays on. An expired license stops updates and support only.', 'acreline')],
         [__('How do I change the site colors?', 'acreline'),
             __('Appearance → Acreline Settings → General, or Customize → Colors. Named styles (Forest, Harvest, and the rest) set accent, paper, and ink together. You can still tweak the three colors after you pick a style.', 'acreline')],
         [__('How do I hide the front-end color chip?', 'acreline'),
@@ -247,6 +253,11 @@ function render_support_page(): void
         <div class="kss-changelog">
           <?php
     $changelog = [
+        ['1.5.11', [
+            __('Freemius licensing is wired and stays off until the product id and public key are pasted in', 'acreline'),
+            __('Licensed shop installs update from Freemius; the GitHub token screen hides on those sites', 'acreline'),
+            __('The concept demo banner states that listings, 555 phones, and concept emails are fiction', 'acreline'),
+        ]],
         ['1.5.10', [
             __('Fonts are bundled with the theme — no requests to Google Fonts', 'acreline'),
             __('Homepage hero photo is sharp on phones and downloads once', 'acreline'),
@@ -395,7 +406,11 @@ function render_support_page(): void
               <h2 class="kss-about-title">Acreline</h2>
               <p class="kss-about-tagline"><?php esc_html_e('Homes · neighborhoods · local agents', 'acreline'); ?></p>
               <p class="kss-about-meta">
-                <?php echo esc_html(sprintf(__('Version %s · WordPress theme by Matt Hummel', 'acreline'), $themeVer)); ?>
+                <?php echo esc_html(sprintf(
+                    /* translators: %s: theme version number. */
+                    __('Version %s · WordPress theme by Matt Hummel', 'acreline'),
+                    $themeVer
+                )); ?>
               </p>
             </div>
           </div>
