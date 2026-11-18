@@ -6,7 +6,7 @@
   <a href="https://github.com/matthummel-pa/wp-acreline/actions/workflows/main.yml"><img src="https://github.com/matthummel-pa/wp-acreline/actions/workflows/main.yml/badge.svg" alt="Build and lint" /></a>
   <a href="https://github.com/matthummel-pa/wp-acreline/actions/workflows/deploy.yml"><img src="https://github.com/matthummel-pa/wp-acreline/actions/workflows/deploy.yml/badge.svg" alt="Theme zip" /></a>
   <a href="https://github.com/matthummel-pa/wp-acreline/releases/tag/theme-latest"><img src="https://img.shields.io/badge/release-theme--latest-1f6b4a" alt="theme-latest release" /></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.5.11-155539" alt="Version 1.5.11" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.5.12-155539" alt="Version 1.5.12" /></a>
   <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.3+" />
   <img src="https://img.shields.io/badge/WordPress-6.6%2B-21759B?logo=wordpress&logoColor=white" alt="WordPress 6.6+" />
   <img src="https://img.shields.io/badge/Sage-11-525DDC" alt="Sage 11" />
@@ -101,10 +101,8 @@ Home Hero (Ken Burns photo, mobile tilt), Page Hero, Intent Cards, Featured List
 <details open>
 <summary><strong>Customizer, Theme Settings, and the setup wizard</strong></summary>
 
-- **Appearance → Acreline Setup** — five steps: brand, phone, colors, demo content, finish.
+- **Appearance → Theme Settings** — one page for office setup, feature toggles (listings, agents, bookings, market, labels, general), and support. Support has an overview, the owner guides, a system report, and a ticket.
 - **Customizer**: Identity (name, tagline, phone, email, address, hours, header CTA, footer blurb, demo banner), Compliance (brokerage legal name, licenses, Fair Housing, MLS/IDX slots, privacy/terms, form consent), Colors (Forest · Clay · Navy · Burgundy · Harvest · Lake · Orchard · Charcoal + pickers), Header (sticky, height, hero motion), Top Bar, Typography (five families, 14–20 px base), Social, GitHub token.
-- **Appearance → Acreline Settings**: tabbed, iOS-style toggles for listings, agents, bookings, market, labels, general.
-- **Appearance → Acreline Support**: quick start, feature reference, shortcode cheatsheet, FAQ, changelog — inside wp-admin.
 - **Top bar** (desktop; items fold into the mobile drawer): social, announcement badge, phone/email/address/hours, CTA pill, dismiss, four color styles.
 </details>
 
@@ -185,7 +183,7 @@ Design tokens: Forest ink `#141210`, paper `#f5f4f1`, accent `#1f6b4a` (hover `#
 
 1. Extract the outer `acreline-*.zip`. Do **not** upload the outer file.
 2. **Appearance → Themes → Add New → Upload Theme** → choose the inner **`acreline.zip`** → Activate. Keep the folder named `acreline`.
-3. **Appearance → Acreline Setup** — brand, colors, optional demo seed.
+3. **Appearance → Theme Settings → Office setup** — brand, colors, optional demo seed.
 4. **Appearance → Customize → Identity** — phone, email, address, hours, header CTA, logo.
 5. Optional: upload `acreline-child.zip` (CSS that survives updates) and `acreline-core.zip` (content that survives a theme switch).
 

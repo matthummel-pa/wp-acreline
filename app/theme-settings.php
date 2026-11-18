@@ -535,6 +535,7 @@ function ks_settings_groups(): array
         'setup' => [
             __('Set up your site', 'acreline'),
             [
+                'setup' => __('Office setup', 'acreline'),
                 'general' => __('General', 'acreline'),
                 'labels' => __('Labels', 'acreline'),
             ],
@@ -558,8 +559,12 @@ function ks_settings_groups(): array
 function ks_setup_done(): array
 {
     $done = get_option('acreline_setup_done', []);
+    $done = is_array($done) ? array_values(array_intersect($done, ['general', 'labels'])) : [];
+    if (ks_wizard_is_complete()) {
+        $done[] = 'setup';
+    }
 
-    return is_array($done) ? array_values(array_intersect($done, ['general', 'labels'])) : [];
+    return $done;
 }
 
 function ks_settings_url(string $tab = ''): string
@@ -584,10 +589,11 @@ function ks_settings_crest(): string
 /**
  * @param  array<string, string>  $labels
  */
-function ks_render_settings_nav(string $activeTab, array $labels): void
+function ks_render_settings_nav(string $activeTab, array $labels, string $topic = ''): void
 {
     $done = ks_setup_done();
-    $total = 2;
+    $total = 3;
+    $supportOpen = in_array($activeTab, ['support', 'ticket'], true);
     $finished = count($done);
     ?>
     <nav class="cobble-nav" aria-label="<?php esc_attr_e('Theme settings', 'acreline'); ?>">
@@ -638,17 +644,23 @@ function ks_render_settings_nav(string $activeTab, array $labels): void
           </ol>
         </details>
       <?php } ?>
-      <details class="cobble-nav-group" id="acreline-nav-help"<?php echo $activeTab === 'support' ? ' open' : ''; ?>>
+      <details class="cobble-nav-group" id="acreline-nav-help"<?php echo $supportOpen ? ' open' : ''; ?>>
         <summary>
           <span class="cobble-nav-group-title"><?php esc_html_e('Support', 'acreline'); ?></span>
+          <?php if ($supportOpen) { ?>
+            <?php
+              $here = __('Overview', 'acreline');
+              if ($activeTab === 'ticket') {
+                  $here = __('Create a ticket', 'acreline');
+              } elseif ($topic !== '') {
+                  $savedTopics = ks_docs_saved_topics();
+                  $here = (string) ($savedTopics[$topic]['title'] ?? __('Guide', 'acreline'));
+              }
+              ?>
+            <span class="cobble-nav-here"><span class="screen-reader-text"><?php esc_html_e('Open now:', 'acreline'); ?> </span><?php echo esc_html($here); ?></span>
+          <?php } ?>
         </summary>
-        <ul class="cobble-nav-help" role="list">
-          <li>
-            <a class="cobble-nav-support" href="<?php echo esc_url(ks_settings_url('support')); ?>"<?php echo $activeTab === 'support' ? ' aria-current="page"' : ''; ?>>
-              <span class="cobble-nav-label"><?php esc_html_e('Guides', 'acreline'); ?></span>
-            </a>
-          </li>
-        </ul>
+        <?php ks_render_support_topics($activeTab === 'support' ? $topic : '', $activeTab === 'support', $activeTab); ?>
       </details>
     </nav>
     <?php
@@ -668,9 +680,13 @@ function render_settings_page(): void
     foreach (ks_settings_groups() as $group) {
         $labels += $group[1];
     }
-    $labels['support'] = __('Guides', 'acreline');
+    $labels['support'] = __('Support', 'acreline');
+    $labels['ticket'] = __('Create a ticket', 'acreline');
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which guide is open.
+    $topic = ($activeTab === 'support' && isset($_GET['topic'])) ? sanitize_key(wp_unslash((string) $_GET['topic'])) : '';
     if (! array_key_exists($activeTab, $labels)) {
         $activeTab = 'general';
+        $topic = '';
     }
 
     $scheme = ColorSchemes::all()[ColorSchemes::currentKey()];
@@ -688,7 +704,7 @@ function render_settings_page(): void
           <div>
             <p class="cobble-hero-kicker"><?php esc_html_e('Acreline', 'acreline'); ?></p>
             <h1 class="cobble-hero-title"><?php esc_html_e('Theme Settings', 'acreline'); ?></h1>
-            <p class="cobble-hero-intro"><?php esc_html_e('Set up the office, then turn listing, agent, and showing sections on or off. You can change any of this later. Nothing already published is deleted.', 'acreline'); ?></p>
+            <p class="cobble-hero-intro"><?php esc_html_e('Set up the office, turn listing and showing sections on or off, and open support from this page. You can change any of this later. Nothing already published is deleted.', 'acreline'); ?></p>
           </div>
         </div>
       </header>
@@ -697,21 +713,37 @@ function render_settings_page(): void
       <?php if ($saved) { ?>
       <div class="notice notice-success inline" id="ksSavedToast" role="status"><p><?php esc_html_e('Saved.', 'acreline'); ?></p></div>
       <?php } ?>
+      <?php
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a redirect flag, not a form submit.
+        $notice = isset($_GET['ks_notice']) ? sanitize_key(wp_unslash((string) $_GET['ks_notice'])) : '';
+    $noticeText = [
+        'docs-refreshed' => __('Guides updated.', 'acreline'),
+        'docs-failed' => __('The documentation site could not be reached. Showing the last saved copy.', 'acreline'),
+        'mail-sent' => __('Test email sent. Check your inbox.', 'acreline'),
+        'mail-failed' => __('The test email could not be sent. Install an SMTP plugin and try again.', 'acreline'),
+        'ticket-sent' => __('Ticket sent. Replies go to your WordPress email.', 'acreline'),
+        'ticket-failed' => __('The ticket could not be sent. Email support directly, or install an SMTP plugin.', 'acreline'),
+        'ticket-invalid' => __('Add a subject and a message before sending.', 'acreline'),
+        'ticket-wait' => __('A ticket was just sent. Wait a minute before sending another.', 'acreline'),
+    ];
+    if (isset($noticeText[$notice])) {
+        $noticeClass = in_array($notice, ['docs-failed', 'mail-failed', 'ticket-failed', 'ticket-invalid'], true) ? 'notice-warning' : 'notice-success';
+        echo '<div class="notice '.esc_attr($noticeClass).' inline" role="status"><p>'.esc_html($noticeText[$notice]).'</p></div>';
+    }
+    ?>
 
       <div class="cobble-shell">
-      <?php ks_render_settings_nav($activeTab, $labels); ?>
+      <?php ks_render_settings_nav($activeTab, $labels, $topic); ?>
       <div class="cobble-main">
 
-      <?php if ($activeTab === 'support') { ?>
-        <section class="cobble-card cobble-support">
-          <h2 class="cobble-support-title"><?php esc_html_e('Guides', 'acreline'); ?></h2>
-          <p class="cobble-docs-lede"><?php esc_html_e('How to install the theme, edit listings, and get help. The concept demo uses sample fiction only.', 'acreline'); ?></p>
-          <ul class="cobble-docs-list">
-            <li><a href="https://github.com/matthummel-pa/wp-acreline-docs"><?php esc_html_e('Owner guides', 'acreline'); ?></a></li>
-            <li><a href="<?php echo esc_url(admin_url('themes.php?page=acreline-support')); ?>"><?php esc_html_e('Getting started in wp-admin', 'acreline'); ?></a></li>
-            <li><a href="https://acreline.matthummel.com/"><?php esc_html_e('Concept demo', 'acreline'); ?></a></li>
-          </ul>
+      <?php if ($activeTab === 'setup') { ?>
+        <section class="cobble-card cobble-setup">
+          <?php ks_render_setup_wizard(true); ?>
         </section>
+      <?php } elseif ($activeTab === 'ticket') { ?>
+        <?php ks_render_support_ticket(); ?>
+      <?php } elseif ($activeTab === 'support') { ?>
+        <?php ks_render_support_tab($topic); ?>
       <?php } else { ?>
 
       <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" class="ks-form" id="ksSettingsForm">
@@ -734,7 +766,7 @@ function render_settings_page(): void
             </div>
             <div class="ks-toggles">
               <?php
-                ks_sel('listing_grid_cols', __('Grid columns', 'acreline'), ['2' => '2', '3' => '3', '4' => '4'], __('Default columns on the listings page.', 'acreline'));
+              ks_sel('listing_grid_cols', __('Grid columns', 'acreline'), ['2' => '2', '3' => '3', '4' => '4'], __('Default columns on the listings page.', 'acreline'));
             ?>
               <div class="ks-toggles-grid">
                 <?php
@@ -1192,16 +1224,34 @@ function ks_settings_css(): string
   border: 1px solid var(--cobble-line); border-top: 3px solid var(--acre-accent); border-radius: 8px;
 }
 .cobble-admin .cobble-card h2 { font-family: var(--cobble-display); font-size: 22px; font-weight: 400; color: var(--cobble-ink); }
-.cobble-admin .button-primary {
+.cobble-admin .button-primary,
+body.wp-admin .cobble-admin .button-primary {
   background: var(--acre-accent); border-color: var(--cobble-gold-dark); color: #fff; font-weight: 600;
 }
-.cobble-admin .button-primary:hover, .cobble-admin .button-primary:focus {
+.cobble-admin .button-primary:hover, .cobble-admin .button-primary:focus,
+body.wp-admin .cobble-admin .button-primary:hover, body.wp-admin .cobble-admin .button-primary:focus {
   background: color-mix(in srgb, var(--acre-accent) 86%, #fff); border-color: var(--cobble-gold-dark); color: #fff;
 }
 .cobble-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
 .cobble-support { max-width: 800px; }
 .cobble-docs-lede { margin: -2px 0 18px; font-size: 15px; color: #50575e; }
 .cobble-docs-list { margin: 0 0 16px 20px; list-style: disc; }
+.cobble-docs-list li { margin: 0 0 8px; }
+.cobble-nav-sub { margin: 10px 8px 4px; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #646970; }
+.cobble-nav-note { margin: 8px; font-size: 12px; color: #646970; }
+.cobble-nav-topics a { display: block; min-height: 32px; padding: 6px 8px 6px 18px; border-radius: 8px; color: #1d2327; font-size: 13px; text-decoration: none; }
+.cobble-docs-body h2, .cobble-docs-body h3, .cobble-docs-body h4 { margin: 1.2em 0 .4em; }
+.cobble-docs-code { max-width: 100%; overflow: auto; padding: 12px 14px; background: #f6f7f7; border-radius: 6px; }
+.cobble-docs-table { overflow: auto; }
+.cobble-docs-foot { color: #646970; font-size: 12px; }
+.acreline-support-checks { margin: 0 0 16px; padding: 0; list-style: none; }
+.acreline-support-checks li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 2px 10px; margin: 0 0 8px; padding: 8px 10px; background: #f6f7f7; border-radius: 6px; }
+.acreline-support-checks li span { grid-column: 2; color: #646970; }
+.acreline-support-checks .is-problem { background: #fcf0f1; }
+.acreline-support-checks .is-check { background: #fcf9e8; }
+.acreline-ticket label { display: block; font-weight: 600; margin-bottom: 4px; }
+.cobble-card .ks-wizard { max-width: none; margin: 0; }
+.cobble-card .ks-wizard__panel { border: 0; box-shadow: none; padding: 0; }
 @media (max-width: 960px) {
   .cobble-admin .cobble-shell { grid-template-columns: minmax(0, 1fr); }
   .cobble-nav { position: static; max-height: none; }

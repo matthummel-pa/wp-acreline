@@ -102,7 +102,7 @@ if (! function_exists('acreline_fs')) {
      * The Freemius instance, or null until the product id and public key are set.
      *
      * Account and license live under Appearance (themes.php). Support stays on
-     * Appearance → Acreline Support, not a Freemius forum tab.
+     * Theme Settings → Support, not a Freemius forum tab.
      *
      * @return Freemius|null
      */
@@ -186,7 +186,7 @@ Application::configure()
 |
 */
 
-collect(['setup', 'filters', 'post-types', 'admin', 'blocks', 'block-generator', 'customizer', 'theme-settings', 'theme-support', 'github', 'theme-updater', 'demo-content', 'marketplace', 'setup-wizard'])
+collect(['setup', 'filters', 'post-types', 'admin', 'blocks', 'block-generator', 'customizer', 'theme-settings', 'support-docs', 'theme-support', 'github', 'theme-updater', 'demo-content', 'marketplace', 'setup-wizard'])
     ->each(function ($file) {
         if (! locate_template($file = "app/{$file}.php", true, true)) {
             wp_die(wp_kses(

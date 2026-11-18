@@ -1,627 +1,512 @@
 <?php
 
 /**
- * Acreline Theme Support — Appearance → Acreline Support.
+ * Support section of Appearance → Theme Settings.
  *
- * Getting-started guide, feature reference, shortcode cheatsheet, and
- * quick links — all in one polished admin screen.
+ * Overview, guides from the docs repository, a ticket form, and a system report.
+ * Old Appearance → Acreline Support bookmarks land on this section.
  */
 
 namespace App;
 
-// ─── Menu registration ────────────────────────────────────────────────────────
-
-add_action('admin_menu', function () {
-    add_theme_page(
-        __('Acreline Support', 'acreline'),
-        __('Acreline Support', 'acreline'),
-        'manage_options',
-        'acreline-support',
-        __NAMESPACE__.'\\render_support_page'
-    );
-});
-
-// ─── CSS for support page ─────────────────────────────────────────────────────
-
-add_action('admin_enqueue_scripts', function (string $hook) {
-    if ($hook !== 'appearance_page_acreline-support') {
-        return;
-    }
-    wp_add_inline_style('wp-admin', ks_support_css());
-});
-
-// ─── Render ───────────────────────────────────────────────────────────────────
-
-function render_support_page(): void
+function ks_support_email(): string
 {
-    if (! current_user_can('manage_options')) {
-        return;
+    $email = sanitize_email((string) apply_filters('acreline/support_email', 'hello@matthummel.com'));
+
+    return is_email($email) ? $email : 'hello@matthummel.com';
+}
+
+function ks_support_current_topic(): string
+{
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which guide is open; nothing is saved.
+    return isset($_GET['topic']) ? sanitize_key(wp_unslash((string) $_GET['topic'])) : '';
+}
+
+/**
+ * Versions and settings only. No passwords, tokens, or visitor details.
+ */
+function ks_support_report(): string
+{
+    $theme = wp_get_theme();
+    $plugins = [];
+    if (! function_exists('get_plugins')) {
+        require_once ABSPATH.'wp-admin/includes/plugin.php';
+    }
+    $active = (array) get_option('active_plugins', []);
+    foreach (get_plugins() as $file => $data) {
+        if (in_array($file, $active, true)) {
+            $plugins[] = sanitize_text_field((string) ($data['Name'] ?? $file)).' '.sanitize_text_field((string) ($data['Version'] ?? ''));
+        }
     }
 
-    $themeVer = wp_get_theme()->get('Version');
-    $settingsUrl = admin_url('themes.php?page=acreline-settings');
-    $siteUrl = home_url('/');
+    $permalink = (string) get_option('permalink_structure');
+    $lines = [
+        'Acreline '.sanitize_text_field((string) $theme->get('Version')),
+        'WordPress '.sanitize_text_field(get_bloginfo('version')),
+        'PHP '.PHP_VERSION,
+        'Site '.esc_url_raw(home_url('/')),
+        'Permalink '.($permalink !== '' ? $permalink : '(plain)'),
+        'Timezone '.sanitize_text_field((string) wp_timezone_string()),
+        'Language '.sanitize_text_field(get_locale()),
+        'Memory '.sanitize_text_field((string) ini_get('memory_limit')),
+        'Multisite '.(is_multisite() ? 'yes' : 'no'),
+        'WP_DEBUG '.(defined('WP_DEBUG') && WP_DEBUG ? 'on' : 'off'),
+        'Build manifest '.(is_readable(get_theme_file_path('public/build/manifest.json')) ? 'yes' : 'no'),
+        'Vendor autoload '.(is_readable(get_theme_file_path('vendor/autoload.php')) ? 'yes' : 'no'),
+        'Active plugins: '.($plugins === [] ? '(none)' : implode('; ', $plugins)),
+    ];
+
+    return implode("\n", $lines);
+}
+
+/**
+ * @return list<array{label: string, state: string, detail: string}>
+ */
+function ks_support_checks(): array
+{
+    $wpOk = version_compare(get_bloginfo('version'), '6.6', '>=');
+    $permalink = (string) get_option('permalink_structure');
+    $manifest = is_readable(get_theme_file_path('public/build/manifest.json'));
+    $timezone = (string) wp_timezone_string();
+    $utc = in_array($timezone, ['', 'UTC', '+00:00'], true);
+
+    return [
+        [
+            'label' => __('PHP 8.3 or newer', 'acreline'),
+            'state' => 'ok',
+            'detail' => PHP_VERSION,
+        ],
+        [
+            'label' => __('WordPress 6.6 or newer', 'acreline'),
+            'state' => $wpOk ? 'ok' : 'problem',
+            'detail' => get_bloginfo('version'),
+        ],
+        [
+            'label' => __('Pretty permalinks', 'acreline'),
+            'state' => $permalink !== '' ? 'ok' : 'problem',
+            'detail' => $permalink !== '' ? $permalink : __('Plain. Choose Post name under Settings → Permalinks.', 'acreline'),
+        ],
+        [
+            'label' => __('Compiled theme assets', 'acreline'),
+            'state' => $manifest ? 'ok' : 'problem',
+            'detail' => $manifest
+                ? __('public/build/manifest.json is present.', 'acreline')
+                : __('Missing. Install the theme zip, which includes the build. A git clone needs npm run build.', 'acreline'),
+        ],
+        [
+            'label' => __('Site timezone', 'acreline'),
+            'state' => $utc ? 'check' : 'ok',
+            'detail' => $utc
+                ? __('Still UTC. Set a city under Settings → General so showing times are right.', 'acreline')
+                : $timezone,
+        ],
+    ];
+}
+
+function ks_support_overview_html(): string
+{
+    $email = ks_support_email();
+    $subject = sprintf(
+        /* translators: 1: site name, 2: theme version. */
+        __('Acreline support: %1$s (theme %2$s)', 'acreline'),
+        wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES),
+        wp_get_theme()->get('Version')
+    );
+    $mailto = 'mailto:'.$email.'?subject='.rawurlencode($subject);
+    $checks = ks_support_checks();
+
+    ob_start();
     ?>
-    <div class="kss-page">
+    <h3><?php esc_html_e('Get help', 'acreline'); ?></h3>
+    <ul class="cobble-docs-list">
+      <li>
+        <?php
+        printf(
+            /* translators: 1: link to the ticket form, 2: support email as a link. */
+            esc_html__('%1$s, or email %2$s. Updates and email support come with an active licence.', 'acreline'),
+            '<a href="'.esc_url(ks_settings_url('ticket')).'">'.esc_html__('Create a ticket', 'acreline').'</a>',
+            '<a href="'.esc_url($mailto).'">'.esc_html($email).'</a>'
+        );
+    ?>
+      </li>
+      <li><?php esc_html_e('Purchase questions, licences, and refunds go through the store where you bought the theme.', 'acreline'); ?></li>
+      <li>
+        <?php
+    printf(
+        /* translators: %s: security address. */
+        esc_html__('Found a security problem? Email %s with “Security” in the subject. Do not post it publicly.', 'acreline'),
+        '<a href="'.esc_url('mailto:'.$email.'?subject='.rawurlencode('Security')).'">'.esc_html($email).'</a>'
+    );
+    ?>
+      </li>
+    </ul>
 
-      <!-- Header -->
-      <div class="kss-header">
-        <div class="kss-header-brand">
-          <span class="kss-logo-mark" aria-hidden="true">A</span>
-          <div>
-            <h1 class="kss-title"><?php esc_html_e('Acreline — Theme Support', 'acreline'); ?></h1>
-            <p class="kss-subtitle">
-              <?php echo esc_html(sprintf(
-                  /* translators: %s: theme version number. */
-                  __('Version %s · Sage 11 / Acorn / Tailwind CSS v4', 'acreline'),
-                  $themeVer
-              )); ?>
-            </p>
-          </div>
-        </div>
-        <div class="kss-header-links">
-          <a href="<?php echo esc_url($settingsUrl); ?>" class="kss-btn kss-btn-outline">⚙️ <?php esc_html_e('Theme Settings', 'acreline'); ?></a>
-          <a href="<?php echo esc_url($siteUrl); ?>" target="_blank" rel="noopener" class="kss-btn kss-btn-outline">🌐 <?php esc_html_e('View Site', 'acreline'); ?></a>
-        </div>
-      </div>
+    <h3><?php esc_html_e('Site checks', 'acreline'); ?></h3>
+    <ul class="acreline-support-checks">
+      <?php foreach ($checks as $check) { ?>
+        <li class="is-<?php echo esc_attr($check['state']); ?>">
+          <strong><?php echo esc_html($check['state'] === 'ok' ? __('OK', 'acreline') : ($check['state'] === 'problem' ? __('Problem', 'acreline') : __('Check', 'acreline'))); ?></strong>
+          <?php echo esc_html($check['label']); ?>
+          <span><?php echo esc_html($check['detail']); ?></span>
+        </li>
+      <?php } ?>
+    </ul>
 
-      <!-- Quick start steps -->
-      <section class="kss-section">
-        <h2 class="kss-section-title"><?php esc_html_e('Quick start', 'acreline'); ?></h2>
-        <div class="kss-steps">
-          <?php
-          $steps = [
-              ['num' => '1', 'title' => __('Run the setup wizard', 'acreline'),
-                  'desc' => __('Go to Appearance → Acreline Setup and follow the wizard to set your brand name, phone, brokerage legal name, color palette, and seed demo content.', 'acreline'),
-                  'link' => admin_url('themes.php?page=acreline-setup'), 'link_text' => __('Open setup wizard', 'acreline')],
-              ['num' => '2', 'title' => __('Add your listings', 'acreline'),
-                  'desc' => __('Every listing is a Listing CPT with full metaboxes: photos, MLS info, property details, utilities, land data, open house, virtual tour, floor plan, and smart home features.', 'acreline'),
-                  'link' => admin_url('edit.php?post_type=listing'), 'link_text' => __('View listings', 'acreline')],
-              ['num' => '3', 'title' => __('Create agent profiles', 'acreline'),
-                  'desc' => __('Each agent is an Agent CPT with a photo, bio, stats (homes sold, volume, DOM), certifications, social links, calendar URL, and team assignment.', 'acreline'),
-                  'link' => admin_url('edit.php?post_type=agent'), 'link_text' => __('View agents', 'acreline')],
-              ['num' => '4', 'title' => __('Customise Identity &amp; Compliance', 'acreline'),
-                  'desc' => __('Phone, email, address, and hours live under Customize → Identity. Brokerage legal name, Fair Housing, IDX slots, privacy URL, and form consent live under Customize → Compliance (same fields in Acreline Settings). Not legal advice.', 'acreline'),
-                  'link' => admin_url('customize.php?autofocus[section]=ks_compliance'), 'link_text' => __('Open Compliance', 'acreline')],
-              ['num' => '5', 'title' => __('Adjust feature toggles', 'acreline'),
-                  'desc' => __('Use Theme Settings (Appearance → Acreline Settings) to turn individual sections on or off — mortgage calculator, open house banners, agent stats, booking fields, and more.', 'acreline'),
-                  'link' => $settingsUrl, 'link_text' => __('Open settings', 'acreline')],
-          ];
-    foreach ($steps as $step) { ?>
-          <div class="kss-step">
-            <div class="kss-step-num" aria-hidden="true"><?php echo esc_html($step['num']); ?></div>
-            <div class="kss-step-body">
-              <h3><?php echo esc_html($step['title']); ?></h3>
-              <p><?php echo esc_html($step['desc']); ?></p>
-              <a href="<?php echo esc_url($step['link']); ?>" class="kss-step-link"><?php echo esc_html($step['link_text']); ?> →</a>
-            </div>
-          </div>
-          <?php } ?>
-        </div>
-      </section>
+    <h3><?php esc_html_e('Try these first', 'acreline'); ?></h3>
+    <ol class="cobble-docs-list">
+      <li><?php esc_html_e('Fix anything marked Problem above. A missing build manifest is the usual cause of a blank front end.', 'acreline'); ?></li>
+      <li>
+        <?php esc_html_e('Send a test email to yourself. If it never arrives, install an SMTP plugin. Showing requests are still saved under Bookings.', 'acreline'); ?>
+        <a class="button" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=ks_support_test_email'), 'ks_support_test_email')); ?>"><?php esc_html_e('Send a test email to me', 'acreline'); ?></a>
+      </li>
+      <li><?php esc_html_e('If you use a page cache (LiteSpeed, WP Rocket, your host’s cache), purge it after a theme update.', 'acreline'); ?></li>
+      <li>
+        <?php
+    printf(
+        /* translators: 1: permalinks link, 2: general settings link. */
+        esc_html__('Choose “Post name” under %1$s and a city timezone under %2$s.', 'acreline'),
+        '<a href="'.esc_url(admin_url('options-permalink.php')).'">'.esc_html__('Settings → Permalinks', 'acreline').'</a>',
+        '<a href="'.esc_url(admin_url('options-general.php')).'">'.esc_html__('Settings → General', 'acreline').'</a>'
+    );
+    ?>
+      </li>
+      <li><?php esc_html_e('Office name, phone, and hours are on the Office setup step of this page, and again under Customize → Identity.', 'acreline'); ?></li>
+    </ol>
 
-      <!-- What's new / features -->
-      <section class="kss-section">
-        <h2 class="kss-section-title"><?php esc_html_e("What's new in 1.4.x", 'acreline'); ?></h2>
-        <div class="kss-feature-grid">
-          <?php
-    $features = [
-        ['icon' => '⚖️',  'title' => __('Listing comparison', 'acreline'),
-            'desc' => __('Buyers can compare up to 3 listings side-by-side in a full-screen modal. Compare button appears on every card.', 'acreline')],
-        ['icon' => '❤️',  'title' => __('Saved listings drawer', 'acreline'),
-            'desc' => __('Heart icon saves any listing to localStorage. A floating button opens the slide-out drawer without leaving the page.', 'acreline')],
-        ['icon' => '📌',  'title' => __('Sticky CTA bar', 'acreline'),
-            'desc' => __('After the hero scrolls out of view, a slim bar with the price and "Book a showing" CTA sticks to the top of single listing pages.', 'acreline')],
-        ['icon' => '🔗',  'title' => __('Share & print flyer', 'acreline'),
-            'desc' => __('Share button uses the Web Share API (mobile) with a clipboard-copy fallback. Print generates a clean one-page PDF-ready layout.', 'acreline')],
-        ['icon' => '🕐',  'title' => __('Recently viewed', 'acreline'),
-            'desc' => __('The last 5 listings a visitor viewed are tracked in localStorage and shown as chips at the bottom of each listing page.', 'acreline')],
-        ['icon' => '📍',  'title' => __('Nearby listings', 'acreline'),
-            'desc' => __('Server-rendered section shows up to 3 other active listings in the same township — no third-party API required.', 'acreline')],
-        ['icon' => '📊',  'title' => __('Market snapshot shortcode', 'acreline'),
-            'desc' => __('Enter median price, avg DOM, inventory months, and YoY change in Theme Settings, then embed anywhere with [acreline_market_snapshot].', 'acreline')],
-        ['icon' => '🧮',  'title' => __('Mortgage calculator', 'acreline'),
-            'desc' => __('Built-in calculator on every listing detail page. Rate, term, and down-payment are editable. No plugin or API required.', 'acreline')],
-        ['icon' => '🏡',  'title' => __('Rich listing fields', 'acreline'),
-            'desc' => __('Property details, utilities, HOA, flood zone, school district, green features, and smart home chips.', 'acreline')],
-        ['icon' => '👤',  'title' => __('Advanced agent profiles', 'acreline'),
-            'desc' => __('Performance stats grid, credentials, social links, intro video, calendar booking URL, mobile number, and team name.', 'acreline')],
-        ['icon' => '🖼️',  'title' => __('Media picker', 'acreline'),
-            'desc' => __('All image URL fields in listing and agent metaboxes use the native WordPress media library picker instead of a plain text input.', 'acreline')],
-        ['icon' => '♿',  'title' => __('Accessibility improvements', 'acreline'),
-            'desc' => __('WCAG 2.2 AA contrast across all components, 44px touch targets, skip-link focus, semantic heading hierarchy, and aria-live regions.', 'acreline')],
-        ['icon' => '🎬',  'title' => __('Homepage hero animation', 'acreline'),
-            'desc' => __('The homepage hero photo slowly pans and zooms. Turn it off under Customize → Header → Animate homepage hero image. Reduced-motion visitors see a still cover.', 'acreline')],
-        ['icon' => '📱',  'title' => __('Mobile listing-search tilt', 'acreline'),
-            'desc' => __('Optional: the homepage search panel gently follows device tilt on phones. Off by default. Does nothing without sensors or if permission is denied.', 'acreline')],
-        ['icon' => '⚖️',  'title' => __('Compliance tools', 'acreline'),
-            'desc' => __('Brokerage legal name, optional licenses, Fair Housing statement, MLS/IDX disclaimer slots, privacy URL, and a consent checkbox on forms. Not legal advice — check your state commission.', 'acreline')],
-    ];
-    foreach ($features as $f) { ?>
-          <div class="kss-feature-card">
-            <span class="kss-feature-icon" aria-hidden="true"><?php echo esc_html($f['icon']); ?></span>
-            <h3><?php echo esc_html($f['title']); ?></h3>
-            <p><?php echo esc_html($f['desc']); ?></p>
-          </div>
-          <?php } ?>
-        </div>
-      </section>
+    <h3><?php esc_html_e('Install and update', 'acreline'); ?></h3>
+    <ol class="cobble-docs-list">
+      <li><?php esc_html_e('Requirements: WordPress 6.6 or newer and PHP 8.3 or newer.', 'acreline'); ?></li>
+      <li><?php esc_html_e('Install: Appearance → Themes → Add New → Upload Theme, choose acreline.zip, then Install and Activate. Do not upload the outer seller pack.', 'acreline'); ?></li>
+      <li><?php esc_html_e('With an active licence, updates appear under Dashboard → Updates. Your listings, agents, and pages stay. Purge the page cache afterwards.', 'acreline'); ?></li>
+      <li><?php esc_html_e('An expired licence does not turn features off. It stops updates and email support until it is renewed.', 'acreline'); ?></li>
+    </ol>
 
-      <!-- Shortcode reference -->
-      <section class="kss-section">
-        <h2 class="kss-section-title"><?php esc_html_e('Shortcode reference', 'acreline'); ?></h2>
-        <div class="kss-table-wrap">
-          <table class="kss-table">
-            <thead>
-              <tr>
-                <th><?php esc_html_e('Shortcode', 'acreline'); ?></th>
-                <th><?php esc_html_e('Where to use', 'acreline'); ?></th>
-                <th><?php esc_html_e('Description', 'acreline'); ?></th>
-              </tr>
-            </thead>
-            <tbody>
-              <?php
-        $shortcodes = [
-            ['[acreline_market_snapshot]', __('Any page or post', 'acreline'),
-                __('Renders the market stats strip (median price, DOM, inventory, YoY). Values are set in Theme Settings → Market.', 'acreline')],
+    <h3><?php esc_html_e('Report a bug', 'acreline'); ?></h3>
+    <p><?php esc_html_e('Say what you did, what you expected, and what happened. Paste the system report below. It lists versions and settings, never passwords, licence keys, or visitor details.', 'acreline'); ?></p>
+    <p>
+      <label class="screen-reader-text" for="acreline-support-report"><?php esc_html_e('System report', 'acreline'); ?></label>
+      <textarea id="acreline-support-report" class="large-text code" rows="10" readonly><?php echo esc_textarea(ks_support_report()); ?></textarea>
+    </p>
+    <p class="description"><?php esc_html_e('Click in the box and copy it.', 'acreline'); ?></p>
+    <p class="cobble-actions">
+      <a class="button button-primary" href="<?php echo esc_url(ks_settings_url('ticket')); ?>"><?php esc_html_e('Create a ticket', 'acreline'); ?></a>
+      <a class="button" href="<?php echo esc_url($mailto); ?>"><?php esc_html_e('Email support', 'acreline'); ?></a>
+      <a class="button" href="<?php echo esc_url(ks_docs_web_url()); ?>"><?php esc_html_e('Open the guides on GitHub', 'acreline'); ?></a>
+    </p>
+    <?php
+
+    return (string) ob_get_clean();
+}
+
+/**
+ * @return array{title: string, html: string, topic: string}
+ */
+function ks_support_pane(string $topic): array
+{
+    $topic = sanitize_key($topic);
+    if ($topic === '') {
+        $intro = '<p class="cobble-docs-lede">'.esc_html__('Install, set up, and get help with Acreline. The guides in the menu come from the documentation site. Sample listings on the concept demo are fiction.', 'acreline').'</p>';
+
+        return [
+            'title' => __('Support', 'acreline'),
+            'html' => $intro.ks_support_overview_html(),
+            'topic' => '',
         ];
-    foreach ($shortcodes as $sc) { ?>
-              <tr>
-                <td><code class="kss-code"><?php echo esc_html($sc[0]); ?></code></td>
-                <td><?php echo esc_html($sc[1]); ?></td>
-                <td><?php echo esc_html($sc[2]); ?></td>
-              </tr>
-              <?php } ?>
-            </tbody>
-          </table>
-        </div>
-      </section>
+    }
 
-      <!-- Theme Settings quick reference -->
-      <section class="kss-section">
-        <h2 class="kss-section-title"><?php esc_html_e('Theme Settings tabs', 'acreline'); ?></h2>
-        <div class="kss-settings-ref">
-          <?php
-          $settingsTabs = [
-              ['🏡', __('Listings', 'acreline'),  __('Grid columns, card fields, and every detail page section toggle — open house, virtual tour, floor plan, utilities, HOA, land, eco, and smart home.', 'acreline')],
-              ['👤', __('Agents', 'acreline'),     __('Turn stats, social links, certifications, awards, intro video, team name, and calendar button on or off.', 'acreline')],
-              ['📅', __('Bookings', 'acreline'),   __('Optional fields on the showing request form: financing status, attendees, preferred contact method, and lead source.', 'acreline')],
-              ['📊', __('Market', 'acreline'),     __('Median price, avg DOM, inventory months, and YoY change — powering the [acreline_market_snapshot] shortcode.', 'acreline')],
-              ['✏️', __('Labels', 'acreline'),     __('Rename Township, Beds, Baths, Sq Ft, Acres, currency symbol, and the Listing and Agent labels sitewide.', 'acreline')],
-              ['⚙️', __('General', 'acreline'),    __('Homepage hero motion (Ken Burns and mobile search tilt), mortgage calculator default rate, and the fiction-only concept disclaimer banner.', 'acreline')],
-          ];
-    foreach ($settingsTabs as $t) { ?>
-          <div class="kss-ref-row">
-            <span class="kss-ref-icon" aria-hidden="true"><?php echo esc_html($t[0]); ?></span>
-            <strong><?php echo esc_html($t[1]); ?></strong>
-            <span><?php echo esc_html($t[2]); ?></span>
-          </div>
-          <?php } ?>
-        </div>
-        <p style="margin-top:14px">
-          <a href="<?php echo esc_url($settingsUrl); ?>" class="kss-btn kss-btn-primary">
-            <?php esc_html_e('Open Theme Settings', 'acreline'); ?>
-          </a>
-        </p>
-      </section>
+    $page = ks_docs_page($topic);
+    if (is_wp_error($page)) {
+        $html = '<div class="notice notice-warning inline"><p>'.esc_html($page->get_error_message()).'</p></div>';
+        $html .= '<p><a href="'.esc_url(ks_support_topic_url()).'" class="cobble-docs-internal" data-acreline-topic="">'.esc_html__('Back to the support overview', 'acreline').'</a>';
+        $html .= ' · <a href="'.esc_url(ks_docs_web_url()).'">'.esc_html__('Open the guides on GitHub', 'acreline').'</a></p>';
 
-      <!-- FAQ -->
-      <section class="kss-section">
-        <h2 class="kss-section-title"><?php esc_html_e('Frequently asked questions', 'acreline'); ?></h2>
-        <div class="kss-faqs">
-          <?php
-    $faqs = [
-        [__('Can I use this with real MLS listings?', 'acreline'),
-            __('Yes. Every listing is a WordPress CPT — enter your actual property data in the metaboxes. The fictional sample data is only pre-seeded for demo purposes. Remove it before going live.', 'acreline')],
-        [__('Why do I see "Vite manifest not found"?', 'acreline'),
-            __('Build assets have not been compiled. Run "npm run build" in the theme directory, or install the theme via the pre-built zip (from Appearance → Update Theme or the GitHub release), which ships with compiled assets.', 'acreline')],
-        [__('How do I clear the Blade template cache?', 'acreline'),
-            __('Run: wp acorn view:clear --path="~/wp" --allow-root (or wp acorn optimize:clear). Required after editing any .blade.php file on a live server.', 'acreline')],
-        [__('Can I rename "Township" to "County" or "Neighborhood"?', 'acreline'),
-            __('Yes — open Theme Settings → Labels and change the Township / area label. The new label appears on listing cards and detail pages immediately.', 'acreline')],
-        [__('Does the mortgage calculator require an API?', 'acreline'),
-            __('No. It runs entirely in the browser using standard amortization math. No third-party service, no API key, no tracking.', 'acreline')],
-        [__('How do I update the theme on a live host?', 'acreline'),
-            __('Shop buyers with a Freemius license get updates in wp-admin. You do not need a GitHub token. Author and concept-demo installs, before a product id is set, use Appearance → Update Theme and the theme-latest GitHub zip.', 'acreline')],
-        [__('Where do I enter a license?', 'acreline'),
-            __('Under Appearance, after the Freemius product id and public key are set. Until then there is no license screen and every feature stays on. An expired license stops updates and support only.', 'acreline')],
-        [__('How do I change the site colors?', 'acreline'),
-            __('Appearance → Acreline Settings → General, or Customize → Colors. Named styles (Forest, Harvest, and the rest) set accent, paper, and ink together. You can still tweak the three colors after you pick a style.', 'acreline')],
-        [__('How do I hide the front-end color chip?', 'acreline'),
-            __('Appearance → Acreline Settings → General, or Customize → Colors → uncheck “Show front-end color style switcher.” On by default for the concept demo. Both screens keep the same saved value.', 'acreline')],
-        [__('How do I turn off the homepage hero animation?', 'acreline'),
-            __('Appearance → Acreline Settings → General, or Customize → Header → uncheck “Animate homepage hero image.” The photo stays; it no longer pans. Visitors who prefer reduced motion already see a still cover. Both screens keep the same saved value.', 'acreline')],
-        [__('How do I turn on listing-search tilt on phones?', 'acreline'),
-            __('Appearance → Acreline Settings → General, or Customize → Header → check “Tilt listing search on mobile.” Off by default. It does nothing on desktop, without sensors, if permission is denied, or if the visitor prefers reduced motion.', 'acreline')],
-        [__('Where are bookings stored?', 'acreline'),
-            __('Showing requests become Booking CPT posts in WordPress Admin → Bookings. There is no external CRM connection by default — all data stays in your database.', 'acreline')],
-        [__('Can I submit this theme to WordPress.org?', 'acreline'),
-            __('A lite version path is planned. The current build ships Sage 11 + Acorn, which will not pass wp.org first review without stripping Acorn. See docs/marketplace/SELLING.md for the current release strategy.', 'acreline')],
+        return [
+            'title' => __('Guide not available', 'acreline'),
+            'html' => $html,
+            'topic' => $topic,
+        ];
+    }
+
+    $index = ks_docs_index();
+    $summary = (string) ($index['topics'][$topic]['summary'] ?? '');
+    $html = $summary !== '' ? '<p class="cobble-docs-lede">'.esc_html($summary).'</p>' : '';
+    if ($page['stale']) {
+        $html .= '<div class="notice notice-warning inline"><p>'.esc_html__('The documentation site could not be reached, so this is the last copy saved on your site.', 'acreline').'</p></div>';
+    }
+    $html .= '<div class="cobble-docs-body">'.$page['html'].'</div>';
+    $refresh = wp_nonce_url(admin_url('admin-post.php?action=ks_support_refresh&topic='.rawurlencode($topic)), 'ks_support_refresh');
+    $html .= '<p class="cobble-docs-foot">'
+        .esc_html(sprintf(
+            /* translators: %s: human time difference, such as "2 hours". */
+            __('From the documentation site. Checked %s ago.', 'acreline'),
+            human_time_diff((int) $page['time'])
+        ))
+        .' <a href="'.esc_url(ks_docs_web_url($page['file'])).'">'.esc_html__('View on GitHub', 'acreline').'</a>'
+        .' · <a href="'.esc_url($refresh).'">'.esc_html__('Check for a newer version', 'acreline').'</a></p>';
+
+    return [
+        'title' => $page['title'],
+        'html' => $html,
+        'topic' => $topic,
     ];
-    foreach ($faqs as [$q, $a]) { ?>
-          <details class="kss-faq">
-            <summary><?php echo esc_html($q); ?></summary>
-            <p><?php echo esc_html($a); ?></p>
-          </details>
-          <?php } ?>
-        </div>
-      </section>
+}
 
-      <!-- Changelog -->
-      <section class="kss-section">
-        <h2 class="kss-section-title"><?php esc_html_e('Recent changelog', 'acreline'); ?></h2>
-        <div class="kss-changelog">
-          <?php
-    $changelog = [
-        ['1.5.11', [
-            __('Freemius licensing is wired and stays off until the product id and public key are pasted in', 'acreline'),
-            __('Licensed shop installs update from Freemius; the GitHub token screen hides on those sites', 'acreline'),
-            __('The concept demo banner states that listings, 555 phones, and concept emails are fiction', 'acreline'),
-        ]],
-        ['1.5.10', [
-            __('Fonts are bundled with the theme — no requests to Google Fonts', 'acreline'),
-            __('Homepage hero photo is sharp on phones and downloads once', 'acreline'),
-            __('Footer widget headings are readable on the dark footer', 'acreline'),
-        ]],
-        ['1.5.9', [
-            __('Display settings default on: listing card extras, agent stats and social, booking fields, and a sample market snapshot', 'acreline'),
-            __('Colors chip sits bottom-right with palette dots so it is not hidden behind the header', 'acreline'),
-            __('Featured, status, specialty, and review pills stay readable; Pulse stats keep ink type', 'acreline'),
-            __('README screenshots recaptured as content areas plus mobile views', 'acreline'),
-        ]],
-        ['1.5.8', [
-            __('Mobile menu stays open on the first tap — the Vite bundle no longer toggles it closed', 'acreline'),
-            __('Homepage sections under the hero stay visible after theme JavaScript runs', 'acreline'),
-        ]],
-        ['1.5.7', [
-            __('Homepage sections under the hero stay visible if theme JavaScript is delayed or blocked', 'acreline'),
-            __('Mobile menu opens from an undelayed header script, so the hamburger works without the Vite bundle', 'acreline'),
-        ]],
-        ['1.5.6', [
-            __('Mobile menu and listing cards respond on the first tap — LiteSpeed was delaying the theme config script', 'acreline'),
-            __('Listing map pins scroll to the matching card using live inventory instead of fallback sample IDs', 'acreline'),
-        ]],
-        ['1.5.5', [
-            __('Block editor color picker works again — custom hex plus the eight Acreline styles', 'acreline'),
-            __('Palette uses hex (Forest, Clay, paper, ink) instead of Tailwind oklch swatches Gutenberg could not apply', 'acreline'),
-        ]],
-        ['1.5.4', [
-            __('Contrast pass: muted text, top-bar chips, buttons, footer, and Equal Housing stay readable on every color style', 'acreline'),
-            __('Custom pale accents pick a darker text color when the swatch would fail WCAG AA', 'acreline'),
-        ]],
-        ['1.5.3', [
-            __('The top bar defaults to Accent so it tracks the active color style', 'acreline'),
-            __('Sites that already saved Dark, Light, or Custom keep that choice', 'acreline'),
-            __('Identity color tokens load after the compiled stylesheet so the bar follows the scheme', 'acreline'),
-        ]],
-        ['1.5.2', [
-            __('Newsletter / new-listings digest: weekly-note band with listing teasers and a form card', 'acreline'),
-            __('Inspector options for layout, band color, form style, copy, teasers, benefits, and fine print', 'acreline'),
-            __('Color styles still theme the band; concept note stays quiet and nothing is emailed', 'acreline'),
-        ]],
-        ['1.5.1', [
-            __('Partner logo strip: fictional sample marks, media-library picker, add or remove partners', 'acreline'),
-            __('Newsletter / market-note band redesigned with layout variants (demo — nothing is emailed)', 'acreline'),
-            __('Agents page: Team Intro block under the hero with desks, stats, and office copy', 'acreline'),
-            __('Block inspector: band, heading, and spacing controls apply on every marketing section', 'acreline'),
-            __('After you install the zip, run Tools → Migrate to Blocks → Force rebuild so Home and Agents pick up the new stacks', 'acreline'),
-        ]],
-        ['1.5.0', [
-            __('New Region Coverage block: split map + neighborhood cards, or bento/grid', 'acreline'),
-            __('New blocks: Pricing plans, logo strip, and newsletter signup (demo form — nothing is emailed)', 'acreline'),
-            __('Area Grid photos and card styles; How We Work steps are editable', 'acreline'),
-            __('Marketing pages and FAQs speak to real estate agents: homes, listings, and showings', 'acreline'),
-            __('After you install the zip, run Tools → Migrate to Blocks → Force rebuild so existing pages pick up the new stacks', 'acreline'),
-        ]],
-        ['1.4.7', [
-            __('The marketing CTA band follows the active color scheme', 'acreline'),
-            __('The desktop top bar follows the active color scheme; custom top-bar colors still override', 'acreline'),
-            __('Appearance → Acreline Settings → General: set the color style and hide the front-end color chip', 'acreline'),
-        ]],
-        ['1.4.6', [
-            __('The mobile-menu contact, social, and new-listing panel follows the active color scheme', 'acreline'),
-            __('Text and icons on that panel stay readable when the accent is pale', 'acreline'),
-        ]],
-        ['1.4.5', [
-            __('Primary menu, hamburger, and mobile drawer follow the active color scheme', 'acreline'),
-            __('Link, hover, and current menu colors stay readable on the header background', 'acreline'),
-        ]],
-        ['1.4.4', [
-            __('Homepage hero motion toggles on Appearance → Acreline Settings → General; values stay saved when you leave the page', 'acreline'),
-            __('Customize → Header stays in sync with Acreline Settings for Ken Burns and mobile search tilt', 'acreline'),
-            __('Top bar (desktop and mobile nav) uses the active color scheme; text and icons auto-pick a readable pair when accent-on-paper would fail', 'acreline'),
-        ]],
-        ['1.4.3', [
-            __('Homepage hero photo slowly pans and zooms; headlines, overlay, and listing search stay still', 'acreline'),
-            __('Optional phone tilt on the homepage listing search — off by default; does nothing without sensors or permission', 'acreline'),
-            __('Customize → Header: “Animate homepage hero image” (on) and “Tilt listing search on mobile” (off)', 'acreline'),
-        ]],
-        ['1.4.2', [
-            __('Homepage hero shows a full-bleed rural farmhouse photo with a readable ink veil — change it from the Home Hero block image picker', 'acreline'),
-            __('Seed and force-rebuild write the hero image URL onto the home page', 'acreline'),
-        ]],
-        ['1.4.1', [
-            __('Full Gutenberg stacks on every marketing page — agent list, FAQ, stats, reviews, checklists, compare table, and a richer Blog page', 'acreline'),
-            __('New blocks: Trust Strip, Buyer Checklist, Showing Prep, Area Compare Table, Topic Cards, Post Grid', 'acreline'),
-            __('Agent List now appears in the block inserter', 'acreline'),
-            __('Re-seed and Tools → Migrate to Blocks → Force rebuild overwrite thin legacy page content', 'acreline'),
-        ]],
-        ['1.4.0', [
-            __('Top bar (Customize → Top Bar) — desktop-only, four color presets, announcement badge + message + link, CTA pill, contact item toggles, social icon toggles, optional dismiss', 'acreline'),
-            __('Mobile nav fallback — all active top-bar items surface in the slide-out nav on mobile', 'acreline'),
-            __('Agent List Gutenberg block — photo, stats, designations, and social links from the Agent CPT', 'acreline'),
-            __('Accessibility — focus trap on listing modal, saved drawer, and compare modal; aria-live announcements for save/compare actions', 'acreline'),
-            __('Responsive — listing detail grid, compare table, compare bar, mortgage calc grid all stack or scroll on narrow phones', 'acreline'),
-            __('Seed listings enriched with open house dates, virtual tour, utilities, HOA, school district, outbuildings, and land acres', 'acreline'),
-            __('Seed agents enriched with performance stats, social links, bio video, certifications, and awards', 'acreline'),
-            __('README, readme.txt, and marketplace docs updated for v1.4.0', 'acreline'),
-        ]],
-        ['1.3.3', [
-            __('Redesigned Theme Settings page — tabbed UI, iOS-style toggles, sticky save bar, and unsaved-changes guard', 'acreline'),
-            __('New Theme Support admin page (this page) with quick start, feature reference, shortcode cheatsheet, FAQ, and changelog', 'acreline'),
-            __('Listing comparison modal — compare up to 3 listings side-by-side', 'acreline'),
-            __('Persistent saved listings drawer using localStorage — heart icon on every card', 'acreline'),
-            __('Sticky CTA bar on single listing pages — price + "Book a showing" after hero scrolls out', 'acreline'),
-            __('Share button with Web Share API and URL-copy fallback', 'acreline'),
-            __('Print-friendly property flyer layout', 'acreline'),
-            __('Recently viewed listings (up to 5, localStorage) on single listing pages', 'acreline'),
-            __('Nearby listings section — server-rendered, same township, no API', 'acreline'),
-            __('Market snapshot shortcode [acreline_market_snapshot]', 'acreline'),
-            __('Built-in mortgage calculator on listing detail pages', 'acreline'),
-            __('Media picker for all image URL inputs in listing and agent metaboxes', 'acreline'),
-            __('Rich listing fields: property details, utilities, HOA, land & farm, green/smart chips', 'acreline'),
-            __('Advanced agent profiles: stats grid, social links, certifications, calendar URL', 'acreline'),
-        ]],
-        ['1.3.2', [
-            __('WCAG 2.2 AA contrast fixes across form notes, footer, testimonials, and hero search', 'acreline'),
-            __('44px touch targets for mobile nav and concept badge', 'acreline'),
-            __('Skip-link focus (tabindex="-1" on <main>)', 'acreline'),
-            __('Semantic heading hierarchy correction in footer (h2 → h3)', 'acreline'),
-            __('i18n: hardcoded strings in single listing, agent, blog, and footer templates wrapped in __()', 'acreline'),
-        ]],
-        ['1.3.0', [
-            __('Setup wizard under Appearance → Acreline Setup', 'acreline'),
-            __('Saves brand, phone, email, hours, color style, and optional demo seed', 'acreline'),
-        ]],
-    ];
-    foreach ($changelog as [$ver, $items]) { ?>
-          <div class="kss-cl-block">
-            <div class="kss-cl-ver"><?php echo esc_html($ver); ?></div>
-            <ul class="kss-cl-list">
-              <?php foreach ($items as $item) { ?>
-              <li><?php echo esc_html($item); ?></li>
-              <?php } ?>
-            </ul>
-          </div>
-          <?php } ?>
-        </div>
-      </section>
-
-      <!-- About card -->
-      <section class="kss-section kss-about-card">
-        <div class="kss-about-inner">
-          <div class="kss-about-brand">
-            <span class="kss-logo-mark kss-logo-mark--lg" aria-hidden="true">A</span>
-            <div>
-              <h2 class="kss-about-title">Acreline</h2>
-              <p class="kss-about-tagline"><?php esc_html_e('Homes · neighborhoods · local agents', 'acreline'); ?></p>
-              <p class="kss-about-meta">
-                <?php echo esc_html(sprintf(
-                    /* translators: %s: theme version number. */
-                    __('Version %s · WordPress theme by Matt Hummel', 'acreline'),
-                    $themeVer
-                )); ?>
-              </p>
-            </div>
-          </div>
-          <div class="kss-about-links">
-            <a href="https://matthummel.com/projects/acreline/" target="_blank" rel="noopener noreferrer" class="kss-about-link">
-              <span class="kss-about-link-icon" aria-hidden="true">🏡</span>
-              <span>
-                <strong><?php esc_html_e('Product page', 'acreline'); ?></strong>
-                <small>matthummel.com/projects/acreline/</small>
-              </span>
-            </a>
-            <a href="https://matthummel.com/support/acreline/" target="_blank" rel="noopener noreferrer" class="kss-about-link">
-              <span class="kss-about-link-icon" aria-hidden="true">🙋</span>
-              <span>
-                <strong><?php esc_html_e('Support', 'acreline'); ?></strong>
-                <small>matthummel.com/support/acreline/</small>
-              </span>
-            </a>
-            <a href="https://acreline.matthummel.com/" target="_blank" rel="noopener noreferrer" class="kss-about-link">
-              <span class="kss-about-link-icon" aria-hidden="true">🌐</span>
-              <span>
-                <strong><?php esc_html_e('Live demo', 'acreline'); ?></strong>
-                <small>acreline.matthummel.com</small>
-              </span>
-            </a>
-            <a href="https://github.com/matthummel-pa/wp-acreline/issues" target="_blank" rel="noopener noreferrer" class="kss-about-link">
-              <span class="kss-about-link-icon" aria-hidden="true">🐛</span>
-              <span>
-                <strong><?php esc_html_e('Bug reports', 'acreline'); ?></strong>
-                <small>github.com/matthummel-pa/wp-acreline/issues</small>
-              </span>
-            </a>
-          </div>
-          <p class="kss-about-license">
-            <?php esc_html_e('Released under GPLv2 or later. Sage / Acorn remain MIT. Sample listing, agent, and booking data is fiction only — not a live MLS or licensed brokerage.', 'acreline'); ?>
-          </p>
-        </div>
-      </section>
-
-    </div>
+function ks_render_support_tab(string $topic = ''): void
+{
+    $pane = ks_support_pane($topic);
+    ?>
+    <section class="cobble-card cobble-support" id="acreline-support-pane" data-topic="<?php echo esc_attr($pane['topic']); ?>">
+      <div class="screen-reader-text" role="status" id="acreline-support-status"></div>
+      <h2 class="cobble-support-title" id="acreline-support-title" tabindex="-1"><?php echo esc_html($pane['title']); ?></h2>
+      <div class="cobble-support-content" id="acreline-support-content"><?php echo $pane['html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the overview, or passed through wp_kses for a guide.?></div>
+    </section>
     <?php
 }
 
-// ─── CSS ──────────────────────────────────────────────────────────────────────
-
-function ks_support_css(): string
+function ks_render_support_topics(string $topic, bool $fetch = true, string $tab = 'support'): void
 {
-    return '
-/* ── Acreline Support page ──────────────────────────────────────────────── */
-#wpwrap { background: #f0f0f1; }
+    $topics = $fetch ? ks_docs_index()['topics'] : ks_docs_saved_topics();
+    echo '<ul class="cobble-nav-help" role="list">';
+    printf(
+        '<li><a class="cobble-nav-support" href="%1$s" data-acreline-topic=""%2$s><span class="cobble-nav-label">%3$s</span></a></li>',
+        esc_url(ks_support_topic_url()),
+        ($tab === 'support' && $topic === '') ? ' aria-current="page"' : '',
+        esc_html__('Overview', 'acreline')
+    );
+    printf(
+        '<li><a class="cobble-nav-support" href="%1$s"%2$s><span class="cobble-nav-label">%3$s</span></a></li>',
+        esc_url(ks_settings_url('ticket')),
+        $tab === 'ticket' ? ' aria-current="page"' : '',
+        esc_html__('Create a ticket', 'acreline')
+    );
+    echo '</ul>';
+    if ($topics === []) {
+        if ($fetch && ks_docs_enabled()) {
+            echo '<p class="cobble-nav-note">'.esc_html__('The guides could not be loaded right now. The overview still works.', 'acreline').'</p>';
+        }
 
-.kss-page {
-  max-width: 960px;
-  margin: 20px auto 60px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: #1a1a1a;
-}
-
-/* Header */
-.kss-header {
-  display: flex; align-items: center; justify-content: space-between;
-  background: #155539; border-radius: 12px 12px 0 0;
-  padding: 22px 28px; gap: 16px; flex-wrap: wrap;
-}
-.kss-header-brand { display: flex; align-items: center; gap: 16px; }
-.kss-logo-mark {
-  width: 44px; height: 44px; background: #fff; color: #155539;
-  font-weight: 900; font-size: 1.4rem; border-radius: 12px;
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.kss-title { color: #fff; font-size: 1.25rem; font-weight: 800; margin: 0 0 3px; padding: 0; }
-.kss-subtitle { color: rgba(255,255,255,.6); font-size: .8rem; margin: 0; }
-.kss-header-links { display: flex; gap: 10px; flex-wrap: wrap; }
-.kss-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 8px 16px; border-radius: 8px; font-size: .82rem; font-weight: 700;
-  text-decoration: none; transition: background .15s, color .15s;
-  white-space: nowrap;
-}
-.kss-btn-outline {
-  background: transparent; color: rgba(255,255,255,.85);
-  border: 1.5px solid rgba(255,255,255,.35);
-}
-.kss-btn-outline:hover { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.6); }
-.kss-btn-primary { background: #155539; color: #fff; border: none; }
-.kss-btn-primary:hover { background: #1a6a47; color: #fff; }
-
-/* Section */
-.kss-section {
-  background: #fff; border: 1px solid #e5e5e5;
-  margin-top: 16px; border-radius: 10px; padding: 28px;
-}
-.kss-section-title {
-  font-size: 1rem; font-weight: 800; color: #155539;
-  margin: 0 0 20px; padding-bottom: 12px;
-  border-bottom: 2px solid #e8f3ed;
+        return;
+    }
+    echo '<p class="cobble-nav-sub" id="acreline-nav-guides">'.esc_html__('Guides', 'acreline').'</p>';
+    echo '<ul class="cobble-nav-topics" role="list" aria-labelledby="acreline-nav-guides">';
+    foreach ($topics as $slug => $item) {
+        printf(
+            '<li><a href="%1$s" data-acreline-topic="%2$s"%3$s>%4$s</a></li>',
+            esc_url(ks_support_topic_url((string) $slug)),
+            esc_attr((string) $slug),
+            (string) $slug === $topic ? ' aria-current="page"' : '',
+            esc_html((string) $item['title'])
+        );
+    }
+    echo '</ul>';
 }
 
-/* Steps */
-.kss-steps { display: flex; flex-direction: column; gap: 0; }
-.kss-step {
-  display: flex; gap: 16px; padding: 16px 0;
-  border-bottom: 1px solid #f4f4f4;
+function ks_render_support_ticket(): void
+{
+    $user = wp_get_current_user();
+    ?>
+    <section class="cobble-card cobble-support">
+      <h2 class="cobble-support-title"><?php esc_html_e('Create a ticket', 'acreline'); ?></h2>
+      <p class="cobble-docs-lede"><?php esc_html_e('This emails support from this site. Leave out client names, showing details, and passwords. The system report is attached as text.', 'acreline'); ?></p>
+      <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" class="acreline-ticket">
+        <?php wp_nonce_field('ks_support_ticket'); ?>
+        <input type="hidden" name="action" value="ks_support_ticket">
+        <p>
+          <label for="acreline-ticket-subject"><?php esc_html_e('Subject', 'acreline'); ?></label>
+          <input type="text" class="large-text" id="acreline-ticket-subject" name="acreline_ticket_subject" required maxlength="140">
+        </p>
+        <p>
+          <label for="acreline-ticket-message"><?php esc_html_e('What happened', 'acreline'); ?></label>
+          <textarea class="large-text" id="acreline-ticket-message" name="acreline_ticket_message" rows="8" required maxlength="5000"></textarea>
+        </p>
+        <p class="description">
+          <?php
+            echo esc_html(sprintf(
+                /* translators: %s: the signed-in user's email address. */
+                __('Replies go to %s.', 'acreline'),
+                $user->user_email
+            ));
+    ?>
+        </p>
+        <p class="cobble-actions">
+          <button type="submit" class="button button-primary"><?php esc_html_e('Send ticket', 'acreline'); ?></button>
+        </p>
+      </form>
+    </section>
+    <?php
 }
-.kss-step:last-child { border-bottom: none; padding-bottom: 0; }
-.kss-step-num {
-  width: 32px; height: 32px; flex-shrink: 0;
-  background: #155539; color: #fff;
-  font-size: .9rem; font-weight: 800; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  margin-top: 2px;
-}
-.kss-step-body h3 { font-size: .9rem; font-weight: 700; color: #1a1a1a; margin: 0 0 4px; }
-.kss-step-body p { font-size: .85rem; color: #555; margin: 0 0 6px; line-height: 1.5; }
-.kss-step-link { font-size: .82rem; font-weight: 700; color: #155539; text-decoration: none; }
-.kss-step-link:hover { text-decoration: underline; }
 
-/* Feature grid */
-.kss-feature-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 14px;
-}
-.kss-feature-card {
-  border: 1px solid #e5e5e5; border-radius: 8px;
-  padding: 16px; background: #fafafa;
-  transition: border-color .15s, box-shadow .15s;
-}
-.kss-feature-card:hover { border-color: #b8dac8; box-shadow: 0 2px 8px rgba(21,85,57,.08); }
-.kss-feature-icon { font-size: 1.4rem; display: block; margin-bottom: 8px; }
-.kss-feature-card h3 { font-size: .88rem; font-weight: 700; color: #1a1a1a; margin: 0 0 6px; }
-.kss-feature-card p { font-size: .8rem; color: #555; margin: 0; line-height: 1.5; }
+add_action('wp_ajax_ks_support_topic', function (): void {
+    check_ajax_referer('ks_support', 'nonce');
+    if (! current_user_can('manage_options')) {
+        wp_send_json_error(['message' => __('You are not allowed to do that.', 'acreline')], 403);
+    }
+    $topic = isset($_POST['topic']) ? sanitize_key(wp_unslash((string) $_POST['topic'])) : '';
+    $pane = ks_support_pane($topic);
+    wp_send_json_success([
+        'title' => $pane['title'],
+        'html' => $pane['html'],
+        'topic' => $pane['topic'],
+        'url' => ks_support_topic_url($pane['topic']),
+    ]);
+});
 
-/* Table */
-.kss-table-wrap { overflow-x: auto; }
-.kss-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
-.kss-table th {
-  background: #f4f8f6; color: #155539; font-weight: 700;
-  padding: 10px 14px; text-align: left; border-bottom: 2px solid #d4ebdd;
-}
-.kss-table td { padding: 10px 14px; border-bottom: 1px solid #f0f0f0; color: #333; vertical-align: top; }
-.kss-table tr:last-child td { border-bottom: none; }
-.kss-code { background: #f0f0f1; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: .8rem; }
+add_action('admin_post_ks_support_refresh', function (): void {
+    check_admin_referer('ks_support_refresh');
+    if (! current_user_can('manage_options')) {
+        wp_die(esc_html__('You are not allowed to do that.', 'acreline'), '', ['response' => 403]);
+    }
+    $topic = isset($_GET['topic']) ? sanitize_key(wp_unslash((string) $_GET['topic'])) : '';
+    delete_transient('acreline_docs_backoff');
+    $fresh = ks_docs_index(true);
+    if ($fresh['topics'] && ! $fresh['stale']) {
+        ks_docs_pages_forget();
+        $notice = 'docs-refreshed';
+    } else {
+        $notice = 'docs-failed';
+    }
+    wp_safe_redirect(add_query_arg('ks_notice', $notice, ks_support_topic_url($topic)));
+    exit;
+});
 
-/* Settings reference */
-.kss-settings-ref { display: flex; flex-direction: column; gap: 0; }
-.kss-ref-row {
-  display: flex; align-items: baseline; gap: 12px;
-  padding: 10px 0; border-bottom: 1px solid #f4f4f4; font-size: .875rem;
-}
-.kss-ref-row:last-child { border-bottom: none; }
-.kss-ref-icon { font-size: 1rem; flex-shrink: 0; width: 22px; text-align: center; }
-.kss-ref-row strong { font-weight: 700; color: #155539; min-width: 80px; flex-shrink: 0; }
-.kss-ref-row span { color: #555; line-height: 1.5; }
+add_action('admin_post_ks_support_test_email', function (): void {
+    check_admin_referer('ks_support_test_email');
+    if (! current_user_can('manage_options')) {
+        wp_die(esc_html__('You are not allowed to do that.', 'acreline'), '', ['response' => 403]);
+    }
+    $user = wp_get_current_user();
+    $sent = is_email($user->user_email) && wp_mail(
+        $user->user_email,
+        __('Acreline test email', 'acreline'),
+        __('This is a test from Theme Settings. If you can read it, WordPress can send mail from this site.', 'acreline')
+    );
+    wp_safe_redirect(add_query_arg('ks_notice', $sent ? 'mail-sent' : 'mail-failed', ks_settings_url('support')));
+    exit;
+});
 
-/* FAQ */
-.kss-faqs { display: flex; flex-direction: column; gap: 2px; }
-.kss-faq {
-  border: 1px solid #e8e8e8; border-radius: 8px;
-  overflow: hidden;
-}
-.kss-faq + .kss-faq { margin-top: 6px; }
-.kss-faq summary {
-  padding: 13px 16px; font-size: .875rem; font-weight: 600; color: #1a1a1a;
-  cursor: pointer; list-style: none; display: flex;
-  align-items: center; gap: 10px;
-  background: #fafafa;
-}
-.kss-faq summary::-webkit-details-marker { display: none; }
-.kss-faq summary::before {
-  content: "+"; font-size: 1.1rem; font-weight: 700; color: #155539;
-  width: 20px; flex-shrink: 0; text-align: center;
-}
-.kss-faq[open] summary::before { content: "−"; }
-.kss-faq[open] summary { background: #f0f7f4; color: #155539; }
-.kss-faq p { padding: 12px 16px 14px 46px; font-size: .85rem; color: #555; margin: 0; line-height: 1.6; }
+add_action('admin_post_ks_support_ticket', function (): void {
+    if (! current_user_can('manage_options')) {
+        wp_die(esc_html__('You are not allowed to do that.', 'acreline'), '', ['response' => 403]);
+    }
+    check_admin_referer('ks_support_ticket');
 
-/* Changelog */
-.kss-changelog { display: flex; flex-direction: column; gap: 20px; }
-.kss-cl-block { display: flex; gap: 20px; align-items: flex-start; }
-.kss-cl-ver {
-  background: #155539; color: #fff; font-size: .78rem; font-weight: 800;
-  border-radius: 20px; padding: 4px 12px; white-space: nowrap; flex-shrink: 0;
-  margin-top: 2px;
-}
-.kss-cl-list { margin: 0; padding: 0 0 0 18px; }
-.kss-cl-list li { font-size: .85rem; color: #444; margin-bottom: 4px; line-height: 1.5; }
+    $user = wp_get_current_user();
+    if (get_transient('acreline_ticket_'.$user->ID)) {
+        wp_safe_redirect(add_query_arg('ks_notice', 'ticket-wait', ks_settings_url('ticket')));
+        exit;
+    }
 
-/* About card */
-.kss-about-card { background: linear-gradient(135deg, #f0f7f4 0%, #e8f4ed 100%); border: 1px solid #c8e0d4; }
-.kss-about-inner { display: flex; flex-direction: column; gap: 22px; }
-.kss-about-brand { display: flex; align-items: flex-start; gap: 18px; }
-.kss-logo-mark--lg { width: 52px; height: 52px; font-size: 1.6rem; border-radius: 14px; flex-shrink: 0; }
-.kss-about-title { font-size: 1.25rem; font-weight: 800; color: #141210; margin: 0 0 2px; }
-.kss-about-tagline { font-size: .9rem; color: #155539; font-weight: 600; margin: 0 0 4px; letter-spacing: .02em; }
-.kss-about-meta { font-size: .82rem; color: #666; margin: 0; }
-.kss-about-links {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 10px;
+    $subject = isset($_POST['acreline_ticket_subject'])
+        ? sanitize_text_field(wp_unslash((string) $_POST['acreline_ticket_subject']))
+        : '';
+    $message = isset($_POST['acreline_ticket_message'])
+        ? sanitize_textarea_field(wp_unslash((string) $_POST['acreline_ticket_message']))
+        : '';
+    $subject = mb_substr($subject, 0, 140);
+    $message = mb_substr($message, 0, 5000);
+    if ($subject === '' || $message === '' || ! is_email($user->user_email)) {
+        wp_safe_redirect(add_query_arg('ks_notice', 'ticket-invalid', ks_settings_url('ticket')));
+        exit;
+    }
+
+    $body = $message."\n\n---\n".ks_support_report();
+    $replyName = str_replace(["\r", "\n"], '', (string) $user->display_name);
+    $sent = wp_mail(
+        ks_support_email(),
+        '[Acreline] '.$subject,
+        $body,
+        ['Reply-To: '.$replyName.' <'.$user->user_email.'>']
+    );
+    if ($sent) {
+        set_transient('acreline_ticket_'.$user->ID, '1', MINUTE_IN_SECONDS);
+    }
+    wp_safe_redirect(add_query_arg('ks_notice', $sent ? 'ticket-sent' : 'ticket-failed', ks_settings_url('ticket')));
+    exit;
+});
+
+function ks_redirect_legacy_support(): void
+{
+    wp_safe_redirect(ks_settings_url('support'));
+    exit;
 }
-.kss-about-link {
-  display: flex; align-items: center; gap: 12px;
-  background: #fff; border: 1px solid #d6e8de; border-radius: 10px;
-  padding: 12px 14px; text-decoration: none; color: inherit;
-  transition: border-color .15s, box-shadow .15s;
+
+function ks_redirect_legacy_setup(): void
+{
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which wizard step to reopen.
+    $step = isset($_GET['step']) ? sanitize_key(wp_unslash((string) $_GET['step'])) : '';
+    $url = ks_settings_url('setup');
+    if (in_array($step, ks_wizard_steps(), true)) {
+        $url = add_query_arg('step', $step, $url);
+    }
+    wp_safe_redirect($url);
+    exit;
 }
-.kss-about-link:hover { border-color: #155539; box-shadow: 0 2px 8px rgba(21,85,57,.10); }
-.kss-about-link-icon { font-size: 1.3rem; flex-shrink: 0; }
-.kss-about-link strong { display: block; font-size: .85rem; color: #1a1a1a; font-weight: 700; }
-.kss-about-link small { display: block; font-size: .78rem; color: #777; margin-top: 1px; }
-.kss-about-license { font-size: .8rem; color: #777; margin: 0; line-height: 1.6; }
-';
-}
+
+add_action('admin_menu', function (): void {
+    add_theme_page(
+        __('Support', 'acreline'),
+        __('Support', 'acreline'),
+        'edit_theme_options',
+        'acreline-support',
+        __NAMESPACE__.'\\ks_redirect_legacy_support'
+    );
+    add_theme_page(
+        __('Office setup', 'acreline'),
+        __('Office setup', 'acreline'),
+        'edit_theme_options',
+        KS_WIZARD_PAGE,
+        __NAMESPACE__.'\\ks_redirect_legacy_setup'
+    );
+    remove_submenu_page('themes.php', 'acreline-support');
+    remove_submenu_page('themes.php', KS_WIZARD_PAGE);
+});
+
+add_action('load-appearance_page_acreline-support', __NAMESPACE__.'\\ks_redirect_legacy_support');
+add_action('load-appearance_page_keystone-setup', __NAMESPACE__.'\\ks_redirect_legacy_setup');
+
+add_action('admin_enqueue_scripts', function (string $hook): void {
+    if ($hook !== 'appearance_page_acreline-settings') {
+        return;
+    }
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which tab is open.
+    $tab = isset($_GET['tab']) ? sanitize_key(wp_unslash((string) $_GET['tab'])) : '';
+    if ($tab !== 'support') {
+        return;
+    }
+    $path = get_theme_file_path('resources/js/admin-support.js');
+    wp_enqueue_script(
+        'acreline-support',
+        get_theme_file_uri('resources/js/admin-support.js'),
+        [],
+        is_readable($path) ? (string) filemtime($path) : '1',
+        true
+    );
+    wp_localize_script('acreline-support', 'acrelineSupport', [
+        'ajaxUrl' => admin_url('admin-ajax.php'),
+        'nonce' => wp_create_nonce('ks_support'),
+        'loading' => __('Loading…', 'acreline'),
+        'overview' => __('Support', 'acreline'),
+    ]);
+});
+
+add_filter('admin_title', function (string $adminTitle): string {
+    global $plugin_page;
+    if ($plugin_page !== 'acreline-settings') {
+        return $adminTitle;
+    }
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which tab is open.
+    $tab = isset($_GET['tab']) ? sanitize_key(wp_unslash((string) $_GET['tab'])) : 'general';
+    if ($tab === 'ticket') {
+        $label = __('Create a ticket', 'acreline');
+    } elseif ($tab === 'support') {
+        $topic = ks_support_current_topic();
+        $topics = $topic === '' ? [] : ks_docs_saved_topics();
+        $label = isset($topics[$topic]) ? (string) $topics[$topic]['title'] : __('Support', 'acreline');
+    } elseif ($tab === 'setup') {
+        $label = __('Office setup', 'acreline');
+    } else {
+        return $adminTitle;
+    }
+
+    return $label.' ‹ '.$adminTitle;
+});

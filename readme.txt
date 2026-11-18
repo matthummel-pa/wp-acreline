@@ -3,7 +3,7 @@ Contributors: matthummel
 Requires at least: 6.6
 Tested up to: 7.0.1
 Requires PHP: 8.3
-Stable tag: 1.5.11
+Stable tag: 1.5.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, custom-colors, custom-logo, custom-menu, featured-images, footer-widgets, theme-options, threaded-comments, translation-ready
@@ -24,9 +24,7 @@ House mark and wordmark (original SVG, GPLv2) ship in public/images/brand/. Supp
 
 = Features =
 
-* Appearance → Acreline Setup wizard (identity, colors, optional demo content)
-* Appearance → Acreline Settings: tabbed admin page with iOS-style toggles for every listing, agent, booking, and display option
-* Appearance → Acreline Support: getting-started guide, feature reference, shortcode cheatsheet, FAQ, and changelog in one screen
+* Appearance → Theme Settings: office setup, feature toggles, and support (overview, guides, system report, ticket) on one screen
 * Almost no plugins — theme zip is enough; optional Acreline Core and child theme
 * Gutenberg block editor for pages and posts (32 custom dynamic blocks, no page builder or shortcodes)
 * Classic metaboxes for listings, agents, and bookings (no ACF required)
@@ -62,7 +60,7 @@ This theme ships compiled Vite assets and an Acorn/Sage vendor tree. The directo
 1. Upload `acreline` to `/wp-content/themes/` (or use the zip from Appearance → Themes → Add New).
 2. Activate Acreline. The folder name must stay `acreline`.
 3. Optional: install Acreline Core so listings survive a theme switch; optional child theme for CSS.
-4. Go to Appearance → Acreline Setup and walk the setup wizard (identity, colors, optional demo).
+4. Go to Appearance → Theme Settings → Office setup and walk through identity, colors, and the optional demo.
 5. Appearance → Customize → Identity and Site Identity (logo) for anything you skipped. No page builder.
 6. Tools → Seed Acreline demo remains available if you prefer to load inventory outside the wizard.
 
@@ -147,6 +145,9 @@ Original house mark and horizontal lockup (not NAR / HUD / MLS artwork):
 Upload your office logo under Customize → Site Identity. Colors: Forest sample ink #141210, paper #f5f4f1, accent #1f6b4a. Footer “Equal Housing Opportunity (concept)” is sample copy — use official artwork on a licensed office. See docs/marketplace/branding.html (Documentation/branding.html in the seller pack).
 
 == Changelog ==
+
+= 1.5.12 =
+* Theme Settings is one screen for office setup, feature toggles, and support (overview, docs guides, system report, and a ticket).
 
 = 1.5.11 =
 * Own-site licensing and updates can run through Freemius, same pattern as Cobble & Candle. Product id, public key, and plan ids stay empty until pasted in. Plans: 1 site $59.99, 5 sites $99.99, unlimited $199.99, yearly.
