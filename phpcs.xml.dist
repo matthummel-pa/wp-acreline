@@ -72,6 +72,7 @@
 			<property name="text_domain" type="array">
 				<element value="acreline"/>
 				<element value="acreline-core"/>
+				<element value="acreline-demo-bar"/>
 			</property>
 		</properties>
 	</rule>

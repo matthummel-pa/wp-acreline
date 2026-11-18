@@ -10,10 +10,19 @@ parameters:
         - app
         - functions.php
         - plugins
+    # Pasted in functions.php, or defined earlier in wp-config. Not a single literal.
+    dynamicConstantNames:
+        - ACRELINE_FREEMIUS_ID
+        - ACRELINE_FREEMIUS_PUBLIC_KEY
+        - ACRELINE_FREEMIUS_PLAN_ID
+        - ACRELINE_FREEMIUS_PLAN_SINGLE
+        - ACRELINE_FREEMIUS_PLAN_FIVE
+        - ACRELINE_FREEMIUS_PLAN_UNLIMITED
     # WP-CLI isn't in the WordPress stubs. wp-cli-stubs is on dev-master because its
     # last tag only supports wordpress-stubs 6.x; composer.lock pins the exact commit.
     scanFiles:
         - vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php
+        - stubs/freemius.php
     excludePaths:
         - vendor (?)
         - node_modules (?)

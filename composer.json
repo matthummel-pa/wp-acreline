@@ -2,8 +2,8 @@
   "name": "matthummel-pa/wp-acreline",
   "type": "wordpress-theme",
   "license": "GPL-2.0-or-later",
-  "description": "Acreline — Sage 11 WordPress theme for rural listings, agents, and showing requests",
-  "homepage": "https://github.com/matthummel-pa/wp-acreline",
+  "description": "Acreline — Sage 11 WordPress theme for real estate agents, listings, and showing requests",
+  "homepage": "https://acreline.matthummel.com/",
   "authors": [
     {
       "name": "Matt Hummel",
@@ -46,6 +46,7 @@
   },
   "require": {
     "php": ">=8.3",
+    "freemius/wordpress-sdk": "^2.13",
     "roots/acorn": "^6.0"
   },
   "require-dev": {

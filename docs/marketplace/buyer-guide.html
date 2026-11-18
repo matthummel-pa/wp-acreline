@@ -83,7 +83,7 @@
         <tr><th>Menus</th><td>Assign <em>Primary Navigation</em> and <em>Footer Navigation</em>. Seed creates them if missing.</td></tr>
         <tr><th>Widgets</th><td><em>Footer</em> and <em>Primary</em> sidebars. Footer is the public one. Classic widgets (block widgets are off).</td></tr>
         <tr><th>Top Bar</th><td>Slim bar above the header — desktop only (hidden below 900 px). Enable toggle, color style (Dark / Accent / Light / Custom), announcement badge + message + link, CTA pill button, contact item toggles (phone / email / address / hours), social icon toggles, optional dismiss. All enabled items surface at the foot of the mobile nav drawer automatically.</td></tr>
-        <tr><th>GitHub</th><td>Fine-grained PAT for <strong>Appearance → Update Theme</strong>. Contents: Read. Add Actions: Read and write only to trigger rebuilds. Repo: <code>matthummel-pa/wp-acreline</code>.</td></tr>
+        <tr><th>GitHub</th><td>Author and concept-demo installs only. Fine-grained PAT for <strong>Appearance → Update Theme</strong>. Contents: Read. Add Actions: Read and write only to trigger rebuilds. Repo: <code>matthummel-pa/wp-acreline</code>. Shop buyers with a Freemius license do not need this.</td></tr>
       </tbody>
     </table>
     <p>Uncheck <em>Show concept demo banner</em> and <em>Show removable author credit</em> before a client preview. Footer copyright is always the site name and year (WordPress.org rule). The floating <strong>Colors</strong> control on the concept preview is demo chrome only — buyers set a style in Customize → Colors.</p>
@@ -206,13 +206,15 @@
     <p>Keep a child theme for CSS. After a parent update, Customizer and <code>ks_*</code> meta are unchanged.</p>
 
     <h2 id="update">11. Updating the theme</h2>
+    <p>Shop buyers with a Freemius license update from wp-admin (Dashboard → Updates, or the account screen under Appearance). No GitHub token. An expired license stops updates and support. The theme keeps working. The license screen appears only after the product id and public key are set.</p>
+    <p>Author and concept-demo installs, before that id is set, use the GitHub zip:</p>
     <ol>
       <li>Appearance → Update Theme (or upload a newer <code>acreline.zip</code>).</li>
       <li>GitHub zip: release tag <code>theme-latest</code> on <code>matthummel-pa/wp-acreline</code>.</li>
       <li>PAT: <strong>Contents: Read</strong>. Add <strong>Actions: Read and write</strong> only for Rebuild zip on GitHub.</li>
       <li>Theme files only — pages, listings, and uploads stay put.</li>
     </ol>
-    <p>If Update Theme 404s, the running PHP still has an old repo slug — upload inner <code>acreline.zip</code> once, then the updater works. Do not rename the install folder, <code>ks_*</code> meta, or the <code>keystone/v1</code> REST namespace.</p>
+    <p>If Update Theme 404s, the running PHP still has an old repo slug — upload inner <code>acreline.zip</code> once, then the updater works. Do not rename the install folder, <code>ks_*</code> meta, or the <code>keystone/v1</code> REST namespace. Where the Freemius values go: the theme’s <code>docs/FREEMIUS.md</code> (not copied into every buyer HTML page).</p>
 
     <h2 id="i18n">12. Translation</h2>
     <p>Text domain <code>acreline</code>. Domain path <code>/languages</code>. A <code>.pot</code> ships with the theme. Loco Translate or Poedit work. Gettext calls use the literal string <code>'acreline'</code> (Theme Check).</p>

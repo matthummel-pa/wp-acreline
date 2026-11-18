@@ -140,7 +140,7 @@ Keep this outline (see the file):
 5. Who it is for / what you get
 6. **Local development (this git repo)** — `bin/setup-wp.sh`, then `npm run build`
 7. Package scripts (`bin/build-theme-zip.sh`, `bin/build-install-pack.sh`) — versioned zip as `acreline-<version>.zip`, not a stale `1.2.0`
-8. GitHub `theme-latest` updater
+8. Updates — Freemius for shop buyers once `docs/FREEMIUS.md` constants are filled in; GitHub `theme-latest` for author and concept-demo installs (empty product id)
 9. Template map
 10. License GPLv2+
 

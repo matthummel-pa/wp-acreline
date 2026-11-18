@@ -1900,11 +1900,11 @@ body.nav-open .chat-widget{visibility:hidden;pointer-events:none;}
 
 /* ============================= SCAN GRIDS + STEPS + BOOKING ============================= */
 .demo-banner{
-  background:var(--ink);color:rgba(255,255,255,.78);font-family:var(--ff-mono);
-  font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;text-align:center;
-  padding:8px 16px;
+  background:var(--ink);color:#fff;font-family:var(--ff-mono);
+  font-size:.8125rem;letter-spacing:.01em;line-height:1.45;text-align:center;
+  padding:10px 16px;
 }
-.demo-banner strong{color:#fff;font-weight:500;}
+.demo-banner strong{font-weight:600;margin-right:.35em;}
 
 .scan-grid{
   display:grid;gap:16px;grid-template-columns:1fr;

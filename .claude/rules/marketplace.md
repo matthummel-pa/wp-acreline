@@ -19,12 +19,12 @@ This repo is still a **concept Sage theme**. Listings stay in-theme as a fallbac
 
 | Channel | What to ship | Honest limit |
 | --- | --- | --- |
-| **Own site** (Gumroad / Lemon Squeezy) | Full pack from `bin/build-marketplace-pack.sh` | Best margin. You set the price. |
+| **Own site** (Freemius on matthummel.com) | Theme zip from `bin/build-theme-zip.sh`, uploaded to Freemius. Same pattern as Cobble & Candle (`docs/FREEMIUS.md`). | Freemius is the merchant. Product id and public key are placeholders until Matt pastes them. No secret key in git. |
 | **ThemeForest / Envato** | Same pack: theme zip + child + Core plugin + docs + demo notes | Reviewers expect Customizer, child theme, docs, GPL assets, no dummy license. |
 | **Creative Market / TemplateMonster** | Same Envato-style pack | Same presentation rules. |
 | **WordPress.org** | Theme zip only. No bundled plugin. No CPTs in the theme. `readme.txt` + `screenshot.png` (1200×900) | Sage + Acorn + disabled Gutenberg will likely fail first review. Use WP.org as a **lite / traffic** listing later, or sell Core as a separate plugin. Do not claim this Sage zip is “WP.org ready” until a reviewer says so. |
 
-Do **not** add Freemius, Envato banners, affiliate chrome, or “upgrade to Pro” nags. WP.org and ThemeForest both reject that.
+Do **not** add Envato banners, affiliate chrome, or “upgrade to Pro” nags. WP.org and ThemeForest both reject that. Own-site Freemius (SDK init in `functions.php`, account under Appearance, no feature gates) is allowed and documented in `docs/FREEMIUS.md`. It stays inert until the product id and public key are set. Do not add a second checkout URL; shop links stay `https://matthummel.com/shop/` and `https://matthummel.com/product/acreline/`.
 
 ## A. Plugin territory and content
 
@@ -84,7 +84,7 @@ Do not `{!! $untrusted !!}`. REST / JSON-LD: `esc_url` on URLs; emails via `@jso
 
 **8.8 Credit links.** Author credit (Matt Hummel / matthummel.com) must be removable via **Appearance → Customize → Identity**. Use `rel="nofollow noopener"` on the URL. Front-end copyright is the **buyer’s site name + year**, not a locked author line.
 
-**8.9 No admin upsells.** No dashboard nags, banner ads, Freemius, Envato, or third-party product chrome.
+**8.9 No admin upsells.** No dashboard nags, banner ads, Envato chrome, or “upgrade” bars. The Freemius account screen (Appearance) is the license menu for own-site buyers, not an upsell: it only appears after the product id and public key are set, and an expired license does not turn features off.
 
 Allowed first-party admin (not an upsell):
 
@@ -124,6 +124,6 @@ Identity (phone, email, address, hours, CTA, accent, social, demo banner) comes 
 - Bundle Unsplash binaries in `dist-theme/acreline.zip`
 - Add theme GA / SEO metaboxes
 - Leave `{!! $raw !!}` or unprefixed global functions
-- Add TGMPA / Freemius / Envato admin banners
+- Add TGMPA, Envato, or Freemius admin banners (the SDK account screen under Appearance is the license menu, not a banner)
 - Claim WordPress.org approval while this is still Sage + Acorn
 - Hard-require a dofollow backlink

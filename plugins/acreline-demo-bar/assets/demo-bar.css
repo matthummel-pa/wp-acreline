@@ -1,0 +1,47 @@
+/* Acreline demo purchase bar. Uses the theme's ink, paper, and accent so it follows the active color style. */
+.demobar .i{width:1em;height:1em;flex:none}
+.demobar .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.themesw{display:flex;align-items:center;gap:4px}
+.themesw-label{display:inline-flex;align-items:center;gap:6px;color:color-mix(in srgb,var(--paper) 78%,transparent);font-size:.625rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-inline-end:4px}
+.themesw-label .i{width:16px;height:16px}
+.tsw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:8px 12px;border-radius:999px;border:1px solid transparent;background:transparent;color:color-mix(in srgb,var(--paper) 78%,transparent);font-size:.75rem;font-weight:700}
+.tsw:hover{color:var(--paper);border-color:color-mix(in srgb,var(--paper) 35%,transparent)}
+.tsw[aria-pressed="true"]{color:var(--paper);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 28%,transparent)}
+.tsw-sw{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--sw-a) 0 50%,var(--sw-b) 50% 100%);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--paper) 40%,transparent);flex:none}
+.demobar{background:color-mix(in srgb,var(--ink) 92%,var(--paper));color:var(--paper);font-size:.75rem;position:relative;z-index:80}
+.demobar[hidden]{display:none}
+.demobar-in,.demobar-strip-in{width:min(1200px,calc(100% - 32px));margin-inline:auto}
+.demobar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.demobar-brand{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.demobar-brand .i{width:14px;height:14px;color:var(--accent)}
+.demobar-tag{opacity:.75}
+.demobar-sw{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.demobar-sw::-webkit-scrollbar{display:none}
+.demobar-sw .themesw{flex:none;margin-inline:auto}
+.demobar-r{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.demobar-cta{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-inline:12px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}
+.demobar .demobar-cta:hover,.demobar .demobar-cta:focus-visible{color:#fff;background:color-mix(in srgb,var(--accent) 82%,#fff);text-decoration:none}
+.demobar-cta .i{width:14px;height:14px}
+.demobar-x{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:color-mix(in srgb,var(--paper) 70%,transparent)}
+.demobar-x:hover{color:var(--paper);background:color-mix(in srgb,var(--paper) 12%,transparent)}
+.demobar-strip{border-top:1px solid color-mix(in srgb,var(--paper) 18%,transparent);background:color-mix(in srgb,var(--ink) 96%,var(--paper))}
+.demobar-strip-in{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;min-height:44px;padding-block:6px;text-align:center}
+.demobar-strip p{margin:0}
+.demobar-by{color:color-mix(in srgb,var(--paper) 80%,transparent)}
+.demobar-photo{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none}
+.demobar button{font:inherit;cursor:pointer}
+.demobar :focus-visible{outline:2px solid var(--paper);outline-offset:2px}
+@media (max-width:639px){
+  .demobar-more{display:none}
+  .demobar-by{flex-basis:100%}
+  .demobar-tag{display:none}
+}
+@media (max-width:1023px){
+  .demobar-in{flex-wrap:wrap;row-gap:0;padding-block:4px}
+  .demobar-brand{order:1}
+  .demobar-r{order:2}
+  .demobar-sw{order:3;flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .demobar-sw{scroll-behavior:auto}
+}
