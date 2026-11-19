@@ -301,41 +301,6 @@ function ks_render_support_topics(string $topic, bool $fetch = true, string $tab
     echo '</ul>';
 }
 
-function ks_render_support_ticket(): void
-{
-    $user = wp_get_current_user();
-    ?>
-    <section class="cobble-card cobble-support">
-      <h2 class="cobble-support-title"><?php esc_html_e('Create a ticket', 'acreline'); ?></h2>
-      <p class="cobble-docs-lede"><?php esc_html_e('This emails support from this site. Leave out client names, showing details, and passwords. The system report is attached as text.', 'acreline'); ?></p>
-      <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" class="acreline-ticket">
-        <?php wp_nonce_field('ks_support_ticket'); ?>
-        <input type="hidden" name="action" value="ks_support_ticket">
-        <p>
-          <label for="acreline-ticket-subject"><?php esc_html_e('Subject', 'acreline'); ?></label>
-          <input type="text" class="large-text" id="acreline-ticket-subject" name="acreline_ticket_subject" required maxlength="140">
-        </p>
-        <p>
-          <label for="acreline-ticket-message"><?php esc_html_e('What happened', 'acreline'); ?></label>
-          <textarea class="large-text" id="acreline-ticket-message" name="acreline_ticket_message" rows="8" required maxlength="5000"></textarea>
-        </p>
-        <p class="description">
-          <?php
-            echo esc_html(sprintf(
-                /* translators: %s: the signed-in user's email address. */
-                __('Replies go to %s.', 'acreline'),
-                $user->user_email
-            ));
-    ?>
-        </p>
-        <p class="cobble-actions">
-          <button type="submit" class="button button-primary"><?php esc_html_e('Send ticket', 'acreline'); ?></button>
-        </p>
-      </form>
-    </section>
-    <?php
-}
-
 add_action('wp_ajax_ks_support_topic', function (): void {
     check_ajax_referer('ks_support', 'nonce');
     if (! current_user_can('manage_options')) {
@@ -381,46 +346,6 @@ add_action('admin_post_ks_support_test_email', function (): void {
         __('This is a test from Theme Settings. If you can read it, WordPress can send mail from this site.', 'acreline')
     );
     wp_safe_redirect(add_query_arg('ks_notice', $sent ? 'mail-sent' : 'mail-failed', ks_settings_url('support')));
-    exit;
-});
-
-add_action('admin_post_ks_support_ticket', function (): void {
-    if (! current_user_can('manage_options')) {
-        wp_die(esc_html__('You are not allowed to do that.', 'acreline'), '', ['response' => 403]);
-    }
-    check_admin_referer('ks_support_ticket');
-
-    $user = wp_get_current_user();
-    if (get_transient('acreline_ticket_'.$user->ID)) {
-        wp_safe_redirect(add_query_arg('ks_notice', 'ticket-wait', ks_settings_url('ticket')));
-        exit;
-    }
-
-    $subject = isset($_POST['acreline_ticket_subject'])
-        ? sanitize_text_field(wp_unslash((string) $_POST['acreline_ticket_subject']))
-        : '';
-    $message = isset($_POST['acreline_ticket_message'])
-        ? sanitize_textarea_field(wp_unslash((string) $_POST['acreline_ticket_message']))
-        : '';
-    $subject = mb_substr($subject, 0, 140);
-    $message = mb_substr($message, 0, 5000);
-    if ($subject === '' || $message === '' || ! is_email($user->user_email)) {
-        wp_safe_redirect(add_query_arg('ks_notice', 'ticket-invalid', ks_settings_url('ticket')));
-        exit;
-    }
-
-    $body = $message."\n\n---\n".ks_support_report();
-    $replyName = str_replace(["\r", "\n"], '', (string) $user->display_name);
-    $sent = wp_mail(
-        ks_support_email(),
-        '[Acreline] '.$subject,
-        $body,
-        ['Reply-To: '.$replyName.' <'.$user->user_email.'>']
-    );
-    if ($sent) {
-        set_transient('acreline_ticket_'.$user->ID, '1', MINUTE_IN_SECONDS);
-    }
-    wp_safe_redirect(add_query_arg('ks_notice', $sent ? 'ticket-sent' : 'ticket-failed', ks_settings_url('ticket')));
     exit;
 });
 

@@ -721,13 +721,9 @@ function render_settings_page(): void
         'docs-failed' => __('The documentation site could not be reached. Showing the last saved copy.', 'acreline'),
         'mail-sent' => __('Test email sent. Check your inbox.', 'acreline'),
         'mail-failed' => __('The test email could not be sent. Install an SMTP plugin and try again.', 'acreline'),
-        'ticket-sent' => __('Ticket sent. Replies go to your WordPress email.', 'acreline'),
-        'ticket-failed' => __('The ticket could not be sent. Email support directly, or install an SMTP plugin.', 'acreline'),
-        'ticket-invalid' => __('Add a subject and a message before sending.', 'acreline'),
-        'ticket-wait' => __('A ticket was just sent. Wait a minute before sending another.', 'acreline'),
     ];
-    if (isset($noticeText[$notice])) {
-        $noticeClass = in_array($notice, ['docs-failed', 'mail-failed', 'ticket-failed', 'ticket-invalid'], true) ? 'notice-warning' : 'notice-success';
+    if (isset($noticeText[$notice]) && $activeTab !== 'ticket') {
+        $noticeClass = in_array($notice, ['docs-failed', 'mail-failed'], true) ? 'notice-warning' : 'notice-success';
         echo '<div class="notice '.esc_attr($noticeClass).' inline" role="status"><p>'.esc_html($noticeText[$notice]).'</p></div>';
     }
     ?>
@@ -1249,7 +1245,8 @@ body.wp-admin .cobble-admin .button-primary:hover, body.wp-admin .cobble-admin .
 .acreline-support-checks li span { grid-column: 2; color: #646970; }
 .acreline-support-checks .is-problem { background: #fcf0f1; }
 .acreline-support-checks .is-check { background: #fcf9e8; }
-.acreline-ticket label { display: block; font-weight: 600; margin-bottom: 4px; }
+.cobble-docs-table table { width: 100%; border-collapse: collapse; }
+.cobble-docs-table th, .cobble-docs-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--cobble-line); vertical-align: top; }
 .cobble-card .ks-wizard { max-width: none; margin: 0; }
 .cobble-card .ks-wizard__panel { border: 0; box-shadow: none; padding: 0; }
 @media (max-width: 960px) {

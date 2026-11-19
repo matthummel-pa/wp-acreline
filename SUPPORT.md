@@ -24,7 +24,7 @@ Open **`Documentation/index.html`** in the seller pack first. That hub is what T
 | Author | [matthummel.com](https://matthummel.com/) |
 | Concept office form (demo only) | [Contact on the demo](https://acreline.matthummel.com/contact/) |
 
-There is no ticket desk or live chat in the theme. Envato item support follows that marketplace’s channel. Demo phones are `555` numbers (office `(555) 010-0455`). Demo emails use `@acreline-concept.test` and do not reach a real inbox.
+Installed sites can file a ticket from **Appearance → Theme Settings → Create a ticket**. That screen is [Theme Desk](https://github.com/matthummel-pa/wp-theme-desk). Tickets are emailed to matt@matthummel.com and saved on the site with a reference. The same screen shows the latest changelog and the support note. There is no live chat. Envato item support still follows that marketplace’s channel. Demo phones are `555` numbers (office `(555) 010-0455`). Demo emails use `@acreline-concept.test` and do not reach a real inbox.
 
 ## Almost no plugins
 
