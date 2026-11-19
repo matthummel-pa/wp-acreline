@@ -25,6 +25,7 @@
 	<file>./app</file>
 	<file>./functions.php</file>
 	<file>./plugins</file>
+	<file>./packages/theme-desk</file>
 
 	<exclude-pattern>*/vendor/*</exclude-pattern>
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
@@ -73,6 +74,7 @@
 				<element value="acreline"/>
 				<element value="acreline-core"/>
 				<element value="acreline-demo-bar"/>
+				<element value="theme-desk"/>
 			</property>
 		</properties>
 	</rule>

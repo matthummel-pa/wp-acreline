@@ -10,6 +10,7 @@ parameters:
         - app
         - functions.php
         - plugins
+        - packages/theme-desk/src
     # Pasted in functions.php, or defined earlier in wp-config. Not a single literal.
     dynamicConstantNames:
         - ACRELINE_FREEMIUS_ID

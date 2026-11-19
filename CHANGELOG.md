@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.14
+
+- **Support tickets** — Create a ticket uses [Theme Desk](https://github.com/matthummel-pa/wp-theme-desk), the public desk shared with other themes. Choose a type and how urgent it is, add the page, and choose the system report and a copy to your WordPress email. Each ticket gets a reference (AL-…), is saved on the site, and can be sent again if mail fails. Tickets go to matt@matthummel.com. The screen also shows the latest changelog and the support note. Older tickets are removed after 12 months. Privacy export and erase include them.
+
+## 1.5.13
+
+- **Support** — Tickets and the support mailto go to matt@matthummel.com.
+
 ## 1.5.12
 
 - **Theme Settings** — Office setup, feature toggles, and support are one screen under Appearance → Theme Settings. The left menu matches Cobble’s groups. Support includes the overview, a ticket to hello@matthummel.com, a system report, and the owner guides from the docs repository. Old Acreline Support and Acreline Setup links open the same page.

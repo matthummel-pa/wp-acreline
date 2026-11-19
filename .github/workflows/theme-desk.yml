@@ -1,0 +1,47 @@
+# Copy this file to .github/workflows/theme-desk.yml in each theme listed in consumers.json.
+name: Theme Desk
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [theme-desk-update]
+  schedule:
+    - cron: '0 14 * * 1'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy the package
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/theme-desk packages/theme-desk
+          git clone --depth 1 https://github.com/matthummel-pa/wp-theme-desk.git /tmp/theme-desk
+          mkdir -p packages/theme-desk
+          cp -R /tmp/theme-desk/src /tmp/theme-desk/assets /tmp/theme-desk/docs packages/theme-desk/
+          cp /tmp/theme-desk/bootstrap.php /tmp/theme-desk/CHANGELOG.md /tmp/theme-desk/README.md \
+            /tmp/theme-desk/LICENSE /tmp/theme-desk/VERSION /tmp/theme-desk/composer.json packages/theme-desk/
+
+      - name: Open a pull request when the package changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard packages/theme-desk)" ]; then
+            echo "Theme Desk is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="theme-desk/update"
+          git checkout -B "$branch"
+          git add packages/theme-desk
+          git commit -m "Update Theme Desk from matthummel-pa/wp-theme-desk."
+          git push --force-with-lease -u origin "$branch"
+          gh pr create --base main --head "$branch" --title "Update Theme Desk" --body "Copies the latest public Theme Desk package into \`packages/theme-desk\`." || gh pr view "$branch" --json url
