@@ -101,12 +101,14 @@
   border-color:var(--accent);
 }
 
-/* Keep alert-band fields on the dark sell panel readable. */
+/* Keep alert-band fields on the dark sell panel readable. The field lock above
+   sets charcoal text with !important, so these need it too, or typed text is
+   #141210 on #243028 (1.36:1, axe color-contrast). */
 .alert-panel .field label{color:rgba(255,255,255,.82);}
 .alert-panel .field input,
 .alert-panel .field select{
-  color:#fff;
-  -webkit-text-fill-color:#fff;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
   background-color:#243028;
   border-color:#c8c2b6;
   color-scheme:dark;

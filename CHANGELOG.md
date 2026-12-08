@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.15
+
+- **Form contrast** — The email and select fields on the dark listing-alert panel showed charcoal text on a dark green field (1.36:1, flagged by axe-core and the PageSpeed accessibility audit). The general field lock sets its colour with `!important`, so the panel override now does too. Text in those fields is white on `#243028` again.
+
 ## 1.5.14
 
 - **Support tickets** — Create a ticket uses [Theme Desk](https://github.com/matthummel-pa/wp-theme-desk), the public desk shared with other themes. Choose a type and how urgent it is, add the page, and choose the system report and a copy to your WordPress email. Each ticket gets a reference (AL-…), is saved on the site, and can be sent again if mail fails. Tickets go to matt@matthummel.com. The screen also shows the latest changelog and the support note. Older tickets are removed after 12 months. Privacy export and erase include them.

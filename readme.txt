@@ -3,7 +3,7 @@ Contributors: matthummel
 Requires at least: 6.6
 Tested up to: 7.0.1
 Requires PHP: 8.3
-Stable tag: 1.5.14
+Stable tag: 1.5.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, custom-colors, custom-logo, custom-menu, featured-images, footer-widgets, theme-options, threaded-comments, translation-ready
@@ -145,6 +145,9 @@ Original house mark and horizontal lockup (not NAR / HUD / MLS artwork):
 Upload your office logo under Customize → Site Identity. Colors: Forest sample ink #141210, paper #f5f4f1, accent #1f6b4a. Footer “Equal Housing Opportunity (concept)” is sample copy — use official artwork on a licensed office. See docs/marketplace/branding.html (Documentation/branding.html in the seller pack).
 
 == Changelog ==
+
+= 1.5.15 =
+* Fix: the email and select fields on the dark "get new listings" panel showed dark text on a dark field (1.36:1). They are white on dark again.
 
 = 1.5.14 =
 * Support tickets use Theme Desk (https://github.com/matthummel-pa/wp-theme-desk). The form includes a type, urgency, page address, system report, and a copy to your WordPress email. Each ticket is saved with a reference number. The same screen shows the changelog and the support note.
