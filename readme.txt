@@ -148,7 +148,7 @@ Upload your office logo under Customize → Site Identity. Colors: Forest sample
 
 = 1.5.15 =
 * Fix: the email and select fields on the dark "get new listings" panel showed dark text on a dark field (1.36:1). They are white on dark again.
-* Security: showing requests are no longer readable through the REST API (/wp-json/wp/v2/booking).
+* Security: showing requests are no longer readable through the REST API (/wp-json/wp/v2/booking), even on sites still running Acreline Core 1.0.0. Update Acreline Core to 1.0.1 as well.
 
 = 1.5.14 =
 * Support tickets use Theme Desk (https://github.com/matthummel-pa/wp-theme-desk). The form includes a type, urgency, page address, system report, and a copy to your WordPress email. Each ticket is saved with a reference number. The same screen shows the changelog and the support note.
