@@ -15,6 +15,20 @@ use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
 
+/**
+ * Keep bookings out of the REST API even when an older Acreline Core (1.0.0) registers the
+ * post type with show_in_rest on. Updating the theme alone then closes /wp/v2/booking.
+ * The keystone/v1/bookings form route is separate and unchanged. This sits above the
+ * Core guard below on purpose, so it runs when Core registers the post types.
+ */
+add_filter('register_post_type_args', function (array $args, string $postType): array {
+    if ($postType === 'booking') {
+        $args['show_in_rest'] = false;
+    }
+
+    return $args;
+}, 10, 2);
+
 if (defined('KEYSTONE_CORE_VERSION') || (defined('KS_DISABLE_THEME_CPTS') && KS_DISABLE_THEME_CPTS)) {
     return;
 }
@@ -86,19 +100,6 @@ add_action('init', function () {
         'capability_type' => 'post',
     ]);
 });
-
-/**
- * Keep bookings out of the REST API even when an older Acreline Core (1.0.0) registers the
- * post type with show_in_rest on. Updating the theme alone then closes /wp/v2/booking.
- * The keystone/v1/bookings form route is separate and unchanged.
- */
-add_filter('register_post_type_args', function (array $args, string $postType): array {
-    if ($postType === 'booking') {
-        $args['show_in_rest'] = false;
-    }
-
-    return $args;
-}, 10, 2);
 
 add_action('after_switch_theme', function () {
     flush_rewrite_rules();
