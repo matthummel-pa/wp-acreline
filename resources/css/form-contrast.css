@@ -113,6 +113,13 @@
   border-color:#c8c2b6;
   color-scheme:dark;
 }
+.alert-panel .field input:focus,
+.alert-panel .field select:focus{
+  /* keystone.css turns focused alert fields white; keep them dark so the
+     white text above stays readable while typing. */
+  background-color:#243028;
+  border-color:#fff;
+}
 .alert-panel .field input::placeholder{color:rgba(255,255,255,.72);}
 .alert-panel .field select option{
   color:#141210;
