@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.15
+
+- **Form contrast** — The email and select fields on the dark listing-alert panel showed charcoal text on a dark green field (1.36:1, flagged by axe-core and the PageSpeed accessibility audit). The general field lock sets its colour with `!important`, so the panel override now does too. Text in those fields is white on `#243028` again. They stay dark when focused, so typed text is readable too.
+- **Bookings stay private** — Showing requests (`booking` post type) had `show_in_rest` on, so anyone could list published bookings, with the visitor's name, the listing and the showing time in the title, at `/wp-json/wp/v2/booking`. Bookings are edited in classic metaboxes, so the REST API is now off for them, in the theme and in Acreline Core (1.0.1). The theme also filters `register_post_type_args`, so updating the theme alone closes the route on sites still running Core 1.0.0; update Core to 1.0.1 too. The `keystone/v1/bookings` form endpoint is unchanged.
+
 ## 1.5.14
 
 - **Support tickets** — Create a ticket uses [Theme Desk](https://github.com/matthummel-pa/wp-theme-desk), the public desk shared with other themes. Choose a type and how urgent it is, add the page, and choose the system report and a copy to your WordPress email. Each ticket gets a reference (AL-…), is saved on the site, and can be sent again if mail fails. Tickets go to matt@matthummel.com. The screen also shows the latest changelog and the support note. Older tickets are removed after 12 months. Privacy export and erase include them.
