@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/matthummel-pa/wp-acreline/releases/latest"><img alt="Version 1.6.0" src="https://img.shields.io/badge/version-1.6.0-155539?style=flat-square"></a>
+  <a href="https://github.com/matthummel-pa/wp-acreline/releases/latest"><img alt="Version 1.6.1" src="https://img.shields.io/badge/version-1.6.1-155539?style=flat-square"></a>
   <img alt="WordPress 6.6+" src="https://img.shields.io/badge/WordPress-6.6%2B-21759B?style=flat-square&logo=wordpress&logoColor=white">
   <img alt="PHP 8.3+" src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php&logoColor=white">
   <img alt="Sage 11" src="https://img.shields.io/badge/Sage-11-525DDC?style=flat-square">
@@ -163,6 +163,7 @@ Acreline has 32 server-rendered blocks: Home Hero (Ken Burns photo, mobile tilt)
 | **Theme `app/`** | Blocks, Customizer, Theme Settings, setup wizard, demo content, updater, native SEO, marketplace chrome | `app/*.php` |
 | **Pro** | Extra color styles and fonts (through `acreline/color_schemes` and `acreline/fonts`), Block Generator, Theme Desk tickets | `app/pro__premium_only/` |
 | **Theme views** | 42 Blade templates: layouts, sections, partials and block views | `resources/views/` |
+| **Acreline Installer** (plugin, optional) | Installs the free theme server to server when the host's upload limit rejects the zip | `plugins/acreline-installer/` |
 | **Demo bar** (plugin, demo site only) | Style switcher and "Get this theme" bar on acreline.matthummel.com | `plugins/acreline-demo-bar/` |
 
 **Extension points.** Filters include `acreline/is_pro`, `acreline/is_concept_demo`, `acreline/color_schemes`, `acreline/fonts`, `acreline/show_github_updater`, `acreline/support_email` and the `ks/updater_*` repo settings.
@@ -180,6 +181,7 @@ Design tokens: Forest ink `#141210`, paper `#f5f4f1`, accent `#1f6b4a` (hover `#
 | 1.4.x | Listing data model (utilities, HOA, open house, tours, land fields), agent stats and designations, booking pipeline, compare / saved / recently viewed / nearby |
 | 1.5.0 – 1.5.9 | Eight color styles, top bar, typography controls, compliance section, hero motion with reduced-motion support, Theme Settings tabs, Support page |
 | 1.5.10 – 1.5.15 | Self-hosted fonts (no Google requests), sharp portrait hero crop on phones, footer widget contrast, booking REST hardening |
+| 1.6.1 | Acreline Installer plugin for hosts with small upload limits; theme zip trimmed from 16 to 14 MB |
 | 1.6.0 | Free + Pro on Freemius: Pro color styles, fonts, Block Generator and Theme Desk tickets behind one `acreline_is_pro()` gate; honest home schema; WordPress 7.2 |
 
 **Working method.** Small PRs named after the change; every PR gets Pint, WPCS on changed lines, the matrix build, and a review before merge. After each release I audit the live demo (keyboard pass, contrast, Lighthouse) and the marketplace checklist (Theme Check, plugin-territory rules, no admin upsells). The `.claude/rules/*.md` files encode the project's non-negotiables — fiction-only data, WCAG 2.2, native SEO, marketplace rules — so AI-assisted edits stay inside them.
@@ -261,6 +263,8 @@ Updates never touch pages, posts, uploads, or settings.
 4. **Appearance → Customize → Identity** — phone, email, address, hours, header CTA, logo.
 5. Optional: upload `acreline-child.zip` (CSS that survives updates) and `acreline-core.zip` (content that survives a theme switch).
 
+**Upload limit too small?** The theme zip is about 14 MB. If the host rejects it, upload the 8 KB [`acreline-installer.zip`](https://github.com/matthummel-pa/wp-acreline/releases/latest/download/acreline-installer.zip) as a plugin, activate it, and press **Appearance → Install Acreline**. WordPress downloads the free theme from the latest release on the server, so no upload limit applies.
+
 Requirements: WordPress 6.6+, PHP 8.3+, Apache or Nginx. **No Composer or npm on the host** — the zip ships compiled assets and production vendor. Full walkthrough with screenshots: `Documentation/index.html` in the pack, or [docs/marketplace/](docs/marketplace/).
 
 Sell links stay [matthummel.com/shop](https://matthummel.com/shop/) and [matthummel.com/product/acreline](https://matthummel.com/product/acreline/).
@@ -277,9 +281,10 @@ wp-acreline/
 │   └── js/                   Front-end modules and blocks/ editor scripts
 ├── plugins/
 │   ├── acreline-core/        Companion plugin: listings, agents, bookings
-│   └── acreline-demo-bar/    Demo-site purchase bar (not in the buyer zip)
+│   ├── acreline-demo-bar/    Demo-site purchase bar (not in the buyer zip)
+│   └── acreline-installer/   Installs the free theme server to server (small upload limits)
 ├── child-theme/              Starter child theme
-├── bin/                      build-theme-zip · build-install-pack · build-marketplace-pack · build-fonts · seed-cpts · setup-wp
+├── bin/                      build-theme-zip · pack-installer · build-install-pack · build-marketplace-pack · build-fonts · seed-cpts · setup-wp
 ├── docs/
 │   ├── marketplace/          Buyer docs hub, guide, compliance checklist, screenshots
 │   ├── assets/readme/        README graphics

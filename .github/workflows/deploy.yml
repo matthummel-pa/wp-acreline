@@ -45,6 +45,11 @@ jobs:
       - name: Pack general install zip (seller / regular host)
         run: SKIP_THEME_BUILD=1 bash bin/build-install-pack.sh
 
+      - name: Pack installer plugin (hosts with a small upload limit)
+        run: |
+          bash bin/pack-installer.sh
+          unzip -Z1 dist-theme/acreline-installer.zip | grep -qx 'acreline-installer/acreline-installer.php'
+
       - name: Read theme version
         id: version
         env:
@@ -76,6 +81,7 @@ jobs:
           files: |
             dist-theme/acreline.zip
             dist-theme/acreline-free.zip
+            dist-theme/acreline-installer.zip
             dist-install/acreline-*.zip
           fail_on_unmatched_files: true
           make_latest: true
@@ -93,9 +99,11 @@ jobs:
             Regular WordPress install: download `acreline-*.zip`, extract it, then Appearance → Themes → Upload Theme and choose the inner `acreline.zip`.
             Host update: Appearance → Update Theme (theme zip only).
             Free edition: `acreline-free.zip` (no Pro code). The shop's "Download free" button links here.
+            Upload limit too small? `acreline-installer.zip` is a small plugin that installs `acreline-free.zip` server to server.
           files: |
             dist-theme/acreline.zip
             dist-theme/acreline-free.zip
+            dist-theme/acreline-installer.zip
             dist-install/acreline-*.zip
           fail_on_unmatched_files: true
           # The numbered release stays "Latest": sites read releases/latest to find updates.
