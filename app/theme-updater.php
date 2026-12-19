@@ -503,3 +503,86 @@ if (defined('WP_CLI') && WP_CLI) {
         $ok ? \WP_CLI::success($msg) : \WP_CLI::error($msg);
     });
 }
+
+/**
+ * Latest numbered release (tag v1.2.3) from GitHub, cached for six hours.
+ *
+ * deploy.yml publishes one release per theme Version (v1.6.0, v1.6.1, …) next to the rolling
+ * `theme-latest` build. Only numbered releases count as updates, so a rebuild with the same
+ * Version never shows up as a new update.
+ *
+ * @return array{version: string, package: string, url: string}|null
+ */
+function updater_latest_version_release(bool $refresh = false): ?array
+{
+    $key = 'acreline_latest_release';
+    $cached = $refresh ? false : get_transient($key);
+    if (is_array($cached)) {
+        return $cached['version'] !== '' ? $cached : null;
+    }
+
+    $r = updater_repo();
+    $release = github_get('https://api.github.com/repos/'.rawurlencode($r['owner']).'/'.rawurlencode($r['repo']).'/releases/latest');
+    $found = ['version' => '', 'package' => '', 'url' => ''];
+    $tag = is_array($release) ? (string) ($release['tag_name'] ?? '') : '';
+    if (preg_match('/^v?(\d+\.\d+\.\d+)$/', $tag, $m) && empty($release['draft']) && empty($release['prerelease'])) {
+        $asset = updater_release_zip_asset($release);
+        $package = is_array($asset) ? (string) ($asset['browser_download_url'] ?? '') : '';
+        if (str_starts_with($package, 'https://github.com/')) {
+            $found = [
+                'version' => $m[1],
+                'package' => $package,
+                'url' => esc_url_raw((string) ($release['html_url'] ?? '')),
+            ];
+        }
+    }
+
+    // A failed lookup is cached for an hour so the Updates screen never waits on GitHub repeatedly.
+    set_transient($key, $found, $found['version'] !== '' ? 6 * HOUR_IN_SECONDS : HOUR_IN_SECONDS);
+
+    return $found['version'] !== '' ? $found : null;
+}
+
+/**
+ * Tell WordPress about a newer numbered release, so Dashboard → Updates (and theme auto-updates)
+ * offer it like any other theme update. Off on installs that update through Freemius.
+ *
+ * @see https://developer.wordpress.org/reference/hooks/pre_set_site_transient_transient/
+ */
+add_filter('pre_set_site_transient_update_themes', function ($transient) {
+    if (! is_object($transient) || ! github_updater_screen_enabled()) {
+        return $transient;
+    }
+
+    $slug = get_template();
+    $installed = (string) wp_get_theme($slug)->get('Version');
+    $latest = updater_latest_version_release();
+    if ($latest === null || $installed === '') {
+        return $transient;
+    }
+
+    $item = [
+        'theme' => $slug,
+        'new_version' => $latest['version'],
+        'url' => $latest['url'],
+        'package' => $latest['package'],
+        'requires' => '6.6',
+        'requires_php' => '8.3',
+    ];
+    if (version_compare($latest['version'], $installed, '>')) {
+        $transient->response[$slug] = $item;
+        unset($transient->no_update[$slug]);
+    } else {
+        // Listing it as up to date lets WordPress show the auto-update toggle for the theme.
+        $transient->no_update[$slug] = $item;
+    }
+
+    return $transient;
+});
+
+// After the theme updates, forget the cached release so the next check starts fresh.
+add_action('upgrader_process_complete', function ($upgrader, array $options): void {
+    if (($options['type'] ?? '') === 'theme') {
+        delete_transient('acreline_latest_release');
+    }
+}, 10, 2);

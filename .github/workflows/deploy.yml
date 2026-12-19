@@ -45,6 +45,42 @@ jobs:
       - name: Pack general install zip (seller / regular host)
         run: SKIP_THEME_BUILD=1 bash bin/build-install-pack.sh
 
+      - name: Read theme version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(sed -n 's/^Version:[[:space:]]*//p' style.css | head -1 | tr -d '[:space:]')
+          if ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "style.css Version '$VERSION' is not x.y.z" >&2
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          # One numbered release per Version. A push that keeps the same Version only refreshes theme-latest.
+          if gh api "repos/${{ github.repository }}/git/ref/tags/v$VERSION" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+          # Release notes: the matching CHANGELOG.md section.
+          awk -v v="## $VERSION" '$0==v{on=1;next} /^## /{if(on)exit} on' CHANGELOG.md > release-notes.md
+          [ -s release-notes.md ] || echo "Acreline $VERSION" > release-notes.md
+
+      - name: Publish numbered release (v${{ steps.version.outputs.version }})
+        if: steps.version.outputs.exists == 'false'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.version }}
+          name: Acreline ${{ steps.version.outputs.version }}
+          body_path: release-notes.md
+          files: |
+            dist-theme/acreline.zip
+            dist-theme/acreline-free.zip
+            dist-install/acreline-*.zip
+          fail_on_unmatched_files: true
+          make_latest: true
+          target_commitish: ${{ github.sha }}
+
       - name: Publish GitHub Release (theme-latest)
         uses: softprops/action-gh-release@v2
         with:
@@ -62,7 +98,8 @@ jobs:
             dist-theme/acreline-free.zip
             dist-install/acreline-*.zip
           fail_on_unmatched_files: true
-          make_latest: true
+          # The numbered release stays "Latest": sites read releases/latest to find updates.
+          make_latest: false
           target_commitish: ${{ github.sha }}
 
       - name: Upload zip artifact

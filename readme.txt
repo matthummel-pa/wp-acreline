@@ -174,6 +174,7 @@ Upload your office logo under Customize → Site Identity. Colors: Forest sample
 * The main stylesheet is about 7% smaller.
 * Code cleanup: the full theme passes the WordPress Coding Standards check with no errors.
 * Acreline Core 1.0.2: functions use the acreline_core_ prefix (old names still work). Core, the demo bar, and the child theme are tested up to WordPress 7.2.
+* New versions show up under Dashboard → Updates on sites that update from GitHub, and theme auto-updates work.
 * Tested up to WordPress 7.2.
 
 = 1.5.15 =
