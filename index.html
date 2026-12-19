@@ -2,35 +2,123 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Acreline — WordPress Theme for Real Estate Agents</title>
-  <meta name="description" content="A Sage 11 WordPress theme for real estate agents — featured homes, agent bios, and showing requests. Gutenberg marketing pages. No page builder. No ACF. No IDX required.">
-  <meta property="og:title" content="Acreline WordPress Theme">
-  <meta property="og:description" content="Built for real estate agents. Searchable listings, agent profiles, showing requests — all in one zip.">
-  <meta property="og:image" content="https://matthummel-pa.github.io/wp-acreline/docs/marketplace/screenshots/08-topbar-desktop.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acreline: Free WordPress Theme for Real Estate Agents</title>
+  <meta name="description" content="Acreline is a free WordPress theme for solo real estate agents and small teams. Add your homes, agent bios, and a book-a-showing form without a page builder or IDX plugin.">
+  <link rel="canonical" href="https://matthummel-pa.github.io/wp-acreline/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Matt Hummel">
+  <meta name="theme-color" content="#1f6b4a">
+  <link rel="icon" href="public/images/brand/acreline-mark.svg" type="image/svg+xml">
+
+  <!-- Open Graph / social cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Acreline">
+  <meta property="og:title" content="Acreline: a free WordPress theme for real estate agents">
+  <meta property="og:description" content="Show your homes, introduce your agents, and take showing requests. Free to download, with a Pro upgrade for more styles and support.">
   <meta property="og:url" content="https://matthummel-pa.github.io/wp-acreline/">
+  <meta property="og:image" content="https://matthummel-pa.github.io/wp-acreline/docs/site/img/og-acreline.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Acreline demo homepage: a farmhouse photo with a listing search bar">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Acreline: a free WordPress theme for real estate agents">
+  <meta name="twitter:description" content="Show your homes, introduce your agents, and take showing requests. No page builder or IDX plugin needed.">
+  <meta name="twitter:image" content="https://matthummel-pa.github.io/wp-acreline/docs/site/img/og-acreline.jpg">
+
+  <!-- Fonts load without blocking the first paint; system fonts show until they arrive. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Lora:wght@600&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Lora:wght@600&amp;display=swap"></noscript>
+  <link rel="preload" as="image" href="docs/marketplace/screenshots/live/01-homepage.webp" imagesrcset="docs/site/img/01-homepage-720.webp 720w, docs/marketplace/screenshots/live/01-homepage.webp 1440w" imagesizes="540px" media="(min-width: 901px)">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://matthummel-pa.github.io/wp-acreline/#theme",
+        "name": "Acreline",
+        "description": "A WordPress theme for solo real estate agents and small teams: listings, agent profiles, and showing requests built on the block editor.",
+        "applicationCategory": "WebApplication",
+        "applicationSubCategory": "WordPress theme",
+        "operatingSystem": "WordPress 6.6 or later, PHP 8.3 or later",
+        "softwareVersion": "1.6.2",
+        "license": "https://www.gnu.org/licenses/gpl-2.0.html",
+        "url": "https://matthummel-pa.github.io/wp-acreline/",
+        "downloadUrl": "https://github.com/matthummel-pa/wp-acreline/releases/latest/download/acreline-free.zip",
+        "screenshot": "https://matthummel-pa.github.io/wp-acreline/docs/marketplace/screenshots/live/01-homepage.webp",
+        "sameAs": [
+          "https://matthummel.com/product/acreline/",
+          "https://github.com/matthummel-pa/wp-acreline"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "name": "Acreline (free version)",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Matt Hummel",
+          "url": "https://matthummel.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://matthummel-pa.github.io/wp-acreline/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between Acreline Free and Acreline Pro?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Free has every page template, all 32 blocks, listings, agent profiles, showing requests, the setup wizard, three color styles, and three fonts. Pro adds five more color styles, seven more fonts, the Block Generator, and email support with a ticket form in your dashboard." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Acreline pull listings from the MLS?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Acreline has no MLS or IDX feed. You add each home yourself in WordPress, which suits agents who want to feature their own listings. If you want a full MLS search later, you can add an IDX plugin alongside the theme." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a page builder, ACF, or other plugins?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Pages use the normal WordPress block editor with Acreline's own blocks, and listings, agents, and bookings have their own forms in the dashboard. No other plugins are required." }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do showing requests go?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Each request is saved as a Booking in your WordPress dashboard, where you move it from Requested to Confirmed to Completed. The theme does not email requests on its own, and nothing is sent to an outside service." }
+          },
+          {
+            "@type": "Question",
+            "name": "What hosting does Acreline need?",
+            "acceptedAnswer": { "@type": "Answer", "text": "WordPress 6.6 or later and PHP 8.3 or later on Apache or Nginx. The zip already contains everything it needs, so your host does not need Composer or Node." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <style>
-    /* ── Reset & base ── */
+    /* ── Base ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --ink:    #141210;
       --paper:  #f5f4f1;
+      --white:  #fff;
       --green:  #1f6b4a;
       --green2: #155539;
-      --green3: #0d3d2a;
       --mint:   #e8f4ed;
-      --sand:   #e8e3d8;
-      --muted:  #6b6560;
+      --mint-b: #b8dac8;
+      --muted:  #5c5752;
       --border: #d8d4cc;
       --shadow: 0 1px 3px rgba(20,18,16,.08), 0 4px 16px rgba(20,18,16,.06);
       --r:      10px;
       --r-lg:   16px;
-      --font:   'Inter', system-ui, sans-serif;
-      --serif:  'Lora', Georgia, serif;
+      --font:   'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --serif:  'Lora', Georgia, 'Times New Roman', serif;
       --nav-h:  64px;
     }
     html { scroll-behavior: smooth; font-size: 16px; }
@@ -38,1368 +126,822 @@
       font-family: var(--font);
       color: var(--ink);
       background: var(--paper);
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-    img { max-width: 100%; display: block; }
-    a { color: var(--green); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--green); text-underline-offset: 3px; }
+    a:hover { color: var(--green2); }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 4px; }
     code {
-      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+      font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
       font-size: .875em;
       background: rgba(20,18,16,.06);
       padding: 2px 6px;
       border-radius: 4px;
     }
-    pre {
-      background: #1a1614;
-      color: #e8e3d8;
-      border-radius: var(--r);
-      padding: 20px 24px;
-      overflow-x: auto;
-      font-size: .875rem;
-      line-height: 1.7;
+    h1, h2, h3 { line-height: 1.2; }
+    ul[role="list"] { list-style: none; }
+    [id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
+
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 200;
+      background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 700;
     }
-    pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
-    h1,h2,h3,h4 { line-height: 1.25; }
-    ul { list-style: none; }
+    .skip-link:focus { top: 12px; color: #fff; }
+    .visually-hidden {
+      position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+    }
 
     /* ── Layout ── */
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-    .wrap--narrow { max-width: 760px; }
-    section { padding: 80px 0; }
-    section:nth-child(even) { background: #fff; }
+    .wrap--narrow { max-width: 800px; }
+    .band { padding: 88px 0; }
+    .band--white { background: var(--white); }
+    .band--mint { background: var(--mint); }
 
-    /* ── Nav ── */
-    .site-nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(245,244,241,.95);
+    /* ── Header / nav ── */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(245,244,241,.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      height: var(--nav-h);
     }
-    .site-nav__inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 100%;
-    }
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .nav-logo__mark {
-      width: 32px; height: 32px;
-      background: var(--green);
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      font-size: 1rem;
-      font-weight: 800;
-      color: #fff;
-      flex-shrink: 0;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .site-header__inner { display: flex; align-items: center; justify-content: space-between; min-height: var(--nav-h); gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; color: var(--ink); text-decoration: none; min-height: 44px; }
+    .brand:hover { color: var(--ink); }
+    .brand img { width: 32px; height: 32px; }
+    .nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
     .nav-links a {
-      font-size: .875rem;
-      font-weight: 500;
-      color: var(--muted);
-      padding: 6px 10px;
-      border-radius: 6px;
-      transition: color .15s, background .15s;
+      display: inline-flex; align-items: center; min-height: 44px;
+      font-size: .9rem; font-weight: 600; color: var(--muted);
+      padding: 0 12px; border-radius: 8px; text-decoration: none;
     }
-    .nav-links a:hover { color: var(--ink); background: rgba(20,18,16,.06); text-decoration: none; }
-    .nav-links .nav-cta {
-      background: var(--green);
-      color: #fff;
-      font-weight: 700;
-      padding: 8px 16px;
-      margin-left: 6px;
-    }
+    .nav-links a:hover { color: var(--ink); background: rgba(20,18,16,.06); }
+    .nav-links .nav-cta { background: var(--green); color: #fff; margin-left: 8px; padding: 0 18px; }
     .nav-links .nav-cta:hover { background: var(--green2); color: #fff; }
-    .nav-toggle { display: none; }
+    .nav-toggle {
+      display: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+      font: inherit; font-size: .9rem; font-weight: 700; color: var(--ink);
+      background: var(--white); border: 1.5px solid var(--border); border-radius: 8px; cursor: pointer;
+    }
 
-    /* ── Hero ── */
-    .hero {
-      padding: 100px 0 80px;
-      background: linear-gradient(160deg, #f0f7f3 0%, var(--paper) 60%);
-      overflow: hidden;
-      position: relative;
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231f6b4a' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-      pointer-events: none;
-    }
-    .hero__inner {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-    .hero__badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--mint);
-      border: 1px solid #b8dac8;
-      color: var(--green2);
-      font-size: .78rem;
-      font-weight: 700;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 20px;
-      margin-bottom: 20px;
-    }
-    .hero__badge::before { content: '🌿'; }
-    .hero__title {
-      font-family: var(--serif);
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.15;
-      margin-bottom: 20px;
-    }
-    .hero__title em { font-style: normal; color: var(--green); }
-    .hero__lede {
-      font-size: 1.1rem;
-      color: var(--muted);
-      margin-bottom: 32px;
-      max-width: 480px;
-    }
-    .hero__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    /* ── Buttons ── */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: var(--r);
-      font-weight: 700;
-      font-size: .9rem;
-      transition: all .15s;
-      cursor: pointer;
-      border: none;
-      text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 0 22px; border-radius: var(--r);
+      font-weight: 700; font-size: .95rem; text-decoration: none;
+      transition: background-color .15s, border-color .15s, color .15s;
     }
     .btn--primary { background: var(--green); color: #fff; box-shadow: 0 2px 8px rgba(31,107,74,.25); }
-    .btn--primary:hover { background: var(--green2); text-decoration: none; color: #fff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(31,107,74,.3); }
-    .btn--outline { background: #fff; color: var(--ink); border: 1.5px solid var(--border); }
-    .btn--outline:hover { border-color: var(--green); color: var(--green); text-decoration: none; }
-    .btn--ghost { background: transparent; color: var(--muted); border: 1.5px solid var(--border); }
-    .btn--ghost:hover { color: var(--ink); border-color: #aaa; text-decoration: none; }
-    .hero__meta {
-      margin-top: 32px;
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
+    .btn--primary:hover { background: var(--green2); color: #fff; }
+    .btn--outline { background: var(--white); color: var(--ink); border: 1.5px solid var(--border); }
+    .btn--outline:hover { border-color: var(--green); color: var(--green2); }
+
+    /* ── Hero ── */
+    .hero { padding: 88px 0 72px; background: linear-gradient(160deg, #eaf4ee 0%, var(--paper) 65%); }
+    .hero__inner { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+    .eyebrow {
+      display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--green2); margin-bottom: 14px;
     }
-    .hero__meta-item { font-size: .8rem; color: var(--muted); }
-    .hero__meta-item strong { color: var(--ink); }
-    .hero__screenshot {
-      border-radius: var(--r-lg);
-      overflow: hidden;
-      box-shadow: 0 8px 40px rgba(20,18,16,.18);
-      border: 1px solid var(--border);
-      aspect-ratio: 16/10;
-      background: #ddd;
-      position: relative;
+    .hero h1 {
+      font-family: var(--serif); font-weight: 600;
+      font-size: clamp(2.1rem, 4.4vw, 3.3rem); margin-bottom: 20px; color: var(--ink);
     }
-    .hero__screenshot img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: top;
+    .hero h1 span { color: var(--green); }
+    .hero__lede { font-size: 1.15rem; color: var(--muted); max-width: 34em; margin-bottom: 28px; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero__note { margin-top: 14px; font-size: .88rem; color: var(--muted); }
+    .hero__facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 28px; font-size: .85rem; color: var(--muted); list-style: none; }
+    .hero__facts strong { color: var(--ink); }
+    .hero__shot {
+      border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--border);
+      box-shadow: 0 10px 40px rgba(20,18,16,.16); background: #e6e2da; aspect-ratio: 1440 / 1100;
+    }
+    .hero__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .hero__shot figcaption { padding: 10px 14px; font-size: .82rem; color: var(--muted); background: var(--white); }
+
+    /* ── Section headings ── */
+    .section-head { margin-bottom: 44px; max-width: 720px; }
+    .section-head--center { text-align: center; margin-left: auto; margin-right: auto; }
+    .section-head h2 {
+      font-family: var(--serif); font-weight: 600;
+      font-size: clamp(1.6rem, 3vw, 2.25rem); margin-bottom: 12px;
+    }
+    .section-head p { font-size: 1.08rem; color: var(--muted); }
+
+    /* ── Fit ("who it's for") ── */
+    .fit { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .fit__card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 28px; }
+    .fit__card h3 { font-size: 1.05rem; margin-bottom: 14px; }
+    .fit__card ul { display: grid; gap: 10px; list-style: none; }
+    .fit__card li { position: relative; padding-left: 28px; color: var(--muted); }
+    .fit__card li::before { position: absolute; left: 0; top: 0; font-weight: 800; }
+    .fit__card--yes li::before { content: '✓'; color: var(--green); }
+    .fit__card--no li::before { content: '–'; color: var(--muted); }
+
+    /* ── Feature groups ── */
+    .feature-groups { display: grid; gap: 56px; }
+    .feature-group h3 {
+      font-size: 1.25rem; margin-bottom: 6px; display: flex; align-items: center; gap: 10px;
+    }
+    .feature-group > p { color: var(--muted); margin-bottom: 20px; max-width: 46em; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; }
+    .feature { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 22px; }
+    .feature h4 { font-size: 1rem; margin-bottom: 6px; }
+    .feature p { font-size: .92rem; color: var(--muted); line-height: 1.6; }
+    .tag-pro {
+      display: inline-block; vertical-align: middle; margin-left: 6px;
+      font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+      background: var(--ink); color: #fff; padding: 2px 8px; border-radius: 20px;
     }
 
-    /* ── Section headers ── */
-    .section-label {
-      display: inline-block;
-      font-size: .72rem;
-      font-weight: 800;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--green);
-      margin-bottom: 10px;
+    /* ── Screenshots ── */
+    .shot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; }
+    .shot a {
+      display: block; border-radius: var(--r); overflow: hidden; background: var(--white);
+      border: 1px solid var(--border); box-shadow: var(--shadow); text-decoration: none; color: inherit;
     }
-    .section-title {
-      font-family: var(--serif);
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 12px;
-    }
-    .section-lede {
-      font-size: 1.05rem;
-      color: var(--muted);
-      max-width: 600px;
-    }
-    .section-head { margin-bottom: 48px; }
-    .section-head--center { text-align: center; }
-    .section-head--center .section-lede { margin: 0 auto; }
+    .shot a:hover { border-color: var(--green); }
+    .shot img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; object-position: top; background: #e6e2da; }
+    .shot__label { display: block; padding: 12px 14px; font-size: .88rem; }
+    .shot__label strong { display: block; color: var(--ink); }
+    .shot__label span { color: var(--muted); }
+    .phones { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 28px; list-style: none; }
+    .phones img { aspect-ratio: 390 / 844; object-fit: cover; object-position: top; }
+    .phones .shot__label { text-align: center; font-weight: 600; }
+    .note { margin-top: 20px; font-size: .9rem; color: var(--muted); text-align: center; }
 
-    /* ── Stats bar ── */
-    .stats-bar {
-      background: var(--ink);
-      padding: 28px 0;
-    }
-    .stats-bar__grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-      text-align: center;
-    }
-    .stats-bar__num {
-      font-size: 2rem;
-      font-weight: 800;
-      color: #fff;
-      line-height: 1;
-      margin-bottom: 4px;
-    }
-    .stats-bar__label { font-size: .8rem; color: rgba(255,255,255,.55); }
+    /* ── Tables ── */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--white); }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    caption { text-align: left; padding: 16px 20px 0; font-size: .9rem; color: var(--muted); }
+    th, td { padding: 14px 20px; text-align: left; vertical-align: top; border-bottom: 1px solid #ece8e1; }
+    thead th { background: var(--mint); color: var(--green2); font-weight: 800; border-bottom: 2px solid var(--mint-b); }
+    tbody th { font-weight: 600; }
+    tbody tr:last-child > * { border-bottom: none; }
+    .compare td { width: 30%; }
+    .yes { color: var(--green2); font-weight: 700; }
+    .no { color: var(--muted); }
+    .table-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 
-    /* ── Differentiators table ── */
-    .diff-table-wrap { overflow-x: auto; }
-    .diff-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: .9rem;
-    }
-    .diff-table th {
-      text-align: left;
-      padding: 12px 16px;
-      background: var(--mint);
-      color: var(--green2);
-      font-weight: 700;
-      border-bottom: 2px solid #b8dac8;
-      white-space: nowrap;
-    }
-    .diff-table th:first-child { border-radius: var(--r) 0 0 0; }
-    .diff-table th:last-child { border-radius: 0 var(--r) 0 0; }
-    .diff-table td {
-      padding: 12px 16px;
-      border-bottom: 1px solid #f0ede8;
-      vertical-align: middle;
-    }
-    .diff-table tr:last-child td { border-bottom: none; }
-    .diff-table tr:hover td { background: var(--mint); }
-    .diff-table .check { color: var(--green); font-size: 1.1rem; }
-    .diff-table .cross { color: #c0392b; font-size: 1.1rem; }
-    .diff-table .note { font-size: .8rem; color: var(--muted); }
+    /* ── "You won't need" list ── */
+    .skip-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; }
+    .skip-list li { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 20px 22px; }
+    .skip-list strong { display: block; margin-bottom: 4px; }
+    .skip-list span { font-size: .92rem; color: var(--muted); }
 
-    /* ── Feature cards ── */
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 20px;
-    }
-    .feature-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
-      padding: 24px;
-      transition: border-color .2s, box-shadow .2s, transform .2s;
-    }
-    .feature-card:hover { border-color: #a8d4bc; box-shadow: var(--shadow); transform: translateY(-2px); }
-    .feature-card__icon { font-size: 1.8rem; margin-bottom: 14px; }
-    .feature-card__title { font-weight: 700; font-size: .95rem; color: var(--ink); margin-bottom: 6px; }
-    .feature-card__desc { font-size: .85rem; color: var(--muted); line-height: 1.55; }
+    /* ── Where things live ── */
+    .where { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; }
+    .where li { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px; }
+    .where h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .where .path { display: block; font-size: .82rem; font-weight: 700; color: var(--green2); margin-bottom: 10px; }
+    .where p { font-size: .92rem; color: var(--muted); }
 
-    /* ── Screenshots grid ── */
-    .screenshot-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+    /* ── Disclosure panels (developer details, FAQ) ── */
+    details.panel { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); }
+    details.panel + details.panel { margin-top: 10px; }
+    details.panel > summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px;
+      min-height: 56px; padding: 14px 20px; font-weight: 700; font-size: 1rem;
     }
-    .screenshot-item {
-      border-radius: var(--r);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      transition: transform .2s, box-shadow .2s;
-      display: block;
-      text-decoration: none;
+    details.panel > summary::-webkit-details-marker { display: none; }
+    details.panel > summary::before {
+      content: '+'; flex: 0 0 24px; height: 24px; display: grid; place-items: center;
+      border-radius: 50%; background: var(--mint); color: var(--green2); font-weight: 800;
     }
-    .screenshot-item:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(20,18,16,.15); }
-    .screenshot-item img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; }
-    .screenshot-item__label {
-      padding: 10px 14px;
-      font-size: .8rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: #fff;
-    }
-    .screenshot-wide { grid-column: 1 / -1; }
-    .screenshot-wide img { aspect-ratio: 21/9; object-position: top; }
-    .screenshot-phones {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 16px;
-      margin-top: 16px;
-    }
-    .screenshot-phones .screenshot-item img { aspect-ratio: 9/19; object-position: top; }
+    details.panel[open] > summary::before { content: '−'; }
+    .panel__body { padding: 0 20px 22px 56px; color: var(--muted); }
+    .panel__body p + p { margin-top: 10px; }
+    .panel__body ul { margin: 10px 0 0 18px; display: grid; gap: 6px; }
+    .block-list { columns: 2 260px; column-gap: 32px; list-style: none; margin: 4px 0 0 !important; display: block !important; }
+    .block-list li { break-inside: avoid; padding: 6px 0; border-bottom: 1px solid #f0ede8; font-size: .92rem; }
+    .block-list strong { color: var(--ink); }
 
-    /* ── Blocks table ── */
-    .blocks-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 10px;
+    /* ── Install ── */
+    .install { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .install__card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 28px; }
+    .install__card h3 { font-size: 1.15rem; margin-bottom: 16px; }
+    .steps { counter-reset: step; list-style: none; display: grid; gap: 14px; }
+    .steps li { counter-increment: step; position: relative; padding-left: 44px; color: var(--muted); }
+    .steps li strong { color: var(--ink); }
+    .steps li::before {
+      content: counter(step); position: absolute; left: 0; top: 0;
+      width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--green); color: #fff; font-weight: 800; font-size: .85rem;
     }
-    .block-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 14px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-    }
-    .block-row__icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
-    .block-row__name { font-weight: 700; font-size: .87rem; color: var(--ink); }
-    .block-row__desc { font-size: .8rem; color: var(--muted); margin-top: 2px; line-height: 1.45; }
-
-    /* ── Two-column info sections ── */
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
-    .two-col--reverse > *:first-child { order: 2; }
-    .two-col--reverse > *:last-child { order: 1; }
-
-    /* ── Info table ── */
-    .info-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-    .info-table th {
-      text-align: left; padding: 10px 14px;
-      background: var(--mint);
-      color: var(--green2);
-      font-weight: 700;
-      border-bottom: 2px solid #b8dac8;
-    }
-    .info-table td { padding: 10px 14px; border-bottom: 1px solid #f0ede8; vertical-align: top; }
-    .info-table tr:last-child td { border-bottom: none; }
-    .info-table code { font-size: .82rem; }
-
-    /* ── Steps ── */
-    .steps { display: flex; flex-direction: column; gap: 16px; }
-    .step {
-      display: flex;
-      gap: 18px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
-      padding: 22px 24px;
-    }
-    .step__num {
-      width: 36px; height: 36px;
-      flex-shrink: 0;
-      background: var(--green);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: .9rem;
-      font-weight: 800;
-      color: #fff;
-      margin-top: 2px;
-    }
-    .step__title { font-weight: 700; font-size: .95rem; color: var(--ink); margin-bottom: 5px; }
-    .step__desc { font-size: .875rem; color: var(--muted); line-height: 1.55; }
-    .step__desc code { font-size: .82rem; }
-
-    /* ── Customizer reference ── */
-    .cust-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 14px;
-    }
-    .cust-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      padding: 18px 20px;
-    }
-    .cust-card__section {
-      font-size: .72rem;
-      font-weight: 800;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: var(--green);
-      margin-bottom: 8px;
-    }
-    .cust-card__desc { font-size: .85rem; color: var(--muted); line-height: 1.5; }
-
-    /* ── Top bar visual ── */
-    .topbar-demo {
-      border-radius: var(--r-lg);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-    .topbar-demo__bar {
-      background: var(--ink);
-      padding: 8px 20px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      font-size: .78rem;
-      color: rgba(255,255,255,.8);
-    }
-    .topbar-demo__bar-left { display: flex; gap: 12px; }
-    .topbar-demo__bar-center { flex: 1; text-align: center; }
-    .topbar-demo__badge { background: var(--green); color: #fff; font-size: .68rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-right: 6px; }
-    .topbar-demo__bar-right { display: flex; align-items: center; gap: 14px; }
-    .topbar-demo__cta { background: var(--green); color: #fff; font-size: .72rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
-    .topbar-demo__header { background: #fff; padding: 12px 20px; border-top: 1px solid #eee; display: flex; align-items: center; gap: 14px; font-size: .8rem; color: #666; }
-    .topbar-demo__logo { font-weight: 800; color: var(--ink); font-size: .95rem; flex: 1; }
-    .topbar-demo__img { background: #e5f5ed; }
-    .topbar-demo__img img { width: 100%; height: 280px; object-fit: cover; object-position: top; }
-
-    /* ── FAQ ── */
-    .faq-list { display: flex; flex-direction: column; gap: 6px; }
-    .faq-item { border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; background: #fff; }
-    .faq-item summary {
-      padding: 16px 20px;
-      font-weight: 600;
-      font-size: .93rem;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary::before { content: '+'; font-size: 1.1rem; font-weight: 700; color: var(--green); width: 20px; flex-shrink: 0; }
-    .faq-item[open] summary::before { content: '−'; }
-    .faq-item[open] summary { color: var(--green); }
-    .faq-body { padding: 0 20px 16px 52px; font-size: .9rem; color: var(--muted); line-height: 1.65; }
-
-    /* ── Support card ── */
-    .support-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 16px;
-    }
-    .support-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
-      padding: 24px;
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color .2s, box-shadow .2s, transform .2s;
-    }
-    .support-card:hover { border-color: var(--green); box-shadow: var(--shadow); transform: translateY(-2px); text-decoration: none; }
-    .support-card__icon { font-size: 1.6rem; flex-shrink: 0; }
-    .support-card__title { font-weight: 700; font-size: .93rem; color: var(--ink); margin-bottom: 4px; }
-    .support-card__url { font-size: .8rem; color: var(--muted); }
-
-    /* ── Requirements pill list ── */
-    .req-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
-    .req-pill {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      padding: 16px 18px;
-    }
-    .req-pill__label { font-size: .73rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--green); margin-bottom: 4px; }
-    .req-pill__value { font-size: .95rem; font-weight: 700; color: var(--ink); }
-
-    /* ── Pack table ── */
-    .pack-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-    .pack-table th { text-align: left; padding: 10px 14px; background: var(--mint); color: var(--green2); font-weight: 700; border-bottom: 2px solid #b8dac8; }
-    .pack-table td { padding: 10px 14px; border-bottom: 1px solid #f0ede8; }
-    .pack-table tr:last-child td { border-bottom: none; }
-
-    /* ── Admin reference ── */
-    .admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-    .admin-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
-      padding: 24px;
-    }
-    .admin-card__path { font-size: .75rem; color: var(--green); font-weight: 700; letter-spacing: .04em; margin-bottom: 8px; }
-    .admin-card__name { font-size: 1rem; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
-    .admin-card__desc { font-size: .85rem; color: var(--muted); line-height: 1.5; }
+    .reqs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px; list-style: none; }
+    .reqs li { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); padding: 14px 18px; }
+    .reqs span { display: block; font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--green2); }
+    .reqs strong { font-size: 1rem; }
 
     /* ── Callout ── */
     .callout {
-      background: var(--mint);
-      border: 1px solid #b8dac8;
-      border-left: 4px solid var(--green);
-      border-radius: 0 var(--r) var(--r) 0;
-      padding: 16px 20px;
-      font-size: .9rem;
-      color: #2a4a38;
-      margin: 24px 0;
+      margin-top: 24px; padding: 16px 20px; border-radius: 0 var(--r) var(--r) 0;
+      background: #fff8e6; border: 1px solid #f0c842; border-left: 4px solid #b8860b; color: #4a3600; font-size: .95rem;
     }
-    .callout strong { font-weight: 700; }
-    .callout--warn { background: #fff8e6; border-color: #f0c842; border-left-color: #d4a017; color: #5a4200; }
-    .callout--warn strong { color: #3d2e00; }
 
-    /* ── Version badge ── */
-    .version-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--green);
-      color: #fff;
-      font-size: .78rem;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 20px;
+    /* ── Help cards ── */
+    .help { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; }
+    .help a {
+      display: block; height: 100%; background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 22px; text-decoration: none; color: inherit;
     }
+    .help a:hover { border-color: var(--green); }
+    .help strong { display: block; color: var(--ink); margin-bottom: 4px; }
+    .help span { font-size: .9rem; color: var(--muted); }
+
+    /* ── Closing CTA ── */
+    .cta-band { background: var(--green2); color: #fff; text-align: center; padding: 72px 0; }
+    .cta-band h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 12px; }
+    .cta-band p { color: #e3f1e9; margin-bottom: 28px; font-size: 1.08rem; }
+    .cta-band .hero__actions { justify-content: center; }
+    .cta-band .btn--primary { background: #fff; color: var(--green2); }
+    .cta-band .btn--primary:hover { background: var(--mint); color: var(--green2); }
+    .cta-band .btn--outline { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+    .cta-band .btn--outline:hover { border-color: #fff; color: #fff; }
+    .cta-band :focus-visible { outline-color: #fff; }
 
     /* ── Footer ── */
-    .site-footer {
-      background: var(--ink);
-      color: rgba(255,255,255,.65);
-      padding: 48px 0 32px;
-    }
-    .footer-inner {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 1fr;
-      gap: 40px;
-      margin-bottom: 40px;
-    }
-    .footer-brand .nav-logo { color: #fff; margin-bottom: 12px; }
-    .footer-brand p { font-size: .85rem; line-height: 1.6; max-width: 260px; }
-    .footer-col h4 { font-size: .82rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: rgba(255,255,255,.9); margin-bottom: 14px; }
-    .footer-col a { display: block; font-size: .85rem; color: rgba(255,255,255,.6); margin-bottom: 8px; transition: color .15s; }
-    .footer-col a:hover { color: #fff; text-decoration: none; }
+    .site-footer { background: var(--ink); color: #c9c4bd; padding: 56px 0 32px; font-size: .92rem; }
+    .site-footer a { color: #e8e3d8; text-decoration: none; }
+    .site-footer a:hover { color: #fff; text-decoration: underline; }
+    .site-footer :focus-visible { outline-color: #8fd1ad; }
+    .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .footer-grid .brand { color: #fff; margin-bottom: 10px; }
+    .footer-grid h2 { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: #fff; margin-bottom: 12px; }
+    .footer-grid ul { list-style: none; display: grid; gap: 0; }
+    .footer-grid ul a { display: inline-flex; align-items: center; min-height: 44px; }
+    .footer-bottom a { text-decoration: underline; }
     .footer-bottom {
-      padding-top: 24px;
-      border-top: 1px solid rgba(255,255,255,.1);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: .82rem;
-      gap: 16px;
-      flex-wrap: wrap;
+      padding-top: 24px; border-top: 1px solid rgba(255,255,255,.14);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: .85rem; color: #a9a39b;
     }
-    .footer-bottom a { color: rgba(255,255,255,.55); }
-    .footer-bottom a:hover { color: #fff; text-decoration: none; }
-    .footer-fiction { font-size: .78rem; color: rgba(255,255,255,.35); }
-
-    /* ── Anchor offset for sticky nav ── */
-    [id] { scroll-margin-top: calc(var(--nav-h) + 12px); }
 
     /* ── Responsive ── */
+    @media (max-width: 960px) {
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        background: var(--paper); border-bottom: 1px solid var(--border); padding: 8px 16px 16px;
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-links a { display: flex; padding: 0 12px; }
+      .nav-links .nav-cta { margin: 8px 0 0; justify-content: center; }
+      .site-header__inner { position: relative; }
+    }
     @media (max-width: 900px) {
-      .hero__inner { grid-template-columns: 1fr; }
-      .hero__screenshot { display: none; }
-      .two-col { grid-template-columns: 1fr; gap: 32px; }
-      .two-col--reverse > * { order: unset !important; }
-      .stats-bar__grid { grid-template-columns: repeat(2, 1fr); }
-      .screenshot-grid { grid-template-columns: 1fr 1fr; }
-      .screenshot-phones { grid-template-columns: repeat(3, 1fr); }
-      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .hero__inner, .fit, .install { grid-template-columns: 1fr; }
+      .hero__visual { display: none; }
+      .shot-grid { grid-template-columns: 1fr 1fr; }
+      .phones { grid-template-columns: repeat(3, 1fr); }
+      .where, .help, .feature-grid, .skip-list { grid-template-columns: 1fr 1fr; }
+      .reqs { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 640px) {
-      section { padding: 56px 0; }
-      .screenshot-grid { grid-template-columns: 1fr; }
-      .screenshot-phones { grid-template-columns: repeat(2, 1fr); }
-      .screenshot-wide { grid-column: 1; }
-      .nav-links { display: none; }
-      .nav-toggle {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        font-size: .85rem;
-        font-weight: 600;
-        color: var(--ink);
-        background: none;
-        border: 1.5px solid var(--border);
-        border-radius: 8px;
-        padding: 7px 12px;
-        cursor: pointer;
-      }
-      .footer-inner { grid-template-columns: 1fr; }
-      .stats-bar__grid { grid-template-columns: repeat(2, 1fr); }
-      .hero { padding: 60px 0 56px; }
-      .topbar-demo__bar-left,
-      .topbar-demo__bar-right { display: none; }
+      .band { padding: 60px 0; }
+      .hero { padding: 56px 0 52px; }
+      .shot-grid, .where, .help, .feature-grid, .skip-list, .footer-grid { grid-template-columns: 1fr; }
+      .phones { grid-template-columns: repeat(2, 1fr); }
+      .hero__actions .btn { flex: 1 1 100%; }
+      .panel__body { padding-left: 20px; }
+      th, td { padding: 12px 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
 
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ══ NAV ══════════════════════════════════════════════════════════════════ -->
-<nav class="site-nav" aria-label="Primary navigation">
-  <div class="wrap">
-    <div class="site-nav__inner">
-      <a href="#" class="nav-logo" aria-label="Acreline home">
-        <span class="nav-logo__mark" aria-hidden="true">A</span>
-        Acreline
-      </a>
-      <ul class="nav-links" role="list">
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a href="./" class="brand">
+      <img src="public/images/brand/acreline-mark.svg" alt="" width="32" height="32">
+      Acreline
+    </a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span aria-hidden="true">☰</span> Menu
+      </button>
+      <ul class="nav-links" id="nav-links">
         <li><a href="#features">Features</a></li>
         <li><a href="#screenshots">Screenshots</a></li>
-        <li><a href="#blocks">Blocks</a></li>
-        <li><a href="#customizer">Customizer</a></li>
+        <li><a href="#free-vs-pro">Free vs Pro</a></li>
         <li><a href="#install">Install</a></li>
-        <li><a href="#support">Support</a></li>
-        <li><a href="https://acreline.matthummel.com/" target="_blank" rel="noopener">Demo ↗</a></li>
-        <li><a href="https://matthummel.com/product/acreline/" target="_blank" rel="noopener" class="nav-cta">Get Pro</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="docs/marketplace/index.html">Docs</a></li>
+        <li><a href="https://acreline.matthummel.com/">Live demo</a></li>
+        <li><a href="https://github.com/matthummel-pa/wp-acreline/releases/latest/download/acreline-free.zip" class="nav-cta">Download free</a></li>
       </ul>
-      <button class="nav-toggle" aria-label="Open menu" onclick="document.querySelector('.nav-links').style.display='flex';document.querySelector('.nav-links').style.flexDirection='column';this.style.display='none'">☰ Menu</button>
-    </div>
-  </div>
-</nav>
-
-<!-- ══ HERO ═════════════════════════════════════════════════════════════════ -->
-<header class="hero">
-  <div class="wrap">
-    <div class="hero__inner">
-      <div>
-        <div class="hero__badge">WordPress Theme · v1.6.0 · Free + Pro</div>
-        <h1 class="hero__title">Built for <em>real estate agents</em></h1>
-        <p class="hero__lede">
-          Acreline gives solo agents and small teams featured homes, agent bios,
-          and showing requests in one WordPress zip — no page builder, no ACF, no IDX required.
-        </p>
-        <div class="hero__actions">
-          <a href="https://matthummel.com/product/acreline/" class="btn btn--primary" target="_blank" rel="noopener">Get Acreline Pro</a>
-          <a href="https://github.com/matthummel-pa/wp-acreline/releases/latest/download/acreline-free.zip" class="btn btn--outline">Download free</a>
-          <a href="https://acreline.matthummel.com/" class="btn btn--outline" target="_blank" rel="noopener">Live demo</a>
-          <a href="https://github.com/matthummel-pa/wp-acreline" class="btn btn--ghost" target="_blank" rel="noopener">GitHub</a>
-        </div>
-        <div class="hero__meta">
-          <span class="hero__meta-item"><strong>WordPress</strong> 6.6+</span>
-          <span class="hero__meta-item"><strong>PHP</strong> 8.3+</span>
-          <span class="hero__meta-item"><strong>License</strong> GPLv2+</span>
-          <span class="hero__meta-item"><strong>Author</strong> Matt Hummel</span>
-        </div>
-      </div>
-      <div>
-        <div class="hero__screenshot">
-          <img src="docs/marketplace/screenshots/live/01-homepage.webp"
-               alt="Acreline homepage — hero search, sample listings, and a showing request"
-               width="1440" height="1100" fetchpriority="high">
-        </div>
-      </div>
-    </div>
+    </nav>
   </div>
 </header>
 
-<!-- ══ STATS ═════════════════════════════════════════════════════════════════ -->
-<div class="stats-bar">
-  <div class="wrap">
-    <div class="stats-bar__grid">
-      <div>
-        <div class="stats-bar__num">32</div>
-        <div class="stats-bar__label">Custom Gutenberg blocks</div>
-      </div>
-      <div>
-        <div class="stats-bar__num">3 + 5</div>
-        <div class="stats-bar__label">Color styles (free + Pro)</div>
-      </div>
-      <div>
-        <div class="stats-bar__num">3</div>
-        <div class="stats-bar__label">CPTs (Listings · Agents · Bookings)</div>
-      </div>
-      <div>
-        <div class="stats-bar__num">0</div>
-        <div class="stats-bar__label">Required plugins</div>
-      </div>
-    </div>
-  </div>
-</div>
+<main id="main">
 
-<!-- ══ FEATURES ══════════════════════════════════════════════════════════════ -->
-<section id="features">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="section-label">What's included</span>
-      <h2 class="section-title">Everything an agent needs on day one, nothing a portal kit adds</h2>
-      <p class="section-lede">One installable zip. No page builder license. No recurring API fees.</p>
+<!-- ══ HERO ══ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__inner">
+    <div>
+      <p class="eyebrow">WordPress theme · Free and Pro</p>
+      <h1 id="hero-title">A WordPress theme for <span>real estate agents</span></h1>
+      <p class="hero__lede">
+        Acreline gives solo agents and small teams a site that shows off their homes,
+        introduces the people behind them, and lets buyers book a showing. You run it
+        from the normal WordPress dashboard. No page builder, no IDX subscription.
+      </p>
+      <div class="hero__actions">
+        <a href="https://github.com/matthummel-pa/wp-acreline/releases/latest/download/acreline-free.zip" class="btn btn--primary">Download Acreline free</a>
+        <a href="https://acreline.matthummel.com/" class="btn btn--outline">Try the live demo</a>
+      </div>
+      <p class="hero__note">Free zip, no account or email needed. <a href="#free-vs-pro">See what Pro adds</a>.</p>
+      <ul class="hero__facts">
+        <li><strong>Version</strong> 1.6.2</li>
+        <li><strong>WordPress</strong> 6.6 or later</li>
+        <li><strong>PHP</strong> 8.3 or later</li>
+        <li><strong>License</strong> GPLv2 or later</li>
+      </ul>
     </div>
-
-    <div class="feature-grid">
-      <div class="feature-card">
-        <div class="feature-card__icon">🏡</div>
-        <div class="feature-card__title">Listing CPT</div>
-        <div class="feature-card__desc">Full metabox set: price, beds, baths, acres, type, status, MLS, photos, open house, virtual tour, floor plan, utilities, HOA, land data, green/smart chips.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-card__icon">👤</div>
-        <div class="feature-card__title">Agent profiles</div>
-        <div class="feature-card__desc">Performance stats, designations, certifications, social links, intro video, calendar URL, awards — all in WP admin metaboxes.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-card__icon">📅</div>
-        <div class="feature-card__title">Showing requests</div>
-        <div class="feature-card__desc">Booking CPT with a full pipeline: Requested → Confirmed → Completed. Buyer type, attendees, preferred contact, lead source.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-card__icon">⚖️</div>
-        <div class="feature-card__title">Compare listings</div>
-        <div class="feature-card__desc">Full-screen side-by-side comparison modal. Compare up to 3 listings without leaving the page.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-card__icon">❤️</div>
-        <div class="feature-card__title">Saved listings</div>
-        <div class="feature-card__desc">Heart icon saves any listing to <code>localStorage</code>. A floating button opens the slide-out saved drawer — no login required.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-card__icon">🧮</div>
-        <div class="feature-card__title">Mortgage calculator</div>
-        <div class="feature-card__desc">Built into every listing detail page. Editable rate, term, and down payment. No plugin, no API key, no data sent anywhere.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-card__icon">📊</div>
-        <div class="feature-card__title">Market snapshot</div>
-        <div class="feature-card__desc">Set median price, avg DOM, inventory, and YoY in Theme Settings. Embed anywhere with <code>[acreline_market_snapshot]</code>.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-card__icon">📌</div>
-        <div class="feature-card__title">Sticky CTA bar</div>
-        <div class="feature-card__desc">Price + "Book a showing" CTA sticks to the top of single listing pages after the hero scrolls out of view.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-card__icon">🔗</div>
-        <div class="feature-card__title">Share &amp; print flyer</div>
-        <div class="feature-card__desc">Web Share API with clipboard-copy fallback. Print layout generates a clean one-page PDF-ready property flyer.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-card__icon">🕐</div>
-        <div class="feature-card__title">Recently viewed</div>
-        <div class="feature-card__desc">Last 5 visited listings tracked in <code>localStorage</code> and shown as chips at the bottom of each listing page.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-card__icon">📍</div>
-        <div class="feature-card__title">Nearby listings</div>
-        <div class="feature-card__desc">Server-rendered section shows up to 3 active listings in the same township — no third-party API or map key required.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-card__icon">🔝</div>
-        <div class="feature-card__title">Top bar</div>
-        <div class="feature-card__desc">Desktop announcement + contact bar above the header. Announcement, CTA pill, phone, email, social icons. Mobile content surfaces in the nav drawer automatically.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-card__icon">🎨</div>
-        <div class="feature-card__title">Color styles: 3 free, 8 with Pro</div>
-        <div class="feature-card__desc">Forest · Navy · Charcoal free; Clay · Burgundy · Harvest · Lake · Orchard with Pro. All swappable from Customizer → Colors with live preview.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-card__icon">🧱</div>
-        <div class="feature-card__title">Block Generator (Pro)</div>
-        <div class="feature-card__desc">Create custom content blocks without writing PHP or JS. Tools → Block Generator. Field types: text, textarea, URL, image picker, toggle.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-card__icon">🔍</div>
-        <div class="feature-card__title">Native SEO</div>
-        <div class="feature-card__desc">Built-in <code>&lt;title&gt;</code>, <code>&lt;meta description&gt;</code>, Open Graph, Twitter, canonical, BreadcrumbList JSON-LD. Yields to Yoast / Rank Math automatically.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-card__icon">🔄</div>
-        <div class="feature-card__title">One-click updates</div>
-        <div class="feature-card__desc">Each new version shows up in Dashboard → Updates like any theme update, and theme auto-updates work. Pro licenses update through Freemius. Updates never touch your content.</div>
-      </div>
-    </div>
-
-    <div style="margin-top: 56px">
-      <div class="section-head">
-        <span class="section-label">Why Acreline</span>
-        <h3 class="section-title" style="font-size:1.6rem">Different from generic real-estate themes</h3>
-      </div>
-      <div class="diff-table-wrap">
-        <table class="diff-table">
-          <thead>
-            <tr>
-              <th>Feature</th>
-              <th>Acreline</th>
-              <th>Typical real-estate themes</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>No page builder needed</td><td class="check">✅</td><td class="note">Page builder license often required</td></tr>
-            <tr><td>No ACF needed</td><td class="check">✅</td><td class="note">ACF Pro often bundled or required</td></tr>
-            <tr><td>No IDX/MLS plugin</td><td class="check">✅</td><td class="note">IDX subscription often needed</td></tr>
-            <tr><td>32 custom Gutenberg blocks</td><td class="check">✅</td><td class="note">Most use Classic editor or shortcodes</td></tr>
-            <tr><td>Block Generator (no-code, Pro)</td><td class="check">✅</td><td class="note">Unique to Acreline</td></tr>
-            <tr><td>Listing comparison modal</td><td class="check">✅</td><td class="note">Rare without paid add-ons</td></tr>
-            <tr><td>Saved listings (localStorage)</td><td class="check">✅</td><td class="note">Usually requires a plugin or login</td></tr>
-            <tr><td>Built-in mortgage calculator</td><td class="check">✅</td><td class="note">Usually a plugin</td></tr>
-            <tr><td>Market snapshot shortcode</td><td class="check">✅</td><td class="note">Usually a plugin</td></tr>
-            <tr><td>Open house + virtual tour fields</td><td class="check">✅</td><td class="note">Often paid add-ons</td></tr>
-            <tr><td>Agent performance stats</td><td class="check">✅</td><td class="note">Rarely included</td></tr>
-            <tr><td>Top bar with mobile fallback</td><td class="check">✅</td><td class="note">Rarely included</td></tr>
-          </tbody>
-        </table>
-      </div>
+    <div class="hero__visual">
+      <figure class="hero__shot">
+        <img src="docs/marketplace/screenshots/live/01-homepage.webp"
+             srcset="docs/site/img/01-homepage-720.webp 720w, docs/marketplace/screenshots/live/01-homepage.webp 1440w"
+             sizes="(max-width: 1120px) 46vw, 540px"
+             alt="The Acreline demo homepage: a farmhouse photo, the headline “Homes worth walking through,” and a search bar for type, price, and area"
+             width="1440" height="1100" fetchpriority="high">
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ══ SCREENSHOTS ═══════════════════════════════════════════════════════════ -->
-<section id="screenshots">
-  <div class="wrap">
-    <div class="section-head section-head--center">
-      <span class="section-label">Screenshots</span>
-      <h2 class="section-title">Captured from the concept demo</h2>
-      <p class="section-lede">Captured from the live concept demo in December 2026 (1.6.0), plus earlier phone views. Listings, agents, and phones are fictional.</p>
-    </div>
-    <div class="screenshot-grid">
-      <a href="docs/marketplace/screenshots/live/01-homepage.webp" class="screenshot-item" target="_blank" rel="noopener" aria-label="Featured listings screenshot">
-        <img src="docs/marketplace/screenshots/live/01-homepage.webp" alt="Featured listings spotlight" loading="lazy" width="1440" height="1100">
-        <div class="screenshot-item__label">Featured listings — spotlight cards · book a showing</div>
-      </a>
-      <a href="docs/marketplace/screenshots/live/02-listings.webp" class="screenshot-item" target="_blank" rel="noopener" aria-label="Listings grid screenshot">
-        <img src="docs/marketplace/screenshots/live/02-listings.webp" alt="Listings grid with status and featured pills" loading="lazy" width="1440" height="1100">
-        <div class="screenshot-item__label">Listings grid — filters · status / featured pills · MLS</div>
-      </a>
-      <a href="docs/marketplace/screenshots/live/03-listing.webp" class="screenshot-item" target="_blank" rel="noopener" aria-label="Listing detail screenshot">
-        <img src="docs/marketplace/screenshots/live/03-listing.webp" alt="Listing body with price, specs, and agent" loading="lazy" width="1440" height="1100">
-        <div class="screenshot-item__label">Listing — photo · price / sq ft · specs · agent</div>
-      </a>
-      <a href="docs/marketplace/screenshots/live/04-agents.webp" class="screenshot-item" target="_blank" rel="noopener" aria-label="Agents page screenshot">
-        <img src="docs/marketplace/screenshots/live/04-agents.webp" alt="Agent cards with reviews and specialty pills" loading="lazy" width="1440" height="1100">
-        <div class="screenshot-item__label">Agents — featured badge · specialty pills · reviews</div>
-      </a>
-      <a href="docs/marketplace/screenshots/live/05-book.webp" class="screenshot-item" target="_blank" rel="noopener" aria-label="Book a showing screenshot">
-        <img src="docs/marketplace/screenshots/live/05-book.webp" alt="Book a showing form" loading="lazy" width="1440" height="1100">
-        <div class="screenshot-item__label">Book a showing — request form</div>
-      </a>
-      <a href="docs/marketplace/screenshots/live/07-areas.webp" class="screenshot-item" target="_blank" rel="noopener" aria-label="Areas page screenshot">
-        <img src="docs/marketplace/screenshots/live/07-areas.webp" alt="Areas neighborhood cards" loading="lazy" width="1440" height="1100">
-        <div class="screenshot-item__label">Areas — sample neighborhood cards</div>
-      </a>
-      <a href="docs/marketplace/screenshots/10-homepage-intent.png" class="screenshot-item" target="_blank" rel="noopener" aria-label="Intent cards screenshot">
-        <img src="docs/marketplace/screenshots/10-homepage-intent.png" alt="Buy Sell Tour intent cards" loading="lazy" width="1400" height="900">
-        <div class="screenshot-item__label">Intent cards — Buy · Sell · Tour</div>
-      </a>
-      <a href="docs/marketplace/screenshots/12-homepage-reviews.png" class="screenshot-item" target="_blank" rel="noopener" aria-label="Reviews screenshot">
-        <img src="docs/marketplace/screenshots/12-homepage-reviews.png" alt="Homepage review cards" loading="lazy" width="1400" height="900">
-        <div class="screenshot-item__label">Reviews — testimonial cards with area pills</div>
-      </a>
-      <a href="docs/marketplace/screenshots/09-listing-detail.png" class="screenshot-item" target="_blank" rel="noopener" aria-label="Mortgage calculator screenshot">
-        <img src="docs/marketplace/screenshots/09-listing-detail.png" alt="Built-in mortgage calculator" loading="lazy" width="1400" height="900">
-        <div class="screenshot-item__label">Mortgage calculator — on the listing, no plugin</div>
-      </a>
-      <a href="docs/marketplace/screenshots/live/06-contact.webp" class="screenshot-item" target="_blank" rel="noopener" aria-label="Contact page screenshot">
-        <img src="docs/marketplace/screenshots/live/06-contact.webp" alt="Contact page" loading="lazy" width="1440" height="1100">
-        <div class="screenshot-item__label">Contact — office info from Customizer + message form</div>
-      </a>
-      <a href="docs/marketplace/screenshots/11-homepage-market.png" class="screenshot-item" target="_blank" rel="noopener" aria-label="Market pulse screenshot">
-        <img src="docs/marketplace/screenshots/11-homepage-market.png" alt="Market pulse stats" loading="lazy" width="1400" height="900">
-        <div class="screenshot-item__label">Market pulse — sample stats + value / alert tools</div>
-      </a>
-      <a href="docs/marketplace/screenshots/08-topbar-desktop.png" class="screenshot-item" target="_blank" rel="noopener" aria-label="Homepage search screenshot">
-        <img src="docs/marketplace/screenshots/08-topbar-desktop.png" alt="Homepage listing search" loading="lazy" width="1400" height="900">
-        <div class="screenshot-item__label">Homepage search — listing filters · Colors chip</div>
-      </a>
-    </div>
-    <div class="screenshot-phones">
-      <a href="docs/marketplace/screenshots/m-homepage.png" class="screenshot-item" target="_blank" rel="noopener" aria-label="Homepage on a phone">
-        <img src="docs/marketplace/screenshots/m-homepage.png" alt="Homepage spotlight on a phone" loading="lazy" width="780" height="1688">
-        <div class="screenshot-item__label">Home</div>
-      </a>
-      <a href="docs/marketplace/screenshots/m-listings.png" class="screenshot-item" target="_blank" rel="noopener" aria-label="Listings on a phone">
-        <img src="docs/marketplace/screenshots/m-listings.png" alt="Listing card on a phone" loading="lazy" width="780" height="1688">
-        <div class="screenshot-item__label">Listings</div>
-      </a>
-      <a href="docs/marketplace/screenshots/m-listing.png" class="screenshot-item" target="_blank" rel="noopener" aria-label="Listing detail on a phone">
-        <img src="docs/marketplace/screenshots/m-listing.png" alt="Listing specs on a phone" loading="lazy" width="780" height="1688">
-        <div class="screenshot-item__label">Listing</div>
-      </a>
-      <a href="docs/marketplace/screenshots/m-agents.png" class="screenshot-item" target="_blank" rel="noopener" aria-label="Agents on a phone">
-        <img src="docs/marketplace/screenshots/m-agents.png" alt="Agent card on a phone" loading="lazy" width="780" height="1688">
-        <div class="screenshot-item__label">Agents</div>
-      </a>
-      <a href="docs/marketplace/screenshots/m-book.png" class="screenshot-item" target="_blank" rel="noopener" aria-label="Book a showing on a phone">
-        <img src="docs/marketplace/screenshots/m-book.png" alt="Showing form on a phone" loading="lazy" width="780" height="1688">
-        <div class="screenshot-item__label">Book</div>
-      </a>
-      <a href="docs/marketplace/screenshots/m-areas.png" class="screenshot-item" target="_blank" rel="noopener" aria-label="Areas on a phone">
-        <img src="docs/marketplace/screenshots/m-areas.png" alt="Neighborhood cards on a phone" loading="lazy" width="780" height="1688">
-        <div class="screenshot-item__label">Areas</div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ══ BLOCKS ════════════════════════════════════════════════════════════════ -->
-<section id="blocks">
+<!-- ══ WHO IT'S FOR ══ -->
+<section class="band band--white" aria-labelledby="fit-title">
   <div class="wrap">
     <div class="section-head">
-      <span class="section-label">Gutenberg block system</span>
-      <h2 class="section-title">32 custom server-side blocks</h2>
-      <p class="section-lede">Every marketing page is built with WordPress blocks. The editor canvas matches the live page exactly — no shortcodes, no page builder.</p>
+      <h2 id="fit-title">Is Acreline right for you?</h2>
+      <p>It's built for agents who want a clean site of their own, not a giant listings portal.</p>
     </div>
-    <div class="blocks-grid">
-      <div class="block-row"><span class="block-row__icon">🔍</span><div><div class="block-row__name">Home Hero</div><div class="block-row__desc">Full-width hero with integrated listing search — type, price, area</div></div></div>
-      <div class="block-row"><span class="block-row__icon">🖼️</span><div><div class="block-row__name">Page Hero</div><div class="block-row__desc">Standard hero with photo, eyebrow, focal point, overlay, CTA buttons</div></div></div>
-      <div class="block-row"><span class="block-row__icon">🃏</span><div><div class="block-row__name">Intent Cards</div><div class="block-row__desc">Buy / Sell / Tour three-card section with help notes and icons</div></div></div>
-      <div class="block-row"><span class="block-row__icon">⭐</span><div><div class="block-row__name">Featured Listings Spotlight</div><div class="block-row__desc">Dynamic grid of featured listings pulled from the Listing CPT</div></div></div>
-      <div class="block-row"><span class="block-row__icon">📅</span><div><div class="block-row__name">Booking Form Section</div><div class="block-row__desc">Showing request form with editable header and agent selector</div></div></div>
-      <div class="block-row"><span class="block-row__icon">📊</span><div><div class="block-row__name">Market Stats</div><div class="block-row__desc">Four editable market stat tiles — median price, DOM, inventory, YoY</div></div></div>
-      <div class="block-row"><span class="block-row__icon">🗺️</span><div><div class="block-row__name">How It Works</div><div class="block-row__desc">Four-step tour process with icons, numbers, and step copy</div></div></div>
-      <div class="block-row"><span class="block-row__icon">🛠️</span><div><div class="block-row__name">Agent Tools</div><div class="block-row__desc">Home value estimator + listing alert forms side by side</div></div></div>
-      <div class="block-row"><span class="block-row__icon">🗾</span><div><div class="block-row__name">Area Grid</div><div class="block-row__desc">Up to six area cards with photos, card styles, and a section CTA</div></div></div>
-      <div class="block-row"><span class="block-row__icon">🗺️</span><div><div class="block-row__name">Region Coverage</div><div class="block-row__desc">Split map + neighborhood cards, or bento/grid; editable methods and CTAs</div></div></div>
-      <div class="block-row"><span class="block-row__icon">💲</span><div><div class="block-row__name">Pricing Plans</div><div class="block-row__desc">Three service or retainer plans with a featured highlight</div></div></div>
-      <div class="block-row"><span class="block-row__icon">🏷️</span><div><div class="block-row__name">Logo Strip</div><div class="block-row__desc">Partner or brokerage wordmarks with optional grayscale</div></div></div>
-      <div class="block-row"><span class="block-row__icon">📬</span><div><div class="block-row__name">Newsletter</div><div class="block-row__desc">Email signup band — demo form, nothing is emailed</div></div></div>
-      <div class="block-row"><span class="block-row__icon">📢</span><div><div class="block-row__name">CTA Band</div><div class="block-row__desc">Full-width CTA with two buttons; three backgrounds (light / accent / dark)</div></div></div>
-      <div class="block-row"><span class="block-row__icon">✍️</span><div><div class="block-row__name">Intro Section</div><div class="block-row__desc">Eyebrow · title · lede copy with alignment options</div></div></div>
-      <div class="block-row"><span class="block-row__icon">🏘️</span><div><div class="block-row__name">Listing Grid</div><div class="block-row__desc">Filter toolbar, card grid, and map view with all listing CPT data</div></div></div>
-      <div class="block-row"><span class="block-row__icon">🧮</span><div><div class="block-row__name">Tools Section</div><div class="block-row__desc">Loan + pre-qualification calculators</div></div></div>
-      <div class="block-row"><span class="block-row__icon">💼</span><div><div class="block-row__name">How We Work</div><div class="block-row__desc">Three-step office process; marker styles: numbered / checkmark / arrow / dot</div></div></div>
-      <div class="block-row"><span class="block-row__icon">📞</span><div><div class="block-row__name">Office Info</div><div class="block-row__desc">Address, phone, email, hours pulled live from Customizer → Identity</div></div></div>
-      <div class="block-row"><span class="block-row__icon">✉️</span><div><div class="block-row__name">Contact Form</div><div class="block-row__desc">Office info + message form side by side</div></div></div>
-      <div class="block-row"><span class="block-row__icon">❓</span><div><div class="block-row__name">FAQ List</div><div class="block-row__desc">Accordion, plain, or numbered format with list icon option</div></div></div>
-      <div class="block-row"><span class="block-row__icon">⭐</span><div><div class="block-row__name">Reviews</div><div class="block-row__desc">Testimonial cards; configurable columns, photo, and star rating</div></div></div>
-      <div class="block-row"><span class="block-row__icon">📖</span><div><div class="block-row__name">SEO Content Block</div><div class="block-row__desc">Buying-guide copy and scan cards for long-form pages</div></div></div>
-      <div class="block-row"><span class="block-row__icon">📋</span><div><div class="block-row__name">Booking Note + Form</div><div class="block-row__desc">Standalone booking page note block + the full booking form</div></div></div>
-      <div class="block-row"><span class="block-row__icon">👥</span><div><div class="block-row__name">Agent List</div><div class="block-row__desc">Agent grid with photo, performance stats, designations, social links from Agent CPT</div></div></div>
-      <div class="block-row"><span class="block-row__icon">🛡️</span><div><div class="block-row__name">Trust Strip</div><div class="block-row__desc">Four contact commitments — reply time, specialist match, no obligation, privacy</div></div></div>
-      <div class="block-row"><span class="block-row__icon">✅</span><div><div class="block-row__name">Buyer Checklist</div><div class="block-row__desc">Numbered property checklist with optional CTAs</div></div></div>
-      <div class="block-row"><span class="block-row__icon">🥾</span><div><div class="block-row__name">Showing Prep Checklist</div><div class="block-row__desc">Two-column buyer / agent prep lists for the booking page</div></div></div>
-      <div class="block-row"><span class="block-row__icon">📑</span><div><div class="block-row__name">Area Compare Table</div><div class="block-row__desc">Side-by-side sample-market comparison table</div></div></div>
-      <div class="block-row"><span class="block-row__icon">🗂️</span><div><div class="block-row__name">Topic Cards</div><div class="block-row__desc">Three scan cards for the blog index</div></div></div>
-      <div class="block-row"><span class="block-row__icon">📰</span><div><div class="block-row__name">Post Grid</div><div class="block-row__desc">Blog post cards pulled from published posts, with pagination</div></div></div>
-      <div class="block-row"><span class="block-row__icon">✨</span><div><div class="block-row__name">Custom Block</div><div class="block-row__desc">Renders blocks created with the no-code Block Generator</div></div></div>
-    </div>
-
-    <div class="callout" style="margin-top:32px">
-      <strong>Block Generator (Pro)</strong> — Tools → Block Generator lets you create new content blocks without writing code. Name the block, pick an icon, add fields (text, textarea, URL, image picker, toggle). The new block appears in the editor immediately.
-    </div>
-  </div>
-</section>
-
-<!-- ══ LISTINGS & AGENTS ═════════════════════════════════════════════════════ -->
-<section id="listings">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="section-label">Custom Post Types</span>
-      <h2 class="section-title">Listings, agents &amp; showings</h2>
-      <p class="section-lede">Three CPTs registered in the theme. All data entry is in native WP metaboxes — no page builder, no external form plugin.</p>
-    </div>
-
-    <div class="two-col">
-      <div>
-        <h3 style="font-weight:700;font-size:1.05rem;margin-bottom:16px;color:var(--green)">🏡 Listing fields</h3>
-        <table class="info-table">
-          <tbody>
-            <tr><td><strong>Core</strong></td><td>Type, price, beds, baths, sqft, acres, township, MLS, status</td></tr>
-            <tr><td><strong>Photos</strong></td><td>Featured image + media picker for all photo URL fields</td></tr>
-            <tr><td><strong>Details</strong></td><td>Year built, lot size, style, condition, garage type, basement</td></tr>
-            <tr><td><strong>Utilities</strong></td><td>Water, sewer, heating, cooling</td></tr>
-            <tr><td><strong>Extras</strong></td><td>HOA monthly, school district, flood zone</td></tr>
-            <tr><td><strong>Land</strong></td><td>Tillable acres, pasture acres, outbuildings, lot features, view</td></tr>
-            <tr><td><strong>Green / Smart</strong></td><td>Eco-feature chips, smart home feature chips</td></tr>
-            <tr><td><strong>Open house</strong></td><td>Date, time, type (in-person / virtual)</td></tr>
-            <tr><td><strong>Tours</strong></td><td>Virtual tour URL, video tour URL, floor plan image</td></tr>
-          </tbody>
-        </table>
-
-        <h3 style="font-weight:700;font-size:1.05rem;margin:24px 0 16px;color:var(--green)">📅 Booking pipeline</h3>
-        <table class="info-table">
-          <tbody>
-            <tr><td><strong>Status</strong></td><td>Requested → Confirmed → Completed</td></tr>
-            <tr><td><strong>Showing</strong></td><td>Date, time, type, assigned agent</td></tr>
-            <tr><td><strong>Buyer</strong></td><td>Buyer type, attendees, preferred contact method</td></tr>
-            <tr><td><strong>Optional</strong></td><td>Financing status, lead source — controlled by Theme Settings → Bookings</td></tr>
-          </tbody>
-        </table>
+    <div class="fit">
+      <div class="fit__card fit__card--yes">
+        <h3>A good fit if you…</h3>
+        <ul>
+          <li>work solo or on a small team and want your own site, not a brokerage template</li>
+          <li>want to feature a handful of homes you're listing or know well</li>
+          <li>want buyers to request a showing straight from the listing</li>
+          <li>are comfortable editing pages in WordPress, or have someone who is</li>
+        </ul>
       </div>
-      <div>
-        <h3 style="font-weight:700;font-size:1.05rem;margin-bottom:16px;color:var(--green)">👤 Agent fields</h3>
-        <table class="info-table">
-          <tbody>
-            <tr><td><strong>Identity</strong></td><td>Name, title, bio, photo (media picker)</td></tr>
-            <tr><td><strong>Stats</strong></td><td>Homes sold, total volume, avg DOM, list-to-sale ratio, reviews count</td></tr>
-            <tr><td><strong>Credentials</strong></td><td>Designations, certifications, awards</td></tr>
-            <tr><td><strong>Social</strong></td><td>Facebook, Instagram, LinkedIn, YouTube (toggleable from Theme Settings)</td></tr>
-            <tr><td><strong>Calendar</strong></td><td>Booking URL (Calendly or any link)</td></tr>
-            <tr><td><strong>Media</strong></td><td>Bio video URL (intro video on agent page)</td></tr>
-            <tr><td><strong>Team</strong></td><td>Team name assignment</td></tr>
-          </tbody>
-        </table>
-
-        <h3 style="font-weight:700;font-size:1.05rem;margin:24px 0 16px;color:var(--green)">🗺️ Listing grid features</h3>
-        <ul style="display:flex;flex-direction:column;gap:8px">
-          <li style="font-size:.88rem;color:var(--muted);display:flex;gap:8px"><span style="color:var(--green)">→</span>Filter by type, price, area, status</li>
-          <li style="font-size:.88rem;color:var(--muted);display:flex;gap:8px"><span style="color:var(--green)">→</span>Grid and map views</li>
-          <li style="font-size:.88rem;color:var(--muted);display:flex;gap:8px"><span style="color:var(--green)">→</span>Save to localStorage (heart icon)</li>
-          <li style="font-size:.88rem;color:var(--muted);display:flex;gap:8px"><span style="color:var(--green)">→</span>Compare up to 3 side-by-side</li>
-          <li style="font-size:.88rem;color:var(--muted);display:flex;gap:8px"><span style="color:var(--green)">→</span>Share via Web Share API or clipboard</li>
-          <li style="font-size:.88rem;color:var(--muted);display:flex;gap:8px"><span style="color:var(--green)">→</span>Print property flyer (PDF-ready)</li>
-          <li style="font-size:.88rem;color:var(--muted);display:flex;gap:8px"><span style="color:var(--green)">→</span>Recently viewed chips on detail pages</li>
-          <li style="font-size:.88rem;color:var(--muted);display:flex;gap:8px"><span style="color:var(--green)">→</span>Nearby listings (same township, no API)</li>
-          <li style="font-size:.88rem;color:var(--muted);display:flex;gap:8px"><span style="color:var(--green)">→</span>Sticky price + book CTA on scroll</li>
-          <li style="font-size:.88rem;color:var(--muted);display:flex;gap:8px"><span style="color:var(--green)">→</span>Built-in mortgage calculator on every detail page</li>
+      <div class="fit__card fit__card--no">
+        <h3>Probably not a fit if you…</h3>
+        <ul>
+          <li>need every MLS listing in your area pulled in automatically (that takes an IDX plugin)</li>
+          <li>run a large brokerage portal with hundreds of agents</li>
+          <li>want a drag-and-drop page builder like Elementor</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══ CUSTOMIZER ════════════════════════════════════════════════════════════ -->
-<section id="customizer">
+<!-- ══ FEATURES ══ -->
+<section id="features" class="band" aria-labelledby="features-title">
   <div class="wrap">
     <div class="section-head">
-      <span class="section-label">Appearance → Customize</span>
-      <h2 class="section-title">Everything a buyer sets day-to-day</h2>
-      <p class="section-lede">No theme-options plugin. No custom admin metapage for site-wide settings. The standard WordPress Customizer with live preview.</p>
+      <h2 id="features-title">What you get</h2>
+      <p>Everything below is in the free version unless it's marked Pro.</p>
     </div>
-    <div class="cust-grid">
-      <div class="cust-card">
-        <div class="cust-card__section">Identity</div>
-        <div class="cust-card__desc">Brand name, tagline, phone, email, address, hours, header CTA label + URL, footer blurb, fiction demo banner toggle, author credit toggle.</div>
+
+    <div class="feature-groups">
+      <div class="feature-group">
+        <h3>Show your homes</h3>
+        <p>Each listing has its own page with photos, price, details, and a clear way to book a visit.</p>
+        <ul class="feature-grid">
+          <li class="feature"><h4>Listing pages</h4><p>Price, beds, baths, square feet, acreage, photos, open house times, virtual tour, and floor plan, all filled in from a simple form.</p></li>
+          <li class="feature"><h4>Search and filters</h4><p>Visitors filter by type, price, area, and status, and switch between a grid and a map.</p></li>
+          <li class="feature"><h4>Save and compare</h4><p>Buyers heart the homes they like and compare up to three side by side. No login needed.</p></li>
+          <li class="feature"><h4>Mortgage calculator</h4><p>Built into every listing. It runs in the browser, so there's no API key and nothing is sent anywhere.</p></li>
+          <li class="feature"><h4>Share and print</h4><p>One tap to share a listing, plus a clean printable one-page flyer.</p></li>
+          <li class="feature"><h4>Nearby and recently viewed</h4><p>Shows other homes in the same area and the last few listings a visitor looked at.</p></li>
+        </ul>
       </div>
-      <div class="cust-card">
-        <div class="cust-card__section">Site Identity</div>
-        <div class="cust-card__desc">Custom logo upload (replaces the Acreline house mark). Site title and tagline for the browser tab.</div>
+
+      <div class="feature-group">
+        <h3>Win more showings</h3>
+        <p>The site keeps "book a showing" one click away and introduces the agents buyers will meet.</p>
+        <ul class="feature-grid">
+          <li class="feature"><h4>Showing requests</h4><p>A request form on listings and its own page. Requests land in your dashboard as Bookings you move from Requested to Confirmed to Completed.</p></li>
+          <li class="feature"><h4>Agent profiles</h4><p>Photo, bio, designations, awards, social links, an intro video, and a link to your calendar.</p></li>
+          <li class="feature"><h4>Sticky "Book a showing" bar</h4><p>On listing pages, the price and booking button stay in view as visitors scroll.</p></li>
+          <li class="feature"><h4>Top announcement bar</h4><p>Promote an open house, plus your phone, email, and social links. On phones it moves into the menu.</p></li>
+          <li class="feature"><h4>Neighborhood pages</h4><p>Area cards and comparison tables help buyers who are still choosing where to live.</p></li>
+          <li class="feature"><h4>Market snapshot</h4><p>Show median price, days on market, and inventory you enter yourself, anywhere on the site.</p></li>
+        </ul>
       </div>
-      <div class="cust-card">
-        <div class="cust-card__section">Colors</div>
-        <div class="cust-card__desc">Forest · Navy · Charcoal in the free version; Clay · Burgundy · Harvest · Lake · Orchard with Pro. Accent, paper, and ink pickers for full control.</div>
-      </div>
-      <div class="cust-card">
-        <div class="cust-card__section">Header</div>
-        <div class="cust-card__desc">Sticky toggle. Standard or compact header height. The header offset adjusts automatically when the top bar is active.</div>
-      </div>
-      <div class="cust-card" style="border-left:3px solid var(--green)">
-        <div class="cust-card__section">Top Bar</div>
-        <div class="cust-card__desc">Enable toggle · color style (Dark / Accent / Light / Custom) · custom bg + text colors · announcement badge + message + link · CTA pill · show/hide phone, email, address, hours · social icon toggles · allow-dismiss.</div>
-      </div>
-      <div class="cust-card">
-        <div class="cust-card__section">Typography</div>
-        <div class="cust-card__desc">Fonts for five roles (display, body, nav, button, mono): 3 fonts free, 10 with Pro, all self-hosted. Base size 14–20 px. Heading weight 500 / 600 / 700.</div>
-      </div>
-      <div class="cust-card">
-        <div class="cust-card__section">Social links</div>
-        <div class="cust-card__desc">Facebook · Instagram · YouTube · LinkedIn · X. Used in the footer, top bar social icons, and agent page social links.</div>
-      </div>
-      <div class="cust-card">
-        <div class="cust-card__section">GitHub</div>
-        <div class="cust-card__desc">Fine-grained PAT for the one-click theme updater. Contents: Read is sufficient. Never stored in a file — lives in <code>wp_options</code>.</div>
+
+      <div class="feature-group">
+        <h3>Run it yourself</h3>
+        <p>Setup takes a few minutes, and day-to-day changes happen in places WordPress users already know.</p>
+        <ul class="feature-grid">
+          <li class="feature"><h4>Setup wizard</h4><p>Five quick steps for your office name, phone, colors, and (only if you want it) sample content to start from.</p></li>
+          <li class="feature"><h4>32 page blocks</h4><p>Heroes, listing grids, reviews, FAQs, pricing, contact forms, and more, edited right in the block editor.</p></li>
+          <li class="feature"><h4>Colors and fonts</h4><p>3 color styles and 3 fonts free. Pro adds 5 more styles and 7 more fonts. Preview changes live.</p></li>
+          <li class="feature"><h4>Built-in SEO basics</h4><p>Page titles, descriptions, social share cards, and breadcrumbs. Steps aside if you use Yoast or Rank Math.</p></li>
+          <li class="feature"><h4>Normal theme updates</h4><p>New versions show up in Dashboard → Updates like any other theme. Updates never touch your content.</p></li>
+          <li class="feature"><h4>Block Generator <span class="tag-pro">Pro</span></h4><p>Make your own content blocks by filling in a form. No PHP or JavaScript.</p></li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══ TOP BAR ═══════════════════════════════════════════════════════════════ -->
-<section id="topbar">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="section-label">Top bar</span>
-      <h2 class="section-title">Desktop top bar</h2>
-      <p class="section-lede">A configurable slim bar above the header. Desktop only — all active items surface automatically in the mobile nav drawer.</p>
-    </div>
-    <div class="topbar-demo">
-      <div class="topbar-demo__bar">
-        <div class="topbar-demo__bar-left">
-          <span>f</span><span>in</span><span>yt</span>
-        </div>
-        <div class="topbar-demo__bar-center">
-          <span class="topbar-demo__badge">New</span>
-          Concept open house · Sat 10 am –&nbsp;2 pm
-        </div>
-        <div class="topbar-demo__bar-right">
-          <span>(555) 010-0455</span>
-          <a href="https://acreline.matthummel.com/" class="topbar-demo__cta" style="color:#fff">Book now</a>
-          <span style="cursor:pointer;opacity:.6">×</span>
-        </div>
-      </div>
-      <div class="topbar-demo__header">
-        <span class="topbar-demo__logo">🌿 Acreline</span>
-        <span>Home</span>
-        <span>Listings</span>
-        <span>Agents</span>
-        <span>Contact</span>
-      </div>
-      <div class="topbar-demo__img">
-        <img src="docs/marketplace/screenshots/08-topbar-desktop.png"
-             alt="Top bar in context on the homepage" loading="lazy" width="1400" height="640">
-      </div>
-    </div>
-
-    <div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px">
-      <div class="req-pill">
-        <div class="req-pill__label">Left slot</div>
-        <div class="req-pill__value">Social icons</div>
-      </div>
-      <div class="req-pill">
-        <div class="req-pill__label">Centre slot</div>
-        <div class="req-pill__value">Announcement</div>
-      </div>
-      <div class="req-pill">
-        <div class="req-pill__label">Right slot</div>
-        <div class="req-pill__value">Phone · Email · Hours · CTA</div>
-      </div>
-      <div class="req-pill">
-        <div class="req-pill__label">Color styles</div>
-        <div class="req-pill__value">Dark · Accent · Light · Custom</div>
-      </div>
-      <div class="req-pill">
-        <div class="req-pill__label">Mobile</div>
-        <div class="req-pill__value">Hidden (nav drawer fallback)</div>
-      </div>
-      <div class="req-pill">
-        <div class="req-pill__label">Dismiss</div>
-        <div class="req-pill__value">sessionStorage</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ ADMIN PAGES ════════════════════════════════════════════════════════════ -->
-<section id="admin">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="section-label">WordPress admin</span>
-      <h2 class="section-title">Three dedicated admin pages</h2>
-      <p class="section-lede">Setup wizard, tabbed settings, and a quick-reference support page — all under Appearance.</p>
-    </div>
-    <div class="admin-grid">
-      <div class="admin-card">
-        <div class="admin-card__path">Appearance → Theme Settings → Office setup</div>
-        <div class="admin-card__name">🪄 Setup Wizard</div>
-        <div class="admin-card__desc">Five-step wizard runs on activation. Sets brand name, phone, colors, and optionally imports demo listings, agents, and pages (nothing is imported unless you ask). Safe to re-run; each step is idempotent.</div>
-      </div>
-      <div class="admin-card">
-        <div class="admin-card__path">Appearance → Theme Settings</div>
-        <div class="admin-card__name">⚙️ Theme Settings</div>
-        <div class="admin-card__desc">
-          Tabbed admin page with iOS-style toggles, sticky save bar, and unsaved-changes guard.
-          <ul style="margin-top:10px;display:flex;flex-direction:column;gap:6px">
-            <li style="font-size:.82rem;color:var(--muted)"><strong style="color:var(--ink)">Listings</strong> — grid columns, card fields, detail page section toggles (open house, virtual tour, floor plan, utilities, HOA, land, eco, smart)</li>
-            <li style="font-size:.82rem;color:var(--muted)"><strong style="color:var(--ink)">Agents</strong> — stats, social links, certifications, awards, video, team name, calendar button</li>
-            <li style="font-size:.82rem;color:var(--muted)"><strong style="color:var(--ink)">Bookings</strong> — optional form fields</li>
-            <li style="font-size:.82rem;color:var(--muted)"><strong style="color:var(--ink)">Market</strong> — median price, avg DOM, inventory, YoY for the shortcode</li>
-            <li style="font-size:.82rem;color:var(--muted)"><strong style="color:var(--ink)">Labels</strong> — rename Township, Beds, Baths, Sq Ft, Acres, currency, CPT labels sitewide</li>
-            <li style="font-size:.82rem;color:var(--muted)"><strong style="color:var(--ink)">General</strong> — mortgage calculator default rate, fiction disclaimer</li>
-          </ul>
-        </div>
-      </div>
-      <div class="admin-card">
-        <div class="admin-card__path">Appearance → Theme Settings → Support</div>
-        <div class="admin-card__name">🙋 Support Page</div>
-        <div class="admin-card__desc">Overview, the owner guides, a system report, and the changelog, without leaving wp-admin. Acreline Pro adds a ticket form that emails support.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ INSTALL ═══════════════════════════════════════════════════════════════ -->
-<section id="install">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="section-label">Installation</span>
-      <h2 class="section-title">Up and running in minutes</h2>
-      <p class="section-lede">No Composer. No npm. The zip ships with compiled assets and a production <code>vendor/</code>.</p>
-    </div>
-
-    <div class="two-col">
-      <div>
-        <div class="steps">
-          <div class="step"><div class="step__num">1</div><div><div class="step__title">Extract the outer zip</div><div class="step__desc">Your purchase downloads <code>acreline-*.zip</code>. Extract it — do not upload the outer file directly into WordPress.</div></div></div>
-          <div class="step"><div class="step__num">2</div><div><div class="step__title">Upload the inner <code>acreline.zip</code></div><div class="step__desc">Appearance → Themes → Add New → Upload Theme. Choose the inner <code>acreline.zip</code> and activate. The folder must stay <code>acreline</code>.</div></div></div>
-          <div class="step"><div class="step__num">3</div><div><div class="step__title">Run the Setup Wizard</div><div class="step__desc">Appearance → Theme Settings → Office setup. Five steps: brand name, phone, color style, optional demo content, done.</div></div></div>
-          <div class="step"><div class="step__num">4</div><div><div class="step__title">Fine-tune Identity</div><div class="step__desc">Appearance → Customize → Identity — phone, email, address, hours, header CTA, logo. These drive the header, footer, and booking form.</div></div></div>
-          <div class="step"><div class="step__num">5</div><div><div class="step__title">Enable the top bar (optional)</div><div class="step__desc">Appearance → Customize → Top Bar. Add an announcement, contact items, social icons, or a CTA pill — live preview included.</div></div></div>
-          <div class="step"><div class="step__num">6</div><div><div class="step__title">Upload optional extras</div><div class="step__desc">Upload <code>acreline-child.zip</code> (CSS that survives parent updates) and <code>acreline-core.zip</code> (listings that survive a theme switch).</div></div></div>
-        </div>
-      </div>
-      <div>
-        <h3 style="font-weight:700;font-size:1rem;margin-bottom:16px">What's in the seller pack</h3>
-        <table class="pack-table">
-          <thead><tr><th>File / folder</th><th>Purpose</th></tr></thead>
-          <tbody>
-            <tr><td><code>acreline.zip</code></td><td>Upload in Appearance → Themes</td></tr>
-            <tr><td><code>acreline-child.zip</code></td><td>Optional child theme</td></tr>
-            <tr><td><code>acreline-core.zip</code></td><td>Optional plugin — keeps listings if you switch themes</td></tr>
-            <tr><td><code>Documentation/</code></td><td>HTML docs — open <code>index.html</code> first</td></tr>
-            <tr><td><code>Demos/</code></td><td>Seed notes (Tools → Seed Acreline demo)</td></tr>
-            <tr><td><code>Licensing/</code></td><td>GPLv2 notice and credits</td></tr>
-          </tbody>
-        </table>
-
-        <h3 style="font-weight:700;font-size:1rem;margin:28px 0 16px">System requirements</h3>
-        <div class="req-grid">
-          <div class="req-pill"><div class="req-pill__label">WordPress</div><div class="req-pill__value">6.6 or later</div></div>
-          <div class="req-pill"><div class="req-pill__label">PHP</div><div class="req-pill__value">8.3 or later</div></div>
-          <div class="req-pill"><div class="req-pill__label">Server</div><div class="req-pill__value">Apache or Nginx</div></div>
-          <div class="req-pill"><div class="req-pill__label">Composer / npm</div><div class="req-pill__value">Not needed on host</div></div>
-        </div>
-
-        <h3 style="font-weight:700;font-size:1rem;margin:28px 0 16px">One-click updates</h3>
-        <p style="font-size:.9rem;color:var(--muted);margin-bottom:12px">Pro licenses update from <strong>Dashboard → Updates</strong> through Freemius. Sites that install from GitHub see each new numbered release there too, and can turn on theme auto-updates.</p>
-
-        <div class="callout callout--warn">
-          <strong>Fiction only.</strong> If you import the demo, remove the sample data before your site goes live. Listings, agents, phone numbers, and emails in the demo are concept content — not a real MLS or licensed brokerage.
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ FAQ ═══════════════════════════════════════════════════════════════════ -->
-<section id="faq">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="section-label">FAQ</span>
-      <h2 class="section-title">Common questions</h2>
-    </div>
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary>What is the difference between Free and Pro?</summary>
-        <div class="faq-body">The free version has every template, all 32 blocks, listings, agents, showing requests, the setup wizard, and three color styles (Forest, Navy, Charcoal). Acreline Pro adds five more color styles, seven more fonts, the Block Generator, and support tickets. Plans are yearly for 1, 5, or unlimited sites. A site that drops back to free keeps its pages.</div>
-      </details>
-      <details class="faq-item">
-        <summary>Can I use this with real MLS listings?</summary>
-        <div class="faq-body">Yes — every listing is a WordPress CPT. Enter your actual property data in the metaboxes. The fictional demo data is an optional import for illustration only. Delete it before going live.</div>
-      </details>
-      <details class="faq-item">
-        <summary>Does the mortgage calculator need an API key?</summary>
-        <div class="faq-body">No. It runs entirely in the browser using standard amortization math. No third-party service, no API key, no tracking.</div>
-      </details>
-      <details class="faq-item">
-        <summary>Can I rename "Township" to "County" or "Neighborhood"?</summary>
-        <div class="faq-body">Yes — open Theme Settings → Labels and change the Township / area label. The new label appears on listing cards and detail pages immediately.</div>
-      </details>
-      <details class="faq-item">
-        <summary>Where are showing requests stored?</summary>
-        <div class="faq-body">Showing requests become Booking CPT posts in WordPress Admin → Bookings. No external CRM by default — all data stays in your database.</div>
-      </details>
-      <details class="faq-item">
-        <summary>Does the top bar show on mobile?</summary>
-        <div class="faq-body">The bar itself is hidden below 900 px. Everything you enable in the top bar — announcement, contact details, social icons, CTA — automatically surfaces at the foot of the slide-out mobile nav drawer so nothing is hidden from mobile visitors.</div>
-      </details>
-      <details class="faq-item">
-        <summary>How do I update the theme after purchase?</summary>
-        <div class="faq-body">Open Dashboard → Updates. Acreline Pro updates through your Freemius license; the free version and GitHub installs see each new numbered release there and can use theme auto-updates. Pages and content are untouched.</div>
-      </details>
-      <details class="faq-item">
-        <summary>Do I need ACF, Elementor, or a page builder?</summary>
-        <div class="faq-body">No. Listing, agent, and booking fields are all native WordPress metaboxes. Pages are built with 32 custom Gutenberg blocks. No page builder is required or recommended.</div>
-      </details>
-      <details class="faq-item">
-        <summary>What plugins are required?</summary>
-        <div class="faq-body">None. The theme zip is self-contained. Optional Acreline Core keeps listings if you ever switch themes. Optional Acreline Child lets you add custom CSS that survives parent updates. No other plugins are needed.</div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ══ SUPPORT ════════════════════════════════════════════════════════════════ -->
-<section id="support">
+<!-- ══ SCREENSHOTS ══ -->
+<section id="screenshots" class="band band--white" aria-labelledby="shots-title">
   <div class="wrap">
     <div class="section-head section-head--center">
-      <span class="section-label">Support &amp; docs</span>
-      <h2 class="section-title">Need help?</h2>
-      <p class="section-lede">Full documentation ships inside the seller pack. Buyer support and bug reports are available at the links below.</p>
+      <h2 id="shots-title">See it on a real site</h2>
+      <p>These are taken from the <a href="https://acreline.matthummel.com/">live demo</a>. Select any image to open it full size.</p>
     </div>
-    <div class="support-cards">
-      <a href="https://matthummel.com/support/acreline/" class="support-card" target="_blank" rel="noopener">
-        <span class="support-card__icon">🙋</span>
-        <div>
-          <div class="support-card__title">Buyer support</div>
-          <div class="support-card__url">matthummel.com/support/acreline/</div>
-        </div>
-      </a>
-      <a href="https://acreline.matthummel.com/" class="support-card" target="_blank" rel="noopener">
-        <span class="support-card__icon">🌐</span>
-        <div>
-          <div class="support-card__title">Live demo</div>
-          <div class="support-card__url">acreline.matthummel.com</div>
-        </div>
-      </a>
-      <a href="https://matthummel.com/product/acreline/" class="support-card" target="_blank" rel="noopener">
-        <span class="support-card__icon">🛒</span>
-        <div>
-          <div class="support-card__title">Buy Acreline</div>
-          <div class="support-card__url">matthummel.com/product/acreline/</div>
-        </div>
-      </a>
-      <a href="https://github.com/matthummel-pa/wp-acreline/issues" class="support-card" target="_blank" rel="noopener">
-        <span class="support-card__icon">🐛</span>
-        <div>
-          <div class="support-card__title">Bug reports</div>
-          <div class="support-card__url">github.com/matthummel-pa/wp-acreline/issues</div>
-        </div>
-      </a>
-      <a href="docs/marketplace/buyer-guide.html" class="support-card">
-        <span class="support-card__icon">📖</span>
-        <div>
-          <div class="support-card__title">Buyer guide</div>
-          <div class="support-card__url">Install · Customizer · fields · FAQ</div>
-        </div>
-      </a>
-      <a href="docs/marketplace/index.html" class="support-card">
-        <span class="support-card__icon">📚</span>
-        <div>
-          <div class="support-card__title">Documentation hub</div>
-          <div class="support-card__url">Full docs for the seller pack</div>
-        </div>
-      </a>
-    </div>
+    <ul class="shot-grid">
+      <li class="shot"><a href="docs/marketplace/screenshots/live/01-homepage.webp">
+        <img src="docs/site/img/01-homepage-720.webp" alt="" loading="lazy" decoding="async" width="720" height="550">
+        <span class="shot__label"><strong>Homepage</strong><span>Big photo, headline, and a home search</span></span></a></li>
+      <li class="shot"><a href="docs/marketplace/screenshots/live/02-listings.webp">
+        <img src="docs/site/img/02-listings-720.webp" alt="" loading="lazy" decoding="async" width="720" height="550">
+        <span class="shot__label"><strong>All listings</strong><span>Filters by type, price, area, and status</span></span></a></li>
+      <li class="shot"><a href="docs/marketplace/screenshots/live/03-listing.webp">
+        <img src="docs/site/img/03-listing-720.webp" alt="" loading="lazy" decoding="async" width="720" height="550">
+        <span class="shot__label"><strong>A single listing</strong><span>Price, open house, details, and the agent</span></span></a></li>
+      <li class="shot"><a href="docs/marketplace/screenshots/live/04-agents.webp">
+        <img src="docs/site/img/04-agents-720.webp" alt="" loading="lazy" decoding="async" width="720" height="550">
+        <span class="shot__label"><strong>Agents</strong><span>Team profiles with specialties</span></span></a></li>
+      <li class="shot"><a href="docs/marketplace/screenshots/live/05-book.webp">
+        <img src="docs/site/img/05-book-720.webp" alt="" loading="lazy" decoding="async" width="720" height="550">
+        <span class="shot__label"><strong>Book a showing</strong><span>Pick a home, a date, and a time</span></span></a></li>
+      <li class="shot"><a href="docs/site/img/09-listing-detail.webp">
+        <img src="docs/site/img/09-listing-detail-720.webp" alt="" loading="lazy" decoding="async" width="720" height="463">
+        <span class="shot__label"><strong>Mortgage calculator</strong><span>On every listing, no plugin</span></span></a></li>
+      <li class="shot"><a href="docs/marketplace/screenshots/live/07-areas.webp">
+        <img src="docs/site/img/07-areas-720.webp" alt="" loading="lazy" decoding="async" width="720" height="550">
+        <span class="shot__label"><strong>Neighborhoods</strong><span>Area cards for buyers still deciding</span></span></a></li>
+      <li class="shot"><a href="docs/site/img/12-homepage-reviews.webp">
+        <img src="docs/site/img/12-homepage-reviews-720.webp" alt="" loading="lazy" decoding="async" width="720" height="463">
+        <span class="shot__label"><strong>Reviews</strong><span>Client quotes with star ratings</span></span></a></li>
+      <li class="shot"><a href="docs/marketplace/screenshots/live/06-contact.webp">
+        <img src="docs/site/img/06-contact-720.webp" alt="" loading="lazy" decoding="async" width="720" height="550">
+        <span class="shot__label"><strong>Contact</strong><span>Office details and a message form</span></span></a></li>
+    </ul>
 
-    <div class="callout" style="margin-top:36px">
-      <strong>Inside your pack:</strong> Open <code>Documentation/index.html</code> first. It has install screenshots, the full Customizer reference, custom field tables, child theme setup, and the changelog — everything a reviewer or buyer needs.
+    <h3 class="visually-hidden">On a phone</h3>
+    <ul class="phones">
+      <li class="shot"><a href="docs/site/img/m-homepage.webp"><img src="docs/site/img/m-homepage-390.webp" alt="" loading="lazy" decoding="async" width="390" height="844"><span class="shot__label">Home on a phone</span></a></li>
+      <li class="shot"><a href="docs/site/img/m-listings.webp"><img src="docs/site/img/m-listings-390.webp" alt="" loading="lazy" decoding="async" width="390" height="844"><span class="shot__label">Listings on a phone</span></a></li>
+      <li class="shot"><a href="docs/site/img/m-listing.webp"><img src="docs/site/img/m-listing-390.webp" alt="" loading="lazy" decoding="async" width="390" height="844"><span class="shot__label">Listing on a phone</span></a></li>
+      <li class="shot"><a href="docs/site/img/m-agents.webp"><img src="docs/site/img/m-agents-390.webp" alt="" loading="lazy" decoding="async" width="390" height="844"><span class="shot__label">Agents on a phone</span></a></li>
+      <li class="shot"><a href="docs/site/img/m-book.webp"><img src="docs/site/img/m-book-390.webp" alt="" loading="lazy" decoding="async" width="390" height="844"><span class="shot__label">Booking on a phone</span></a></li>
+      <li class="shot"><a href="docs/site/img/m-areas.webp"><img src="docs/site/img/m-areas-390.webp" alt="" loading="lazy" decoding="async" width="390" height="844"><span class="shot__label">Areas on a phone</span></a></li>
+    </ul>
+    <p class="note">The homes, agents, reviews, and phone numbers in the demo are made up. Swap in your own before launch.</p>
+  </div>
+</section>
+
+<!-- ══ FREE VS PRO ══ -->
+<section id="free-vs-pro" class="band" aria-labelledby="pro-title">
+  <div class="wrap wrap--narrow">
+    <div class="section-head">
+      <h2 id="pro-title">Free vs Pro</h2>
+      <p>The free version is the full theme, not a trial. Pro is for agents who want more ways to match their brand and a person to email when they're stuck.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="compare">
+        <caption>What each version includes</caption>
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Every page template</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">All 32 page blocks</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">Listings, agents, and showing requests</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">Setup wizard</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">Color styles</th><td>3</td><td class="yes">8</td></tr>
+          <tr><th scope="row">Fonts</th><td>3</td><td class="yes">10</td></tr>
+          <tr><th scope="row">Block Generator</th><td class="no">No</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">Help</th><td>Docs and GitHub issues</td><td class="yes">Email support and a ticket form in your dashboard</td></tr>
+          <tr><th scope="row">Cost</th><td>Free</td><td>Yearly plan for 1, 5, or unlimited sites</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:16px;color:var(--muted);font-size:.95rem">If you don't renew Pro, the Pro features keep working. Renewing keeps updates and support coming.</p>
+    <div class="table-actions">
+      <a href="https://github.com/matthummel-pa/wp-acreline/releases/latest/download/acreline-free.zip" class="btn btn--primary">Download free</a>
+      <a href="https://matthummel.com/product/acreline/" class="btn btn--outline">See Pro pricing</a>
     </div>
   </div>
 </section>
 
-<!-- ══ FOOTER ════════════════════════════════════════════════════════════════ -->
+<!-- ══ WHAT YOU WON'T NEED ══ -->
+<section class="band band--white" aria-labelledby="skip-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="skip-title">What you won't need</h2>
+      <p>Many real estate themes come with a stack of plugins and subscriptions. Acreline runs on the theme zip alone.</p>
+    </div>
+    <ul class="skip-list">
+      <li><strong>A page builder</strong><span>Pages use the normal WordPress block editor.</span></li>
+      <li><strong>Advanced Custom Fields</strong><span>Listings, agents, and bookings have their own forms built in.</span></li>
+      <li><strong>An IDX subscription</strong><span>You add your own homes. An IDX plugin is optional if you want one later.</span></li>
+      <li><strong>API keys</strong><span>The calculator, filters, and nearby homes work without outside services.</span></li>
+      <li><strong>Composer or Node on your host</strong><span>The zip arrives ready to upload.</span></li>
+      <li><strong>Other required plugins</strong><span>None. Your listings and requests stay in your own database.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══ WHERE THINGS LIVE ══ -->
+<section class="band" aria-labelledby="where-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="where-title">Where you'll make changes</h2>
+      <p>Three places cover almost everything, and all of them are standard WordPress screens.</p>
+    </div>
+    <ul class="where">
+      <li>
+        <h3>Your look and contact info</h3>
+        <span class="path">Appearance → Customize</span>
+        <p>Logo, office name, phone, email, address, hours, colors, fonts, header, and the top announcement bar, with a live preview.</p>
+      </li>
+      <li>
+        <h3>Theme options and help</h3>
+        <span class="path">Appearance → Theme Settings</span>
+        <p>The setup wizard, which details show on listings and agents, booking form fields, market numbers, labels like "Township," and built-in guides.</p>
+      </li>
+      <li>
+        <h3>Pages, homes, and people</h3>
+        <span class="path">Pages, Listings, Agents, Bookings</span>
+        <p>Edit page copy in the block editor. Add homes and agents from their own menus, and manage showing requests under Bookings.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══ DEVELOPER DETAILS ══ -->
+<section id="details" class="band band--white" aria-labelledby="details-title">
+  <div class="wrap wrap--narrow">
+    <div class="section-head">
+      <h2 id="details-title">The full details</h2>
+      <p>For developers, agencies, and anyone who likes to read the spec sheet before installing.</p>
+    </div>
+
+    <details class="panel">
+      <summary>All 32 blocks</summary>
+      <div class="panel__body">
+        <p>Every block renders on the server, so what you see in the editor matches the live page.</p>
+        <ul class="block-list">
+          <li><strong>Home Hero</strong>: hero with a built-in listing search</li>
+          <li><strong>Page Hero</strong>: photo, eyebrow, overlay, buttons</li>
+          <li><strong>Intent Cards</strong>: Buy, Sell, and Tour cards</li>
+          <li><strong>Featured Listings Spotlight</strong>: your featured homes</li>
+          <li><strong>Listing Grid</strong>: filters, cards, and map view</li>
+          <li><strong>Booking Form Section</strong>: showing request form</li>
+          <li><strong>Booking Note + Form</strong>: for the booking page</li>
+          <li><strong>Market Stats</strong>: four stat tiles</li>
+          <li><strong>How It Works</strong>: four-step tour process</li>
+          <li><strong>How We Work</strong>: three-step office process</li>
+          <li><strong>Agent Tools</strong>: home value and listing alert forms</li>
+          <li><strong>Tools Section</strong>: loan and pre-qualification calculators</li>
+          <li><strong>Area Grid</strong>: up to six neighborhood cards</li>
+          <li><strong>Region Coverage</strong>: map with neighborhood cards</li>
+          <li><strong>Area Compare Table</strong>: side-by-side areas</li>
+          <li><strong>Agent List</strong>: agent cards from your Agents</li>
+          <li><strong>Reviews</strong>: client quotes and ratings</li>
+          <li><strong>Trust Strip</strong>: four contact promises</li>
+          <li><strong>Pricing Plans</strong>: three service plans</li>
+          <li><strong>Logo Strip</strong>: partner or brokerage logos</li>
+          <li><strong>Newsletter</strong>: email signup band</li>
+          <li><strong>CTA Band</strong>: full-width call to action</li>
+          <li><strong>Intro Section</strong>: eyebrow, title, and intro copy</li>
+          <li><strong>SEO Content Block</strong>: long-form guide copy</li>
+          <li><strong>Buyer Checklist</strong>: numbered checklist</li>
+          <li><strong>Showing Prep Checklist</strong>: buyer and agent lists</li>
+          <li><strong>FAQ List</strong>: accordion or plain list</li>
+          <li><strong>Office Info</strong>: address, phone, hours</li>
+          <li><strong>Contact Form</strong>: office info and message form</li>
+          <li><strong>Topic Cards</strong>: three cards for the blog</li>
+          <li><strong>Post Grid</strong>: blog posts with pagination</li>
+          <li><strong>Custom Block</strong>: shows blocks made with the Block Generator (Pro)</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="panel">
+      <summary>Listing, agent, and booking fields</summary>
+      <div class="panel__body">
+        <p><strong>Listings:</strong> type, price, beds, baths, square feet, acres, area, MLS number, status, photos, year built, lot size, style, condition, garage, basement, water, sewer, heating, cooling, HOA, school district, flood zone, land details, green and smart-home features, open house, virtual tour, video tour, and floor plan.</p>
+        <p><strong>Agents:</strong> name, title, bio, photo, homes sold, sales volume, days on market, list-to-sale ratio, review count, designations, certifications, awards, social links, calendar link, intro video, and team.</p>
+        <p><strong>Bookings:</strong> status, showing date and time, type, assigned agent, buyer type, attendees, preferred contact, and optional financing and lead source fields.</p>
+        <p>You can hide any section you don't use and rename labels like "Township" or "Sq Ft" in Theme Settings.</p>
+      </div>
+    </details>
+
+    <details class="panel">
+      <summary>How it's built</summary>
+      <div class="panel__body">
+        <p>Acreline is a <a href="https://roots.io/sage/">Sage 11</a> theme: Blade templates, Tailwind CSS v4, and Vite, powered by Acorn. Compiled assets and a production <code>vendor/</code> folder ship in the zip.</p>
+        <ul>
+          <li>Listings, agents, and bookings are custom post types with classic meta boxes. Pages and posts use the block editor.</li>
+          <li>Showing requests post to a REST route and are saved as Booking posts.</li>
+          <li>Native title, meta description, Open Graph, canonical, and BreadcrumbList output that turns off when Yoast or Rank Math is active.</li>
+          <li>Fonts are self-hosted. A child theme and the optional Acreline Core plugin (keeps listings if you switch themes) come in the install pack.</li>
+          <li>Source code, issues, and the changelog are on <a href="https://github.com/matthummel-pa/wp-acreline">GitHub</a>.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ══ INSTALL ══ -->
+<section id="install" class="band" aria-labelledby="install-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="install-title">Install in about five minutes</h2>
+      <p>It installs like any other WordPress theme. You don't need a developer.</p>
+    </div>
+    <div class="install">
+      <div class="install__card">
+        <h3>Free version</h3>
+        <ol class="steps">
+          <li><strong><a href="https://github.com/matthummel-pa/wp-acreline/releases/latest/download/acreline-free.zip">Download acreline-free.zip</a>.</strong> Leave it zipped.</li>
+          <li>In WordPress, go to <strong>Appearance → Themes → Add New → Upload Theme</strong>, choose the zip, and click <strong>Activate</strong>.</li>
+          <li>Open <strong>Appearance → Theme Settings</strong> and follow the setup wizard.</li>
+          <li>Add your logo, phone, and hours under <strong>Appearance → Customize</strong>.</li>
+        </ol>
+      </div>
+      <div class="install__card">
+        <h3>Pro version</h3>
+        <ol class="steps">
+          <li><strong><a href="https://matthummel.com/product/acreline/">Buy Acreline Pro</a></strong> and download the theme zip from your purchase.</li>
+          <li>Upload it the same way: <strong>Appearance → Themes → Add New → Upload Theme</strong>.</li>
+          <li>Enter your license key when WordPress asks. Updates then arrive in <strong>Dashboard → Updates</strong>.</li>
+          <li>Got the install pack (a zip with a <code>Documentation</code> folder inside)? Unzip it first and upload the inner <code>acreline.zip</code>.</li>
+        </ol>
+      </div>
+    </div>
+    <ul class="reqs" aria-label="Requirements">
+      <li><span>WordPress</span><strong>6.6 or later</strong></li>
+      <li><span>PHP</span><strong>8.3 or later</strong></li>
+      <li><span>Server</span><strong>Apache or Nginx</strong></li>
+      <li><span>Theme folder</span><strong><code>acreline</code></strong></li>
+    </ul>
+    <p class="callout"><strong>About the sample content:</strong> the setup wizard can add demo homes, agents, and pages so you have something to edit. They're fictional. Replace or delete them before your site goes live.</p>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section id="faq" class="band band--white" aria-labelledby="faq-title">
+  <div class="wrap wrap--narrow">
+    <div class="section-head">
+      <h2 id="faq-title">Questions agents ask</h2>
+    </div>
+    <details class="panel">
+      <summary>What's the difference between Free and Pro?</summary>
+      <div class="panel__body"><p>Free has every page template, all 32 blocks, listings, agent profiles, showing requests, the setup wizard, three color styles, and three fonts. Pro adds five more color styles, seven more fonts, the Block Generator, and email support with a ticket form in your dashboard. See the <a href="#free-vs-pro">comparison table</a>.</p></div>
+    </details>
+    <details class="panel">
+      <summary>Does Acreline pull listings from the MLS?</summary>
+      <div class="panel__body"><p>No. Acreline has no MLS or IDX feed. You add each home yourself in WordPress, which suits agents who want to feature their own listings. If you want a full MLS search later, you can add an IDX plugin alongside the theme.</p></div>
+    </details>
+    <details class="panel">
+      <summary>Do I need a page builder, ACF, or other plugins?</summary>
+      <div class="panel__body"><p>No. Pages use the normal WordPress block editor with Acreline's own blocks, and listings, agents, and bookings have their own forms in the dashboard. No other plugins are required.</p></div>
+    </details>
+    <details class="panel">
+      <summary>Where do showing requests go?</summary>
+      <div class="panel__body"><p>Each request is saved as a Booking in your WordPress dashboard, where you move it from Requested to Confirmed to Completed. The theme does not email requests on its own, and nothing is sent to an outside service.</p></div>
+    </details>
+    <details class="panel">
+      <summary>Can I change "Township" to "County" or "Neighborhood"?</summary>
+      <div class="panel__body"><p>Yes. Go to Theme Settings → Labels and type the word you want. You can rename Beds, Baths, Sq Ft, Acres, and the currency there too.</p></div>
+    </details>
+    <details class="panel">
+      <summary>Does the mortgage calculator need an API key?</summary>
+      <div class="panel__body"><p>No. It does the math in the visitor's browser. There's no outside service and no tracking.</p></div>
+    </details>
+    <details class="panel">
+      <summary>How do updates work?</summary>
+      <div class="panel__body"><p>New versions appear in Dashboard → Updates, the same as any WordPress theme, and you can turn on auto-updates. Updates replace theme files only. Your pages, listings, and settings stay put.</p></div>
+    </details>
+    <details class="panel">
+      <summary>What hosting does Acreline need?</summary>
+      <div class="panel__body"><p>WordPress 6.6 or later and PHP 8.3 or later on Apache or Nginx. Most hosts let you pick the PHP version in their control panel. The zip already contains everything it needs, so your host does not need Composer or Node.</p></div>
+    </details>
+    <details class="panel">
+      <summary>Are the homes and agents in the demo real?</summary>
+      <div class="panel__body"><p>No. Every listing, agent, review, phone number (555 numbers), and email in the demo is made up so you can see the layout. It isn't a real MLS or a licensed brokerage.</p></div>
+    </details>
+  </div>
+</section>
+
+<!-- ══ HELP ══ -->
+<section id="support" class="band" aria-labelledby="help-title">
+  <div class="wrap">
+    <div class="section-head section-head--center">
+      <h2 id="help-title">Guides and help</h2>
+      <p>Start with the guides. If you're still stuck, here's where to reach out.</p>
+    </div>
+    <ul class="help">
+      <li><a href="docs/marketplace/buyer-guide.html"><strong>Install and setup guide</strong><span>Step by step, with screenshots</span></a></li>
+      <li><a href="docs/marketplace/index.html"><strong>All documentation</strong><span>Customizer, fields, templates, translation</span></a></li>
+      <li><a href="docs/marketplace/changelog.html"><strong>Changelog</strong><span>What changed in each version</span></a></li>
+      <li><a href="https://matthummel.com/support/acreline/"><strong>Buyer support</strong><span>Help for Pro customers</span></a></li>
+      <li><a href="https://github.com/matthummel-pa/wp-acreline/issues"><strong>Report a bug</strong><span>Open an issue on GitHub</span></a></li>
+      <li><a href="https://acreline.matthummel.com/"><strong>Live demo</strong><span>Click around a working site</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══ CLOSING CTA ══ -->
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="wrap wrap--narrow">
+    <h2 id="cta-title">Ready to build your agent site?</h2>
+    <p>Download the free theme, run the setup wizard, and add your first home today.</p>
+    <div class="hero__actions">
+      <a href="https://github.com/matthummel-pa/wp-acreline/releases/latest/download/acreline-free.zip" class="btn btn--primary">Download Acreline free</a>
+      <a href="https://matthummel.com/product/acreline/" class="btn btn--outline">Get Acreline Pro</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <a href="#" class="nav-logo">
-          <span class="nav-logo__mark" aria-hidden="true">A</span>
+    <div class="footer-grid">
+      <div>
+        <a href="./" class="brand">
+          <img src="public/images/brand/acreline-mark.svg" alt="" width="32" height="32">
           Acreline
         </a>
-        <p>A WordPress theme for real estate agents — homes, listings, and showings. Built on Sage 11, Tailwind CSS v4, and Vite 8.</p>
+        <p>A WordPress theme for real estate agents and small teams: homes, agent bios, and showing requests.</p>
       </div>
-      <div class="footer-col">
-        <h4>Theme</h4>
-        <a href="#features">Features</a>
-        <a href="#blocks">32 Gutenberg blocks</a>
-        <a href="#customizer">Customizer</a>
-        <a href="#topbar">Top bar</a>
-        <a href="#admin">Admin pages</a>
+      <div>
+        <h2>Theme</h2>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#free-vs-pro">Free vs Pro</a></li>
+          <li><a href="#details">Blocks and fields</a></li>
+          <li><a href="#install">Install</a></li>
+        </ul>
       </div>
-      <div class="footer-col">
-        <h4>Docs</h4>
-        <a href="docs/marketplace/index.html">Documentation hub</a>
-        <a href="docs/marketplace/buyer-guide.html">Buyer guide</a>
-        <a href="docs/marketplace/changelog.html">Changelog</a>
-        <a href="docs/marketplace/branding.html">Branding</a>
-        <a href="https://github.com/matthummel-pa/wp-acreline/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a>
+      <div>
+        <h2>Docs</h2>
+        <ul>
+          <li><a href="docs/marketplace/index.html">Documentation</a></li>
+          <li><a href="docs/marketplace/buyer-guide.html">Install guide</a></li>
+          <li><a href="docs/marketplace/customizer.html">Customizer</a></li>
+          <li><a href="docs/marketplace/changelog.html">Changelog</a></li>
+        </ul>
       </div>
-      <div class="footer-col">
-        <h4>Links</h4>
-        <a href="https://acreline.matthummel.com/" target="_blank" rel="noopener">Live demo ↗</a>
-        <a href="https://matthummel.com/product/acreline/" target="_blank" rel="noopener">Buy theme ↗</a>
-        <a href="https://matthummel.com/support/acreline/" target="_blank" rel="noopener">Support ↗</a>
-        <a href="https://github.com/matthummel-pa/wp-acreline" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://matthummel.com/" target="_blank" rel="noopener">matthummel.com ↗</a>
+      <div>
+        <h2>Links</h2>
+        <ul>
+          <li><a href="https://acreline.matthummel.com/">Live demo</a></li>
+          <li><a href="https://matthummel.com/product/acreline/">Acreline Pro</a></li>
+          <li><a href="https://matthummel.com/support/acreline/">Support</a></li>
+          <li><a href="https://github.com/matthummel-pa/wp-acreline">GitHub</a></li>
+        </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 <a href="https://matthummel.com/">Matt Hummel</a> · GPLv2 or later</span>
-      <span class="footer-fiction">Demo data is fiction only — 555 phones · @acreline-concept.test emails · concept listings</span>
+      <span>© 2026 <a href="https://matthummel.com/">Matt Hummel</a>. Acreline is licensed GPLv2 or later.</span>
+      <span>Demo content is fictional: 555 phone numbers, @acreline-concept.test emails, sample listings.</span>
     </div>
   </div>
 </footer>
 
+<script>
+  // Mobile menu: toggles the list, keeps aria-expanded in sync, closes on Escape or link click.
+  (function () {
+    var btn = document.querySelector('.nav-toggle');
+    var list = document.getElementById('nav-links');
+    if (!btn || !list) return;
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', String(open));
+      list.classList.toggle('is-open', open);
+    }
+    btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+    list.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); }
+    });
+  })();
+</script>
 </body>
 </html>
