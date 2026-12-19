@@ -187,7 +187,7 @@ class PartnerLogos
         remove_filter('wp_check_filetype_and_ext', $filetype, 10);
 
         if (is_wp_error($id)) {
-            @unlink($tmp);
+            wp_delete_file($tmp);
 
             return null;
         }

@@ -198,7 +198,8 @@ function ks_handle_setup_wizard(): void
             if (! isset($_POST[$key])) {
                 continue;
             }
-            $raw = wp_unslash((string) $_POST[$key]);
+            // Sanitized on the next line by the callback mapped to this key above.
+            $raw = (string) wp_unslash($_POST[$key]); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
             set_theme_mod($key, $sanitize($raw));
         }
         if (isset($_POST['ks_brand_name'])) {
@@ -230,14 +231,15 @@ function ks_handle_setup_wizard(): void
         $modRaw = [];
         foreach ($wizardKeys as $key) {
             if (isset($_POST[$key])) {
-                $modRaw[$key] = $_POST[$key];
+                // Compliance::saveFromPost() unslashes and sanitizes each key by type (URL, textarea, text).
+                $modRaw[$key] = $_POST[$key]; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash
             }
         }
         Compliance::saveFromPost($modRaw, $wizardKeys);
     }
 
     if ($step === 'colors') {
-        $schemeKey = ColorSchemes::sanitizeKey($_POST['ks_color_scheme'] ?? ColorSchemes::defaultKey());
+        $schemeKey = ColorSchemes::sanitizeKey(sanitize_key((string) wp_unslash($_POST['ks_color_scheme'] ?? ColorSchemes::defaultKey())));
         $scheme = ColorSchemes::all()[$schemeKey];
         set_theme_mod('ks_color_scheme', $schemeKey);
         set_theme_mod('ks_accent', $scheme['accent']);

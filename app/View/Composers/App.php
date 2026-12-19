@@ -43,7 +43,8 @@ class App extends Composer
             'spotlightListings' => Catalog::featuredListings(3),
             'catalogAgents' => Catalog::agents(),
             'catalogTownships' => Catalog::townships(),
-            'selectedListingId' => (int) ($_GET['listing_id'] ?? $_GET['listing'] ?? 0),
+            // Read-only preselect for the showing form; no state changes, so no nonce.
+            'selectedListingId' => absint(wp_unslash($_GET['listing_id'] ?? $_GET['listing'] ?? 0)), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             'showingTypes' => Catalog::SHOWING_TYPES,
             'areaCards' => PageCopy::areaCards(),
             'faqs' => Faqs::forContext(),

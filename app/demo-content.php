@@ -53,7 +53,7 @@ function render_demo_seed_page(): void
     }
 
     $notice = null;
-    if ('POST' === ($_SERVER['REQUEST_METHOD'] ?? '') && isset($_POST['ks_seed_nonce'])) {
+    if (sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD'] ?? '')) === 'POST' && isset($_POST['ks_seed_nonce'])) {
         check_admin_referer('ks_seed_demo', 'ks_seed_nonce');
         DemoContent::seed();
         update_option(DemoContent::OPTION, '1');

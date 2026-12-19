@@ -3,3 +3,4 @@
 # Example:
 # ^\s*\\?App\\mh_svg_icon\s*\(
 ^\s*\\?(App\\)?ks_booking_extra_fields_html\s*\(
+^\s*wp_json_encode\(.*JSON_HEX_TAG

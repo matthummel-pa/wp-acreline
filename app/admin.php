@@ -390,7 +390,7 @@ function booking_metabox(\WP_Post $post): void
     $consentAt = (string) Catalog::getMeta($post->ID, 'consent_at', '');
     if ($consented === '1') {
         echo esc_html($consentAt !== ''
-            ? sprintf(__('Recorded %s (UTC)', 'acreline'), $consentAt)
+            ? sprintf(/* translators: %s: date and time the visitor gave consent. */ __('Recorded %s (UTC)', 'acreline'), $consentAt)
             : __('Yes', 'acreline'));
     } else {
         echo esc_html__('Not recorded', 'acreline');

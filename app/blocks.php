@@ -1347,7 +1347,7 @@ function ks_render_home_hero(array $attrs): string
 
     ob_start();
     ?>
-    <?php echo $ldjson; // already escaped?>
+    <?php echo $ldjson; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON built by wp_json_encode() with JSON_HEX_TAG in ks_home_ldjson().?>
     <section class="<?php echo $heroClass; ?>" id="top" aria-labelledby="hero-heading" style="--hero-photo:url('<?php echo $imgUrl; ?>')">
       <figure class="hero-media">
         <picture>
@@ -1966,7 +1966,7 @@ function ks_render_reviews(array $attrs): string
                   <span class="review-card__loc testi-loc"><?php echo esc_html($loc); ?></span>
                   <div class="review-card__meta testi-rating">
                     <?php if ($showRating) { ?>
-                    <span class="visually-hidden"><?php echo esc_html(sprintf(__('Sample rating %s out of 5', 'acreline'), $score)); ?></span>
+                    <span class="visually-hidden"><?php echo esc_html(sprintf(/* translators: %s: star rating, e.g. 4.8. */ __('Sample rating %s out of 5', 'acreline'), $score)); ?></span>
                     <span class="testi-stars" aria-hidden="true">
                       <?php for ($i = 1; $i <= 5; $i++) {
                           $fill = max(0, min(1, $rating - ($i - 1)));
@@ -2279,7 +2279,7 @@ function ks_render_agent_list(array $attrs): string
                   $starCount = (int) floor($rating);
                   $partial = $rating - $starCount;
                   ?>
-                <div class="agent-star-row" aria-label="<?php echo esc_attr(sprintf(__('Sample rating: %s out of 5', 'acreline'), $ratingLabel)); ?>">
+                <div class="agent-star-row" role="img" aria-label="<?php echo esc_attr(sprintf(/* translators: %s: star rating, e.g. 4.8. */ __('Sample rating: %s out of 5', 'acreline'), $ratingLabel)); ?>">
                   <span class="agent-stars" aria-hidden="true">
                     <?php for ($i = 1; $i <= 5; $i++) {
                         $fill = max(0, min(1.0, $rating - ($i - 1)));
@@ -2350,7 +2350,7 @@ function ks_render_agent_list(array $attrs): string
               <?php } ?>
 
               <?php if ($socialLinks !== []) { ?>
-                <nav class="agent-card__social" aria-label="<?php echo esc_attr(sprintf(__('Social profiles for %s', 'acreline'), $agent['name'])); ?>">
+                <nav class="agent-card__social" aria-label="<?php echo esc_attr(sprintf(/* translators: %s: agent name. */ __('Social profiles for %s', 'acreline'), $agent['name'])); ?>">
                   <?php foreach ($socialLinks as $network => $item) { ?>
                     <a class="agent-social-link" href="<?php echo esc_url($item['url']); ?>" rel="noopener noreferrer" target="_blank"><?php echo esc_html($item['label']); ?></a>
                   <?php } ?>
@@ -3520,7 +3520,7 @@ function ks_render_region_coverage(array $attrs): string
             '@type' => 'ItemList',
             'name' => wp_strip_all_tags((string) ($a['title'] ?? 'Service areas')),
             'itemListElement' => $items,
-        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE).'</script>';
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG).'</script>';
     }
 
     return (string) ob_get_clean();
@@ -4426,11 +4426,51 @@ function ks_how_we_work_steps_html(array $attrs = []): string
     return (string) ob_get_clean();
 }
 
+/**
+ * RealEstateAgent JSON-LD for the home hero, built from Customize → Identity.
+ *
+ * Before 1.6.0 this printed fixed concept values (555 phone, 100 Concept Way, a
+ * "fictional brokerage" description) on every site, including buyers' live sites.
+ * The concept wording now prints only while the demo chrome is on.
+ *
+ * @param  array<string, mixed>  $identity
+ */
 function ks_home_ldjson(array $identity): string
 {
-    $brand = esc_js($identity['brand'] ?? 'Acreline');
-    $url = esc_url(home_url('/'));
-    $email = esc_js($identity['email'] ?? 'hello@acreline-concept.test');
+    $brand = wp_strip_all_tags((string) ($identity['brand'] ?? get_bloginfo('name')));
+    $isDemo = ! empty($identity['showDemoChrome']);
 
-    return '<script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"'.esc_js($brand).' (Concept Demo)","description":"Fictional concept brokerage for design demonstration. Not a live MLS or licensed office.","url":"'.esc_js($url).'","telephone":"+1-555-010-0455","email":"'.esc_js($email).'","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"100 Concept Way","addressLocality":"Sample Borough","addressRegion":"PA","postalCode":"00000","addressCountry":"US"}}</script>';
+    $data = [
+        '@context' => 'https://schema.org',
+        '@type' => 'RealEstateAgent',
+        'name' => $isDemo ? $brand.' (Concept Demo)' : $brand,
+        'url' => home_url('/'),
+    ];
+
+    $description = $isDemo
+        ? 'Fictional concept brokerage for design demonstration. Not a live MLS or licensed office.'
+        : wp_strip_all_tags((string) ($identity['tagline'] ?? ''));
+    if ($description !== '') {
+        $data['description'] = $description;
+    }
+
+    $phone = wp_strip_all_tags((string) ($identity['phone'] ?? ''));
+    if ($phone !== '') {
+        $data['telephone'] = $phone;
+    }
+
+    $email = sanitize_email((string) ($identity['email'] ?? ''));
+    if ($email !== '') {
+        $data['email'] = $email;
+    }
+
+    // Identity stores the address as free text, which schema.org accepts for `address`.
+    $address = trim(preg_replace('/\s*\n\s*/', ', ', wp_strip_all_tags((string) ($identity['address'] ?? ''))) ?? '');
+    if ($address !== '') {
+        $data['address'] = $address;
+    }
+
+    $json = wp_json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);
+
+    return is_string($json) ? '<script type="application/ld+json">'.$json.'</script>' : '';
 }

@@ -31,8 +31,9 @@ class DemoPages
 
     public static function requestSlug(): ?string
     {
-        $path = (string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
-        $homePath = (string) parse_url((string) home_url('/'), PHP_URL_PATH);
+        $requestUri = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
+        $path = (string) wp_parse_url($requestUri, PHP_URL_PATH);
+        $homePath = (string) wp_parse_url((string) home_url('/'), PHP_URL_PATH);
         $path = trim($path, '/');
         $homePath = trim($homePath, '/');
         if ($homePath !== '' && str_starts_with($path, $homePath.'/')) {

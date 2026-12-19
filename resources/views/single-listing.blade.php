@@ -71,7 +71,7 @@
     }
   @endphp
   <script type="application/ld+json">
-    {!! json_encode($listingSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    {!! wp_json_encode($listingSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
   </script>
 {{-- Hidden metadata for listing-detail.js --}}
 <input type="hidden" id="listingDetailId"    value="{{ $listing['id'] }}">

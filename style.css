@@ -11,6 +11,11 @@ License:            GNU General Public License v2 or later
 License URI:        https://www.gnu.org/licenses/gpl-2.0.html
 Requires PHP:       8.3
 Requires at least:  6.6
-Tested up to:       7.0.1
+Tested up to:       7.2
 Tags:               blog, custom-colors, custom-logo, custom-menu, featured-images, footer-widgets, theme-options, threaded-comments, translation-ready, sticky-post
+
+Freemius builds the free version from this zip. It drops every file and folder listed
+below, and every file whose name ends in __premium_only (docs/FREEMIUS.md). A folder
+name ending in __premium_only is not enough on its own, so the Pro folder is listed here.
+@fs_premium_only /app/pro__premium_only/
 */

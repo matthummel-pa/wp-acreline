@@ -377,7 +377,7 @@ class DemoContent
         ];
         $id = media_handle_sideload($file, $parentId, $title);
         if (is_wp_error($id)) {
-            @unlink($tmp);
+            wp_delete_file($tmp);
 
             return 0;
         }
