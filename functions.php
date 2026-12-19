@@ -134,10 +134,12 @@ if (! function_exists('acreline_fs')) {
         if (! isset($acreline_fs)) {
             // The array is inline on purpose. Freemius reads it from this file.
             $acreline_fs = fs_dynamic_init([
-                'id' => ACRELINE_FREEMIUS_ID,
+                // Literal values: the Freemius deployment scanner reads this array from the
+                // file and rejects the zip when id or public_key is a constant (1.6.1).
+                'id' => '48939',
                 'slug' => 'acreline',
                 'type' => 'theme',
-                'public_key' => ACRELINE_FREEMIUS_PUBLIC_KEY,
+                'public_key' => 'pk_bb4503a204f93db9c1c17e3198051',
                 // Freemius flips is_premium to false in the free version it generates.
                 'is_premium' => true,
                 'premium_suffix' => 'Pro',

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.2
+
+- **Freemius upload** — Freemius rejected the 1.6.1 zip ("The SDK integration snippet must be included in the functions.php file"). Its deployment scanner reads the `fs_dynamic_init()` array straight from `functions.php` and cannot resolve the `ACRELINE_FREEMIUS_ID` / `ACRELINE_FREEMIUS_PUBLIC_KEY` constants there, so the array now has the product id and public key written out. The constants still decide whether Freemius starts, so the concept demo stays unlicensed.
+
 ## 1.6.1
 
 - **Freemius connected** — `functions.php` now carries the Acreline product id (`48939`), its public key, and the Pro plan id (`86437`). In 1.6.0 these were empty, so `acreline_fs()` stayed off and a zip delivered by Freemius had no license screen and no Freemius updates. The concept demo stays unlicensed because the demo-bar plugin defines an empty id first. The secret key is not in the repo.
