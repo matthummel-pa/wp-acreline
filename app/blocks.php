@@ -1258,7 +1258,8 @@ add_action('rest_api_init', function (): void {
 
             return rest_ensure_response(['success' => true, 'block' => $defs[$id]]);
         },
-        'permission_callback' => fn () => current_user_can('manage_options'),
+        // Creating and deleting custom blocks is Acreline Pro (Block Generator).
+        'permission_callback' => fn () => acreline_is_pro() && current_user_can('manage_options'),
     ]);
 
     register_rest_route('acreline/v1', '/custom-blocks/(?P<id>[a-z0-9_]+)', [
@@ -1271,7 +1272,8 @@ add_action('rest_api_init', function (): void {
 
             return rest_ensure_response(['success' => true]);
         },
-        'permission_callback' => fn () => current_user_can('manage_options'),
+        // Creating and deleting custom blocks is Acreline Pro (Block Generator).
+        'permission_callback' => fn () => acreline_is_pro() && current_user_can('manage_options'),
     ]);
 });
 

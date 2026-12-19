@@ -7,7 +7,7 @@ Matt wants: $ARGUMENTS
 
 Act as his peer senior developer. Do not write code yet.
 
-1. Read `AGENTS.md` and the relevant `.cursor/rules/*.mdc`, and look at the files involved.
+1. Read `AGENTS.md` and the relevant `.claude/rules/*.md`, and look at the files involved.
 2. Reply with:
    - **Goal** — one line, in your words.
    - **Approach** — the files you'd touch and what changes, in order. Prefer the repo's

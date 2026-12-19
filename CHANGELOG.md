@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0
+
+- **Free and Pro** — Acreline ships in two versions through Freemius. The free version has every template, all 32 blocks, listings, agents, showing requests, the setup wizard, and three color styles (Forest, Navy, Charcoal) with custom accent, paper, and ink. **Acreline Pro** adds five more color styles, seven more fonts, Tools → Block Generator, and support tickets on Theme Settings. Pro code lives in `app/pro__premium_only/`; Freemius strips it to make the free version, and `bin/build-theme-zip.sh` now also writes `dist-theme/acreline-free.zip`. A Pro site that drops back to free keeps its pages; Pro colors and fonts fall back to Forest and Inter. See `docs/FREEMIUS.md`.
+- **Tooling** — Claude Code is the only agent setup. `.cursor/` is gone and `.claude/` is the one place for rules and skills.
+
 ## 1.5.14
 
 - **Support tickets** — Create a ticket uses [Theme Desk](https://github.com/matthummel-pa/wp-theme-desk), the public desk shared with other themes. Choose a type and how urgent it is, add the page, and choose the system report and a copy to your WordPress email. Each ticket gets a reference (AL-…), is saved on the site, and can be sent again if mail fails. Tickets go to matt@matthummel.com. The screen also shows the latest changelog and the support note. Older tickets are removed after 12 months. Privacy export and erase include them.

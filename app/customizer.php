@@ -103,7 +103,9 @@ add_action('customize_register', function (WP_Customize_Manager $wp_customize) {
 
     $wp_customize->add_section('ks_colors', [
         'title' => __('Colors', 'acreline'),
-        'description' => __('Eight named styles. Pick a style, then tweak accent, paper, or ink. Keep body text dark on a light page.', 'acreline'),
+        'description' => acreline_is_pro()
+            ? __('Eight named styles. Pick a style, then tweak accent, paper, or ink. Keep body text dark on a light page.', 'acreline')
+            : __('Three named styles. Pick a style, then tweak accent, paper, or ink. Keep body text dark on a light page. Acreline Pro adds five more styles and seven more fonts.', 'acreline'),
         'priority' => 35,
     ]);
 

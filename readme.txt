@@ -3,7 +3,7 @@ Contributors: matthummel
 Requires at least: 6.6
 Tested up to: 7.0.1
 Requires PHP: 8.3
-Stable tag: 1.5.14
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, custom-colors, custom-logo, custom-menu, featured-images, footer-widgets, theme-options, threaded-comments, translation-ready
@@ -24,7 +24,7 @@ House mark and wordmark (original SVG, GPLv2) ship in public/images/brand/. Supp
 
 = Features =
 
-* Appearance → Theme Settings: office setup, feature toggles, and support (overview, guides, system report, ticket) on one screen
+* Appearance → Theme Settings: office setup, feature toggles, and support (overview, guides, system report) on one screen
 * Almost no plugins — theme zip is enough; optional Acreline Core and child theme
 * Gutenberg block editor for pages and posts (32 custom dynamic blocks, no page builder or shortcodes)
 * Classic metaboxes for listings, agents, and bookings (no ACF required)
@@ -40,16 +40,28 @@ House mark and wordmark (original SVG, GPLv2) ship in public/images/brand/. Supp
 * Media picker for all image URL inputs (listing photos, floor plans, agent photos)
 * Customizer identity: brand, phone, email, address, hours, header button, removable author credit
 * Custom logo under Site Identity (replaces the Acreline house mark)
-* Eight color styles (Forest, Clay, Navy, Burgundy, Harvest, Lake, Orchard, Charcoal) plus accent, paper, and ink
+* Three color styles (Forest, Navy, Charcoal) plus your own accent, paper, and ink
 * Header size, sticky toggle, homepage Ken Burns hero animation (on by default), and mobile listing-search tilt (on by default)
 * Demo color switcher on the concept preview (bottom-right, with palette dots)
-* Inter-based typography with font choices
+* Inter-based typography with three self-hosted fonts per text role (Inter, DM Sans, Source Sans 3)
 * WordPress menus (Primary + Footer) with a concept-page fallback
 * Footer widget area
 * Listing, agent, and booking templates (types registered by Acreline Core, or in-theme as a concept fallback)
 * Native title, description, Open Graph, and Twitter tags (yields to Yoast / Rank Math / SEOPress / AIOSEO)
 * Breadcrumbs with BreadcrumbList JSON-LD
 * Translation-ready (`acreline`)
+
+= Acreline Pro =
+
+Everything in the free version, plus:
+
+* Five more color styles: Clay, Burgundy, Harvest, Lake, Orchard
+* Seven more self-hosted fonts: Plus Jakarta Sans, Manrope, Montserrat, Poppins, Nunito Sans, Outfit, Lato
+* Tools → Block Generator: build your own blocks without code
+* Support tickets from Theme Settings, and email support
+* A year of updates from wp-admin
+
+Pro is sold at https://matthummel.com/product/acreline/ . An expired Pro license stops updates and support. Pro features keep working.
 
 = WordPress.org note =
 
@@ -110,13 +122,17 @@ No. Sample inventory is concept data. There is no IDX/RETS feed.
 
 = How do I update the theme? =
 
-Shop installs with a Freemius license update from wp-admin (Dashboard → Updates, or the account screen under Appearance). You do not need a GitHub token. An expired license stops updates and support. The theme keeps working.
+Free and Pro installs update from wp-admin (Dashboard → Updates). Pro updates need an active license, entered on the account screen under Appearance. You do not need a GitHub token. An expired license stops updates and support. The theme and its Pro features keep working.
 
 Author and concept-demo installs, before a product id is set, use Appearance → Update Theme. Fine-grained PAT: Contents: Read. Add Actions: Read and write only to trigger rebuilds. Repo: matthummel-pa/wp-acreline. See docs/FREEMIUS.md.
 
 = Where is the license screen? =
 
-Appearance, after the product id and public key are set in the theme. Until then there is no license menu and the theme runs in full. The public key is not a secret. Do not paste the secret key into the theme.
+Appearance, after the product id and public key are set in the theme. Until then there is no license menu and the Pro build runs in full. The public key is not a secret. Do not paste the secret key into the theme.
+
+= What is the difference between Acreline and Acreline Pro? =
+
+Acreline is free: every template, all 32 blocks, listings, agents, showing requests, the setup wizard, and three color styles. Pro adds five more color styles, seven more fonts, the Block Generator, and support tickets. If a Pro site goes back to the free version, its pages keep rendering; Pro colors and fonts fall back to Forest and Inter.
 
 == Screenshots ==
 
@@ -145,6 +161,9 @@ Original house mark and horizontal lockup (not NAR / HUD / MLS artwork):
 Upload your office logo under Customize → Site Identity. Colors: Forest sample ink #141210, paper #f5f4f1, accent #1f6b4a. Footer “Equal Housing Opportunity (concept)” is sample copy — use official artwork on a licensed office. See docs/marketplace/branding.html (Documentation/branding.html in the seller pack).
 
 == Changelog ==
+
+= 1.6.0 =
+* Acreline now comes in two versions on Freemius: a free download and Acreline Pro. Free has every template, all 32 blocks, listings, agents, showings, and three color styles. Pro adds five more color styles, seven more fonts, the Block Generator, and support tickets.
 
 = 1.5.14 =
 * Support tickets use Theme Desk (https://github.com/matthummel-pa/wp-theme-desk). The form includes a type, urgency, page address, system report, and a copy to your WordPress email. Each ticket is saved with a reference number. The same screen shows the changelog and the support note.

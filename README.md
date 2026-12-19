@@ -149,9 +149,9 @@ Design tokens: Forest ink `#141210`, paper `#f5f4f1`, accent `#1f6b4a` (hover `#
 | 1.5.0 – 1.5.9 | Eight color styles, top bar, typography controls, compliance section, hero motion with reduced-motion support, Theme Settings tabs, Support page |
 | 1.5.10 | Self-hosted fonts (no Google requests), sharp portrait hero crop on phones, footer widget contrast |
 
-**Working method.** Small PRs named after the change; every PR gets Pint, WPCS on changed lines, the matrix build, and a review before merge. After each release I audit the live demo (keyboard pass, contrast, Lighthouse) and the marketplace checklist (Theme Check, plugin-territory rules, no admin upsells). The `.cursor/rules/*.mdc` files encode the project's non-negotiables — fiction-only data, WCAG 2.2, native SEO, marketplace rules — so AI-assisted edits stay inside them.
+**Working method.** Small PRs named after the change; every PR gets Pint, WPCS on changed lines, the matrix build, and a review before merge. After each release I audit the live demo (keyboard pass, contrast, Lighthouse) and the marketplace checklist (Theme Check, plugin-territory rules, no admin upsells). The `.claude/rules/*.md` files encode the project's non-negotiables — fiction-only data, WCAG 2.2, native SEO, marketplace rules — so AI-assisted edits stay inside them.
 
-**AI as a pair.** Cursor and Claude draft first versions and run audits; I review, run, and test every line that ships. The commit history is the record: 211 reviewable commits, not a generated dump.
+**AI as a pair.** Claude drafts first versions and runs audits; I review, run, and test every line that ships. The commit history is the record: 211 reviewable commits, not a generated dump.
 
 ## Engineering practices
 
@@ -162,7 +162,7 @@ Design tokens: Forest ink `#141210`, paper `#f5f4f1`, accent `#1f6b4a` (hover `#
 | **Escape late, sanitize early** | Blade `{{ }}`, `esc_url()` on links, `wp_unslash()` + `sanitize_*()` on every request value, nonce + capability on every write. |
 | **Automated gates** | [`main.yml`](.github/workflows/main.yml): Node 20/22 build + `theme.json` check, Pint on PHP 8.3/8.4/8.5. [`wp-review.yml`](.github/workflows/wp-review.yml): WordPress Coding Standards on changed lines. PHPStan level 5 with WordPress stubs. |
 | **Marketplace discipline** | `readme.txt`, `CREDITS.md`, GPL notices, `.pot` in `languages/`, Theme Check helpers in `app/marketplace.php`, buyer docs in `docs/marketplace/`. |
-| **Accessible by default** | WCAG 2.2 AA rules in `.cursor/rules/accessibility.mdc`; motion honors `prefers-reduced-motion`; 44 px targets; focus rings. |
+| **Accessible by default** | WCAG 2.2 AA rules in `.claude/rules/accessibility.md`; motion honors `prefers-reduced-motion`; 44 px targets; focus rings. |
 | **Honest demo** | Fiction-only data, labelled banner, `555` numbers, `.test` emails — enforced by a project rule. |
 | **Docs ship with code** | CHANGELOG entry per release; `DEVELOPMENT.md` for the repo, `SUPPORT.md` and HTML docs for buyers. |
 
@@ -177,7 +177,7 @@ Design tokens: Forest ink `#141210`, paper `#f5f4f1`, accent `#1f6b4a` (hover `#
 7. **Marketplace rules shape architecture.** "Plugin territory" (no CPTs in a theme) is why Core exists; "no admin upsells" is why the Support page is documentation, not marketing.
 8. **Fiction-only data is a feature.** It keeps the demo honest, keeps reviewers calm, and avoids ever implying an MLS feed exists.
 9. **Phones need their own hero crop.** A stretched landscape photo on a 390 px screen cost LCP and looked wrong; a portrait source and one download fixed both.
-10. **Encode the rules you keep repeating.** The `.mdc` rule files cut review churn more than any single refactor.
+10. **Encode the rules you keep repeating.** The project rule files cut review churn more than any single refactor.
 
 ## Install (buyers)
 

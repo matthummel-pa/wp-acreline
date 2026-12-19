@@ -13,7 +13,7 @@ Do **not** upload:
 - The outer pack (`acreline-1.2.3.zip`)
 - `acreline-child.zip` or `acreline-core.zip` inside the theme
 - `SELLING.md`, this file, or Unsplash binaries
-- `.git`, `.cursor/`, tests, or `bin/*.sh`
+- `.git`, `.claude/`, tests, or `bin/*.sh`
 
 The theme folder inside the zip must be `acreline/` with `style.css` at `acreline/style.css`.
 

@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
 #
-# Build an installable WordPress theme package (acreline.zip).
+# Build installable WordPress theme packages.
 #
-# Sage ships compiled assets (public/build) and a production Composer
-# autoloader so the target host needs no composer/npm.
+#   dist-theme/acreline.zip       Acreline Pro. This is the zip uploaded to Freemius.
+#   dist-theme/acreline-free.zip  The free version: the same files minus every path whose
+#                                 name ends in __premium_only, which is what Freemius strips
+#                                 when it generates the free version from the Pro upload.
+#
+# Both unzip to an `acreline/` folder. Sage ships compiled assets (public/build) and a
+# production Composer autoloader so the target host needs no composer/npm.
 #
 # Usage:
-#   bin/build-theme-zip.sh            # -> dist-theme/acreline.zip
+#   bin/build-theme-zip.sh            # -> dist-theme/acreline.zip + acreline-free.zip
 #   OUT=/tmp/pkg bin/build-theme-zip.sh
 #
 set -euo pipefail
@@ -38,13 +43,25 @@ done
 echo "==> Installing production Composer dependencies (--no-dev)"
 ( cd "$STAGE" && composer install --no-dev --optimize-autoloader --no-interaction --no-progress )
 
-echo "==> Creating zip"
+echo "==> Creating Pro zip"
 mkdir -p "$OUT_DIR"
 ZIP="$OUT_DIR/$SLUG.zip"
 rm -f "$ZIP"
 ( cd "$STAGE_PARENT" && zip -rqX "$ZIP" "$SLUG" -x '*.DS_Store' )
+
+echo "==> Creating free zip (no __premium_only paths)"
+FREE_ZIP="$OUT_DIR/$SLUG-free.zip"
+rm -f "$FREE_ZIP"
+# Only the theme's own app/ and resources/ hold Pro code; vendor/ is third-party.
+find "$STAGE/app" "$STAGE/resources" -depth -name '*__premium_only*' -exec rm -rf {} +
+if find "$STAGE" -path "$STAGE/vendor" -prune -o -name '*__premium_only*' -print | grep -q .; then
+  echo "ERROR: __premium_only paths outside app/ or resources/ are not stripped by this script." >&2
+  exit 1
+fi
+( cd "$STAGE_PARENT" && zip -rqX "$FREE_ZIP" "$SLUG" -x '*.DS_Store' )
 rm -rf "$STAGE_PARENT"
 
 echo "==> Created $ZIP ($(du -h "$ZIP" | cut -f1))"
+echo "==> Created $FREE_ZIP ($(du -h "$FREE_ZIP" | cut -f1))"
 echo "    Install with: wp theme install \"$ZIP\" --activate"
 echo "    or upload via WP Admin -> Appearance -> Themes -> Add New -> Upload Theme"

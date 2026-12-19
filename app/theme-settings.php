@@ -737,7 +737,7 @@ function render_settings_page(): void
           <?php ks_render_setup_wizard(true); ?>
         </section>
       <?php } elseif ($activeTab === 'ticket') { ?>
-        <?php ks_render_support_ticket(); ?>
+        <?php ks_tickets_enabled() ? ks_render_support_ticket() : ks_render_tickets_pro_note(); ?>
       <?php } elseif ($activeTab === 'support') { ?>
         <?php ks_render_support_tab($topic); ?>
       <?php } else { ?>

@@ -38,7 +38,12 @@ require $composer;
 | concept demo run with no license screen. wp-config.php or an earlier plugin
 | may define the constants first; an empty id turns Freemius off.
 |
-| An expired license stops updates and support only. Do not gate features on it.
+| Acreline is freemium. This repo is the Pro build. Code in folders or files whose
+| name ends in __premium_only is Pro-only: Freemius strips it when it generates the
+| free version, and bin/build-theme-zip.sh does the same for the local free zip.
+| acreline_is_pro() is the one gate. An expired license stops updates and support;
+| Pro features keep working as long as "Block features after expiry" stays off on
+| the Freemius plan (docs/FREEMIUS.md).
 |
 */
 
@@ -133,8 +138,8 @@ if (! function_exists('acreline_fs')) {
                 'slug' => 'acreline',
                 'type' => 'theme',
                 'public_key' => ACRELINE_FREEMIUS_PUBLIC_KEY,
+                // Freemius flips is_premium to false in the free version it generates.
                 'is_premium' => true,
-                'is_premium_only' => true,
                 'premium_suffix' => 'Pro',
                 'has_premium_version' => true,
                 'has_addons' => false,
@@ -153,6 +158,52 @@ if (! function_exists('acreline_fs')) {
 
     if (acreline_fs()) {
         do_action('acreline_fs_loaded');
+    }
+}
+
+if (! function_exists('acreline_is_pro')) {
+    /**
+     * Whether Pro features run on this install.
+     *
+     * The free zip has no app/pro__premium_only folder, so it is always false there.
+     * In the Pro zip with Freemius configured, a license (or trial) must allow premium code.
+     * With Freemius off (dev checkout, concept demo), the Pro folder alone turns Pro on.
+     * Filter: acreline/is_pro.
+     */
+    function acreline_is_pro(): bool
+    {
+        static $isPro = null;
+
+        if ($isPro !== null) {
+            return $isPro;
+        }
+
+        $hasProCode = is_file(__DIR__.'/app/pro__premium_only/pro.php');
+        $fs = acreline_fs();
+        $licensed = $fs === null ? true : (bool) $fs->can_use_premium_code();
+
+        $isPro = (bool) apply_filters('acreline/is_pro', $hasProCode && $licensed);
+
+        // The filter cannot load code the free zip does not ship.
+        $isPro = $isPro && $hasProCode;
+
+        return $isPro;
+    }
+}
+
+if (! function_exists('acreline_upgrade_url')) {
+    /**
+     * Where "Get Acreline Pro" links point: Freemius pricing when configured, the shop page otherwise.
+     */
+    function acreline_upgrade_url(): string
+    {
+        $fs = acreline_fs();
+
+        if ($fs !== null) {
+            return (string) $fs->get_upgrade_url();
+        }
+
+        return 'https://matthummel.com/product/acreline/';
     }
 }
 
@@ -186,7 +237,7 @@ Application::configure()
 |
 */
 
-collect(['setup', 'filters', 'post-types', 'admin', 'blocks', 'block-generator', 'customizer', 'theme-settings', 'support-docs', 'theme-support', 'support-tickets', 'github', 'theme-updater', 'demo-content', 'marketplace', 'setup-wizard'])
+collect(['setup', 'filters', 'post-types', 'admin', 'blocks', 'customizer', 'theme-settings', 'support-docs', 'theme-support', 'github', 'theme-updater', 'demo-content', 'marketplace', 'setup-wizard'])
     ->each(function ($file) {
         if (! locate_template($file = "app/{$file}.php", true, true)) {
             wp_die(wp_kses(
@@ -199,3 +250,17 @@ collect(['setup', 'filters', 'post-types', 'admin', 'blocks', 'block-generator',
             ));
         }
     });
+
+/*
+|--------------------------------------------------------------------------
+| Acreline Pro
+|--------------------------------------------------------------------------
+|
+| Pro-only code lives in app/pro__premium_only/. The free version has no such
+| folder. Loaded from this theme's own folder, never from a child theme.
+|
+*/
+
+if (acreline_is_pro()) {
+    require_once __DIR__.'/app/pro__premium_only/pro.php';
+}
