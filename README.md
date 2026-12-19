@@ -1,68 +1,83 @@
 <p align="center">
-  <a href="https://acreline.matthummel.com/"><img src="docs/assets/readme/banner.svg" alt="Acreline — WordPress theme for real estate agents. Sage 11, Acorn, Blade, Tailwind CSS v4, Vite, PHP 8.3, WordPress 6.6+." width="1100" /></a>
+  <a href="https://acreline.matthummel.com/"><img src="docs/assets/readme/banner.svg" alt="Acreline — WordPress theme for real estate agents. Sage 11, Acorn, Blade, Tailwind CSS v4, Vite, PHP 8.3, WordPress 6.6+." width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/matthummel-pa/wp-acreline/actions/workflows/main.yml"><img src="https://github.com/matthummel-pa/wp-acreline/actions/workflows/main.yml/badge.svg" alt="Build and lint" /></a>
-  <a href="https://github.com/matthummel-pa/wp-acreline/actions/workflows/deploy.yml"><img src="https://github.com/matthummel-pa/wp-acreline/actions/workflows/deploy.yml/badge.svg" alt="Theme zip" /></a>
-  <a href="https://github.com/matthummel-pa/wp-acreline/releases/tag/theme-latest"><img src="https://img.shields.io/badge/release-theme--latest-1f6b4a" alt="theme-latest release" /></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.6.0-155539" alt="Version 1.6.0" /></a>
-  <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.3+" />
-  <img src="https://img.shields.io/badge/WordPress-6.6%2B-21759B?logo=wordpress&logoColor=white" alt="WordPress 6.6+" />
-  <img src="https://img.shields.io/badge/Sage-11-525DDC" alt="Sage 11" />
-  <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-GPLv2%2B-3c763d" alt="GPLv2 or later" /></a>
+  <a href="https://github.com/matthummel-pa/wp-acreline/releases/latest"><img alt="Version 1.6.0" src="https://img.shields.io/badge/version-1.6.0-155539?style=flat-square"></a>
+  <img alt="WordPress 6.6+" src="https://img.shields.io/badge/WordPress-6.6%2B-21759B?style=flat-square&logo=wordpress&logoColor=white">
+  <img alt="PHP 8.3+" src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php&logoColor=white">
+  <img alt="Sage 11" src="https://img.shields.io/badge/Sage-11-525DDC?style=flat-square">
+  <img alt="Tailwind CSS v4" src="https://img.shields.io/badge/Tailwind-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white">
+  <img alt="Vite 8" src="https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white">
+  <a href="https://github.com/matthummel-pa/wp-acreline/actions/workflows/main.yml"><img alt="Build and lint" src="https://github.com/matthummel-pa/wp-acreline/actions/workflows/main.yml/badge.svg"></a>
+  <a href="https://github.com/matthummel-pa/wp-acreline/actions/workflows/wp-review.yml"><img alt="WP Review" src="https://github.com/matthummel-pa/wp-acreline/actions/workflows/wp-review.yml/badge.svg"></a>
+  <a href="https://github.com/matthummel-pa/wp-acreline/actions/workflows/deploy.yml"><img alt="Deploy theme" src="https://github.com/matthummel-pa/wp-acreline/actions/workflows/deploy.yml/badge.svg"></a>
+  <a href="LICENSE.md"><img alt="GPL-2.0-or-later" src="https://img.shields.io/badge/license-GPL--2.0--or--later-1f6b4a?style=flat-square"></a>
 </p>
 
 # Acreline
 
-**Acreline** is a WordPress theme for **solo real estate agents and small teams**: featured homes, agent bios, and showing requests on Gutenberg marketing pages that the office edits itself. It ships listings, agents, and bookings as proper post types, a five-step setup wizard, three color styles (eight with Pro), and one-click updates — with **no page builder, no ACF, and no IDX subscription** required on day one.
+**A WordPress theme for solo real estate agents and small teams, built on Sage 11.** Featured homes, agent bios and showing requests on Gutenberg marketing pages that the office edits itself. Listings, agents and bookings are proper post types, with a five-step setup wizard, three color styles (eight with Pro) and one-click updates. No page builder, no ACF and no IDX subscription on day one.
 
-Screenshots from the live concept demo at [acreline.matthummel.com](https://acreline.matthummel.com/). Sample listings, agents, and phones are fiction. Captured 19 Dec 2026 (1.6.0). The 1280 × 800 shop-page set is in [`docs/marketplace/screenshots/shop/`](docs/marketplace/screenshots/shop/).
+Since 1.6.0 Acreline ships in two versions through Freemius: a free download with every template, all 32 blocks, listings, agents and showings, and **Acreline Pro** with more color styles and fonts, the Block Generator and support tickets. Every new version is also a numbered GitHub release that sites see in Dashboard → Updates. [How releases work →](#deploy)
+
+Acreline is the first product theme in my Sage series, followed by [Walkridge](https://github.com/matthummel-pa/wp-walkridge) and [Cobble & Candle](https://github.com/matthummel-pa/wp-cobbleandcandle). This README is written for three readers: **buyers** evaluating the theme, **developers** who will extend or review it, and **hiring managers** who want to see how I take a WordPress product from an empty scaffold to a marketplace-ready release.
 
 | Home | Listings |
 | --- | --- |
 | [![Home: hero search, sample listings, and a showing request](docs/marketplace/screenshots/live/01-homepage.webp)](docs/marketplace/screenshots/live/01-homepage.webp) | [![Listings grid with type, price, acreage, and area filters](docs/marketplace/screenshots/live/02-listings.webp)](docs/marketplace/screenshots/live/02-listings.webp) |
-| **Listing** | **Agents** |
-| [![Listing detail with price, open house, and the listing agent](docs/marketplace/screenshots/live/03-listing.webp)](docs/marketplace/screenshots/live/03-listing.webp) | [![Agents page with sample team profiles](docs/marketplace/screenshots/live/04-agents.webp)](docs/marketplace/screenshots/live/04-agents.webp) |
-| **Book a showing** | **Contact** |
-| [![Showing request form](docs/marketplace/screenshots/live/05-book.webp)](docs/marketplace/screenshots/live/05-book.webp) | [![Contact the office](docs/marketplace/screenshots/live/06-contact.webp)](docs/marketplace/screenshots/live/06-contact.webp) |
+| **Listing** | **Book a showing** |
+| [![Listing detail with price, open house, and the listing agent](docs/marketplace/screenshots/live/03-listing.webp)](docs/marketplace/screenshots/live/03-listing.webp) | [![Showing request form](docs/marketplace/screenshots/live/05-book.webp)](docs/marketplace/screenshots/live/05-book.webp) |
+
+<details>
+<summary><strong>More screens</strong>: agents, contact, areas, guide and blog</summary>
+
+| Agents | Contact |
+| --- | --- |
+| [![Agents page with sample team profiles](docs/marketplace/screenshots/live/04-agents.webp)](docs/marketplace/screenshots/live/04-agents.webp) | [![Contact the office](docs/marketplace/screenshots/live/06-contact.webp)](docs/marketplace/screenshots/live/06-contact.webp) |
 | **Areas** | **Guide** |
 | [![Neighborhood pages for the sample areas](docs/marketplace/screenshots/live/07-areas.webp)](docs/marketplace/screenshots/live/07-areas.webp) | [![Buyer guide page](docs/marketplace/screenshots/live/08-guide.webp)](docs/marketplace/screenshots/live/08-guide.webp) |
 | **Blog** | |
 | [![Blog for agent notes](docs/marketplace/screenshots/live/09-blog.webp)](docs/marketplace/screenshots/live/09-blog.webp) | |
 
-This README is for three readers: **buyers** evaluating the theme, **developers** who will extend or review it, and **hiring managers** who want to see how I take a WordPress product from an empty scaffold to a marketplace-ready release.
+</details>
+
+> Screenshots are from the live concept demo at [acreline.matthummel.com](https://acreline.matthummel.com/), captured 19 December 2026 (1.6.0). Sample listings, agents and phones are fiction. The 1280 × 800 shop-page set is in [`docs/marketplace/screenshots/shop/`](docs/marketplace/screenshots/shop/); earlier marketplace captures, including phone screens, stay in [`docs/marketplace/screenshots/`](docs/marketplace/screenshots/).
+
+## At a glance
 
 | | |
 | --- | --- |
-| **Live demo** | [acreline.matthummel.com](https://acreline.matthummel.com/) — fiction-only sample data (`555` phones, `@acreline-concept.test` emails) |
-| **Project page** | [matthummel.com/projects/acreline](https://matthummel.com/projects/acreline/) · [support hub](https://matthummel.com/support/acreline/) · [issues](https://github.com/matthummel-pa/wp-acreline/issues) |
+| **What it is** | A GPL theme plus the optional **Acreline Core** plugin (content that survives a theme switch) and a starter child theme |
+| **Live demo** | [acreline.matthummel.com](https://acreline.matthummel.com/): fiction-only sample data (`555` phones, `@acreline-concept.test` emails) |
+| **Product page** | [matthummel.com/projects/acreline](https://matthummel.com/projects/acreline/) · [support hub](https://matthummel.com/support/acreline/) · [issues](https://github.com/matthummel-pa/wp-acreline/issues) |
+| **Who it is for** | Solo agents and small teams who need homes, their face and a way to book a showing, not a listing portal |
 | **Stack** | Sage 11 · Acorn 6 · Blade · Tailwind CSS v4 · Vite 8 · PHP 8.3+ · WordPress 6.6+ (tested to 7.2) |
 | **Size** | 14 PHP modules + 3 Pro modules (~16k lines in `app/`) · 42 Blade templates · 33 registered block types · ~5.6k lines of CSS · 39 Customizer + 78 Theme Settings fields |
-| **History** | 234 commits on 22 working days · 37 releases (1.0.0 → 1.6.0, Aug 28 → Dec 2026) |
-| **Quality gates** | Pint · WordPress Coding Standards on changed lines (`wp-review`) · PHPStan level 5 · Vite build on Node 20/22 · Pint on PHP 8.3/8.4/8.5 · `theme.json` validation |
-| **Ships as** | `acreline.zip` (compiled assets + production vendor), optional `acreline-child.zip` and `acreline-core.zip`, HTML buyer docs |
+| **Custom Gutenberg** | 32 server-rendered blocks (see [the block list](#custom-gutenberg-blocks)) · Block Generator (Pro) · Migrate to Blocks |
+| **Content model** | 3 post types (listing, agent, booking), mirrored in Acreline Core so content survives a theme switch |
+| **Quality gates** | Pint · WordPress Coding Standards (`wp-review` on changed lines, 0 errors on a full `phpcs` run) · PHPStan level 5 · Vite build on Node 20/22 · Pint on PHP 8.3/8.4/8.5 · `theme.json` validation |
+| **Ship** | Merge to `main` → GitHub Actions builds `acreline.zip`, `acreline-free.zip` and the install pack, publishes a numbered release `vX.Y.Z` and refreshes `theme-latest` |
+| **Ships as** | `acreline.zip` (compiled assets + production vendor), `acreline-free.zip`, optional `acreline-child.zip` and `acreline-core.zip`, HTML buyer docs |
+| **Built** | Ported to Sage 11 on 28 August 2026; 234 commits on 22 working days and 37 releases (1.0.0 → 1.6.0) by December 2026 |
 | **License** | [GPLv2 or later](LICENSE.md) · Sage and Acorn remain MIT |
-
-Earlier marketplace captures, including phone screens, stay in [`docs/marketplace/screenshots/`](docs/marketplace/screenshots/).
 
 ## Contents
 
-- [Why Acreline](#why-acreline)
+- [Why I built it](#why-i-built-it)
 - [Features](#features)
+- [Custom Gutenberg blocks](#custom-gutenberg-blocks)
 - [Architecture](#architecture)
 - [How it was built](#how-it-was-built)
 - [Engineering practices](#engineering-practices)
 - [What I learned](#what-i-learned)
-- [Install (buyers)](#install-buyers)
-- [Develop (this repo)](#develop-this-repo)
-- [Release and updates](#release-and-updates)
-- [Repository map](#repository-map)
-- [Documentation](#documentation)
-- [Related repositories](#related-repositories)
-- [License and credits](#license-and-credits)
+- [Local development](#local-development)
+- [Deploy](#deploy)
+- [Repo map](#repo-map)
+- [Related repos](#related-repos)
+- [Credits and license](#credits-and-license)
 
-## Why Acreline
+## Why I built it
 
 Houzez, RealHomes, and WPResidence are built as listing portals: page builder, ACF Pro, an IDX subscription, and a settings panel the size of a CRM. Most agents need a site that shows their homes, their face, and a way to book a showing — and that their office can edit on a Tuesday.
 
@@ -89,16 +104,6 @@ Houzez, RealHomes, and WPResidence are built as listing portals: page builder, A
 </details>
 
 <details open>
-<summary><strong>32 server-rendered Gutenberg blocks</strong></summary>
-
-Home Hero (Ken Burns photo, mobile tilt), Page Hero, Intent Cards, Featured Listings Spotlight, Booking Form Section, Market Stats, How It Works, Agent Tools, Area Grid, Region Coverage, Pricing Plans, Logo Strip, Newsletter, CTA Band, Intro Section, Listing Grid, Tools Section, Compare Table, Checklist, FAQ List, Reviews, Contact Form, Office Info, Trust Strip, Agent List, Topic Cards, Post Grid, SEO Content, plus page-section wrappers — all registered in [`app/blocks.php`](app/blocks.php) with editor assets in `resources/js/blocks/`.
-
-- **Block Generator** (Pro, Tools → Block Generator): compose a custom block from fields without writing PHP.
-- **Migrate to Blocks**: converts legacy page copy into block layouts.
-- **Eight pages pre-built on install** (Home, Listings, Areas, Guide, Agents, Contact, Book a showing, Blog) from block patterns.
-</details>
-
-<details open>
 <summary><strong>Customizer, Theme Settings, and the setup wizard</strong></summary>
 
 - **Appearance → Theme Settings** — one page for office setup, feature toggles (listings, agents, bookings, market, labels, general), and support. Support has an overview, the owner guides, and a system report. Pro adds the Theme Desk ticket form.
@@ -118,14 +123,29 @@ Home Hero (Ken Burns photo, mobile tilt), Page Hero, Intent Cards, Featured List
 <summary><strong>Operations</strong></summary>
 
 - **Free and Pro**: Freemius builds the free download from this repo by stripping `app/pro__premium_only/` ([docs/FREEMIUS.md](docs/FREEMIUS.md)). Pro plans: 1 site, 5 sites, unlimited, yearly. The account screen is under Appearance. An expired license stops updates and support only. Live demo: [acreline.matthummel.com](https://acreline.matthummel.com/).
-- **Author / demo updates**: Appearance → Update Theme installs the `theme-latest` GitHub Release zip with a read-only PAT (Customizer → GitHub or `KS_GITHUB_TOKEN`). That screen hides when Freemius is on. Content and settings are untouched.
+- **GitHub updates**: each new version is a numbered release that shows in Dashboard → Updates. Appearance → Update Theme installs the `theme-latest` GitHub Release zip with a read-only PAT (Customizer → GitHub or `KS_GITHUB_TOKEN`). That screen hides when Freemius is on. Content and settings are untouched.
 - **Demo seed** (Tools → Seed Acreline demo) and `bin/seed-cpts.php` for local data.
 - **Packs**: `bin/build-theme-zip.sh`, `bin/build-install-pack.sh`, `bin/build-marketplace-pack.sh` produce the WordPress zip, a regular-host install pack, and the ThemeForest-style pack with HTML docs.
 </details>
 
+## Custom Gutenberg blocks
+
+Acreline has 32 server-rendered blocks: Home Hero (Ken Burns photo, mobile tilt), Page Hero, Intent Cards, Featured Listings Spotlight, Booking Form Section, Market Stats, How It Works, Agent Tools, Area Grid, Region Coverage, Pricing Plans, Logo Strip, Newsletter, CTA Band, Intro Section, Listing Grid, Tools Section, Compare Table, Checklist, FAQ List, Reviews, Contact Form, Office Info, Trust Strip, Agent List, Topic Cards, Post Grid, SEO Content, plus page-section wrappers — all registered in [`app/blocks.php`](app/blocks.php) with editor assets in `resources/js/blocks/`.
+
+- **Block Generator** (Pro, Tools → Block Generator): compose a custom block from fields without writing PHP.
+- **Migrate to Blocks**: converts legacy page copy into block layouts.
+- **Eight pages pre-built** (Home, Listings, Areas, Guide, Agents, Contact, Book a showing, Blog) when you import the demo from the setup wizard or Tools → Seed Acreline demo.
+
+### How they are built
+
+- **Server-rendered.** Every block has a `render_callback`, so the editor preview is the live page and a change to the render code never invalidates saved content.
+- **One registry.** Blocks are registered in [`app/blocks.php`](app/blocks.php); editor scripts live in `resources/js/blocks/` and are built by Vite.
+- **Escape late.** Block output is escaped where it is printed (`esc_html`, `esc_attr`, `esc_url`, `wp_kses_post`; SVG icons through `ks_kses_svg()`), and the whole file passes WordPress Coding Standards.
+- **Pro stays in its folder.** The Block Generator lives in `app/pro__premium_only/`, so Freemius leaves it out of the free download.
+
 ## Architecture
 
-<p align="center"><img src="docs/assets/readme/architecture.svg" alt="Architecture diagram: request lane (WordPress → Acorn → app modules → Blade → Vite), content lane (listing/agent/booking post types; Customizer, Theme Settings, wizard), buyer-tools lane (Block Generator, calculators, native SEO), ship lane (PR → Actions → theme-latest → Update Theme → demo site)" width="1100" /></p>
+<p align="center"><img src="docs/assets/readme/architecture.svg" alt="Architecture diagram: request lane (WordPress → Acorn → app modules → Blade → Vite), content lane (listing/agent/booking post types; Customizer, Theme Settings, wizard), buyer-tools lane (Block Generator, calculators, native SEO), ship lane (PR → Actions → numbered release → Dashboard → Updates → demo site)" width="100%"></p>
 
 **Request.** WordPress resolves the template; `functions.php` boots Acorn and loads the `app/*.php` modules (one concern each: post types, blocks, Block Generator, Customizer, Theme Settings, wizard, support page, demo content, updater, filters, marketplace chrome). Blade views render with `{{ }}` escaping; blocks render server-side so the editor preview matches the page; Vite's manifest maps hashed CSS/JS.
 
@@ -133,7 +153,19 @@ Home Hero (Ken Burns photo, mobile tilt), Page Hero, Intent Cards, Featured List
 
 **Buyer tools.** Calculators, compare, saved listings, and the market snapshot are small JS modules and shortcodes — no external APIs, no accounts. SEO tags are native and defer to a plugin when one is active.
 
-**Ship.** Pull requests run Pint, `wp-review` (WordPress Coding Standards on changed lines), the Vite build on Node 20 and 22, Pint on PHP 8.3–8.5, and `theme.json` validation. Merging to `main` builds `acreline.zip` and the install pack and publishes Release `theme-latest`. A version tag runs `release-freemius.yml` (GitHub Release plus a pending Freemius upload). Buyer sites update from wp-admin.
+**Ship.** Pull requests run Pint, `wp-review` (WordPress Coding Standards on changed lines), the Vite build on Node 20 and 22, Pint on PHP 8.3–8.5, and `theme.json` validation. Merging to `main` builds `acreline.zip`, `acreline-free.zip` and the install pack, publishes a numbered release for each new `Version`, and refreshes `theme-latest`. Buyer sites update from wp-admin.
+
+**Theme ↔ plugin split.** The plugin owns data that must outlive the theme; the theme owns pixels and settings.
+
+| Layer | Owns | Lives in |
+| --- | --- | --- |
+| **Acreline Core** (plugin) | Listing, agent and booking post types; the `keystone/v1/bookings` showing-request route and its rate limit | `plugins/acreline-core/` |
+| **Theme `app/`** | Blocks, Customizer, Theme Settings, setup wizard, demo content, updater, native SEO, marketplace chrome | `app/*.php` |
+| **Pro** | Extra color styles and fonts (through `acreline/color_schemes` and `acreline/fonts`), Block Generator, Theme Desk tickets | `app/pro__premium_only/` |
+| **Theme views** | 42 Blade templates: layouts, sections, partials and block views | `resources/views/` |
+| **Demo bar** (plugin, demo site only) | Style switcher and "Get this theme" bar on acreline.matthummel.com | `plugins/acreline-demo-bar/` |
+
+**Extension points.** Filters include `acreline/is_pro`, `acreline/is_concept_demo`, `acreline/color_schemes`, `acreline/fonts`, `acreline/show_github_updater`, `acreline/support_email` and the `ks/updater_*` repo settings.
 
 Design tokens: Forest ink `#141210`, paper `#f5f4f1`, accent `#1f6b4a` (hover `#155539`) — see [`BRAND.md`](BRAND.md). Marks: `public/images/brand/acreline-mark.svg` and `acreline-lockup.svg`.
 
@@ -180,28 +212,25 @@ Design tokens: Forest ink `#141210`, paper `#f5f4f1`, accent `#1f6b4a` (hover `#
 9. **Phones need their own hero crop.** A stretched landscape photo on a 390 px screen cost LCP and looked wrong; a portrait source and one download fixed both.
 10. **Encode the rules you keep repeating.** The project rule files cut review churn more than any single refactor.
 
-## Install (buyers)
+## Local development
 
-1. Extract the outer `acreline-*.zip`. Do **not** upload the outer file.
-2. **Appearance → Themes → Add New → Upload Theme** → choose the inner **`acreline.zip`** → Activate. Keep the folder named `acreline`.
-3. **Appearance → Theme Settings → Office setup** — brand, colors, optional demo seed.
-4. **Appearance → Customize → Identity** — phone, email, address, hours, header CTA, logo.
-5. Optional: upload `acreline-child.zip` (CSS that survives updates) and `acreline-core.zip` (content that survives a theme switch).
-
-Requirements: WordPress 6.6+, PHP 8.3+, Apache or Nginx. **No Composer or npm on the host** — the zip ships compiled assets and production vendor. Full walkthrough with screenshots: `Documentation/index.html` in the pack, or [docs/marketplace/](docs/marketplace/).
-
-## Develop (this repo)
+**Requirements:** PHP 8.3+, Composer 2, Node 20+ or 22+, a local WordPress (WordPress Studio on a Mac, or `bin/setup-wp.sh` on Linux and cloud machines, which stands up WordPress with SQLite at `~/wp`).
 
 ```bash
 git clone https://github.com/matthummel-pa/wp-acreline.git acreline
 cd acreline
 composer install && npm install && npm run build
-
-# WordPress Studio (Mac) or bin/setup-wp.sh (Linux / cloud) stands up a local site;
-# the theme folder must be named `acreline` (Vite base).
-wp theme activate acreline
-wp acorn view:clear
 ```
+
+The theme folder must be named `acreline` (it matches the Vite `base`). Then:
+
+```bash
+wp theme activate acreline
+wp ks seed            # sample listings, agents, bookings and pages
+wp acorn view:clear   # after Blade edits
+```
+
+Useful commands:
 
 | Command | Purpose |
 | --- | --- |
@@ -215,49 +244,52 @@ wp acorn view:clear
 
 Details: [`DEVELOPMENT.md`](DEVELOPMENT.md) (stack, file map, blocks, packaging, gotchas) · [`AGENTS.md`](AGENTS.md) (cloud setup, project rules).
 
-## Release and updates
+## Deploy
 
-```text
-PR merged to main
-  └─ deploy.yml: composer --no-dev · npm run build · build-theme-zip.sh · build-install-pack.sh
-       └─ GitHub Release "theme-latest" (acreline.zip + install pack)
-            └─ Buyer site: Appearance → Update Theme → Install latest zip from GitHub
-release.yml (manual): bump style.css, commit, tag vX.Y.Z
-```
+1. Bump `Version` in `style.css`, add the `CHANGELOG.md` and `readme.txt` entries, and merge the reviewed PR into `main`.
+2. [`deploy.yml`](.github/workflows/deploy.yml) runs Composer (no dev), `npm run build`, `bin/build-theme-zip.sh` and `bin/build-install-pack.sh`. For a new Version it publishes a numbered release [`vX.Y.Z`](https://github.com/matthummel-pa/wp-acreline/releases/latest) (marked Latest, notes from the CHANGELOG) with `acreline.zip`, `acreline-free.zip` and the install pack. Every push also refreshes [`theme-latest`](https://github.com/matthummel-pa/wp-acreline/releases/tag/theme-latest).
+3. Sites that update from GitHub see the new version under **Dashboard → Updates** (checked every six hours) and can turn on theme auto-updates. **Appearance → Update Theme** still installs `theme-latest` on demand with a read-only PAT (Customizer → GitHub or `KS_GITHUB_TOKEN`).
+4. Shop buyers update through Freemius once the Freemius product id is filled in; they need no GitHub token. A version reaches them after its zip is uploaded as a Freemius deployment ([`docs/FREEMIUS.md`](docs/FREEMIUS.md)).
 
 Updates never touch pages, posts, uploads, or settings.
 
-Shop buyers, after the Freemius product id is filled in, update through Freemius. They do not need a GitHub token. Author and concept-demo installs keep [Appearance → Update Theme](docs/marketplace/buyer-guide.html) and a fine-grained PAT with **Contents: Read**. Sell links stay [matthummel.com/shop](https://matthummel.com/shop/) and [matthummel.com/product/acreline](https://matthummel.com/product/acreline/). Details: [`docs/FREEMIUS.md`](docs/FREEMIUS.md).
+**First install (buyers):**
 
-## Repository map
+1. Extract the outer `acreline-*.zip`. Do **not** upload the outer file.
+2. **Appearance → Themes → Add New → Upload Theme** → choose the inner **`acreline.zip`** → Activate. Keep the folder named `acreline`.
+3. **Appearance → Theme Settings → Office setup** — brand, colors, optional demo seed.
+4. **Appearance → Customize → Identity** — phone, email, address, hours, header CTA, logo.
+5. Optional: upload `acreline-child.zip` (CSS that survives updates) and `acreline-core.zip` (content that survives a theme switch).
+
+Requirements: WordPress 6.6+, PHP 8.3+, Apache or Nginx. **No Composer or npm on the host** — the zip ships compiled assets and production vendor. Full walkthrough with screenshots: `Documentation/index.html` in the pack, or [docs/marketplace/](docs/marketplace/).
+
+Sell links stay [matthummel.com/shop](https://matthummel.com/shop/) and [matthummel.com/product/acreline](https://matthummel.com/product/acreline/).
+
+## Repo map
 
 ```text
-app/                 post-types · blocks · block-generator · customizer · theme-settings · setup-wizard · theme-support · demo-content · theme-updater · github · filters · marketplace · setup · admin
-resources/views/     Blade layouts, sections, partials, block views
-resources/css/       app.css (@theme tokens) + editor.css
-resources/js/        Front-end modules and blocks/ editor scripts
-plugins/acreline-core/   Companion plugin: listings, agents, bookings
-child-theme/         Starter child theme
-bin/                 build-theme-zip · build-install-pack · build-marketplace-pack · build-fonts · seed-cpts · setup-wp
-docs/marketplace/    Buyer docs hub, guide, compliance checklist, screenshots
-docs/assets/readme/  README graphics · docs/archive/ previous READMEs
-.github/workflows/   main.yml · wp-review.yml · deploy.yml · release.yml
+wp-acreline/
+├── app/                      post-types · blocks · customizer · theme-settings · setup-wizard · theme-support · demo-content · theme-updater · github · filters · marketplace · setup · admin
+│   └── pro__premium_only/    Block Generator, support tickets (left out of the free zip)
+├── resources/
+│   ├── views/                Blade layouts, sections, partials, block views
+│   ├── css/                  app.css (@theme tokens), theme-json.css (build only), editor.css
+│   └── js/                   Front-end modules and blocks/ editor scripts
+├── plugins/
+│   ├── acreline-core/        Companion plugin: listings, agents, bookings
+│   └── acreline-demo-bar/    Demo-site purchase bar (not in the buyer zip)
+├── child-theme/              Starter child theme
+├── bin/                      build-theme-zip · build-install-pack · build-marketplace-pack · build-fonts · seed-cpts · setup-wp
+├── docs/
+│   ├── marketplace/          Buyer docs hub, guide, compliance checklist, screenshots
+│   ├── assets/readme/        README graphics
+│   └── archive/              Earlier versions of this README
+├── .github/workflows/        main · wp-review · deploy · release · release-freemius
+├── AGENTS.md · BRAND.md · CHANGELOG.md · CREDITS.md · DEVELOPMENT.md · SUPPORT.md
+└── style.css · functions.php · composer.json · package.json · vite.config.js · readme.txt
 ```
 
-## Documentation
-
-| File | Purpose |
-| --- | --- |
-| [`SUPPORT.md`](SUPPORT.md) | Support channels, what the theme does not do, security |
-| [`docs/FREEMIUS.md`](docs/FREEMIUS.md) | Where to paste the Freemius product id and public key, license menu, updater |
-| [`DEVELOPMENT.md`](DEVELOPMENT.md) | Local setup, build, file locations, blocks, packaging, deploy |
-| [`CHANGELOG.md`](CHANGELOG.md) | Version history |
-| [`BRAND.md`](BRAND.md) | Palette and marks |
-| [`docs/marketplace/`](docs/marketplace/) | Buyer docs hub (`index.html`), buyer guide, compliance checklist, screenshots |
-| [`readme.txt`](readme.txt) · [`CREDITS.md`](CREDITS.md) · [`LICENSE.md`](LICENSE.md) | Marketplace parser file, third-party credits, GPL |
-| [`docs/archive/`](docs/archive/) | Earlier versions of this README |
-
-## Related repositories
+## Related repos
 
 | Repo | What it is |
 | --- | --- |
@@ -267,8 +299,8 @@ docs/assets/readme/  README graphics · docs/archive/ previous READMEs
 | [realtor-keystone-homes-and-land-theme](https://github.com/matthummel-pa/realtor-keystone-homes-and-land-theme) | The static concept Acreline's design was ported from |
 | [wp-dev-kit](https://github.com/matthummel-pa/wp-dev-kit) | `wp-review`, review checklist, and the agent rules used across repos |
 
-## License and credits
+## Credits and license
 
-GPLv2 or later — [`license.txt`](license.txt), [`LICENSE.md`](LICENSE.md). Third-party notices in [`CREDITS.md`](CREDITS.md). Sage and Acorn (Roots) remain MIT. Demo photographs and fonts are listed with their licenses in CREDITS.
+Theme and plugins: **GPLv2 or later** © [Matt Hummel](https://matthummel.com/) ([`license.txt`](license.txt), [`LICENSE.md`](LICENSE.md)). Sage and Acorn (Roots): MIT. Fonts and demo photographs are listed with their licenses in [CREDITS.md](CREDITS.md). Palette and marks in [BRAND.md](BRAND.md). Release notes in [CHANGELOG.md](CHANGELOG.md). Support channels in [SUPPORT.md](SUPPORT.md); Freemius setup in [docs/FREEMIUS.md](docs/FREEMIUS.md); local setup in [DEVELOPMENT.md](DEVELOPMENT.md). Buyer docs start at [docs/marketplace/index.html](docs/marketplace/); [`readme.txt`](readme.txt) is the marketplace parser file. Earlier versions of this README are in [docs/archive/](docs/archive/) (the previous layout: [README-2026-12-19-v1.6.0.md](docs/archive/README-2026-12-19-v1.6.0.md)).
 
-Author: [Matt Hummel](https://matthummel.com/) · Live demo: [acreline.matthummel.com](https://acreline.matthummel.com/) · Open for WordPress work: [matthummel.com/hire](https://matthummel.com/hire/)
+Live demo: [acreline.matthummel.com](https://acreline.matthummel.com/) · Open for WordPress work: [matthummel.com/hire](https://matthummel.com/hire/)
