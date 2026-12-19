@@ -85,7 +85,7 @@ function ks_register_blocks(): void
                 'eyebrow' => ['type' => 'string', 'default' => 'Homes, neighborhoods, and local agents'],
                 'title' => ['type' => 'string', 'default' => 'Homes worth <em>walking through.</em>'],
                 'text' => ['type' => 'string', 'default' => 'Sample houses, condos, and commercial listings across three demo neighborhoods. Filter by type and area, then book a showing.'],
-                'imageUrl' => ['type' => 'string', 'default' => HeroImage::DEFAULT],
+                'imageUrl' => ['type' => 'string', 'default' => ''],
                 'primaryLabel' => ['type' => 'string', 'default' => 'Show matches'],
                 'secondaryLabel' => ['type' => 'string', 'default' => 'Browse all listings'],
             ]),
@@ -808,6 +808,24 @@ function ks_band_section_class(array $attrs, string $base = 'section'): string
 /**
  * Optional HTML id from block Supports → Anchor.
  */
+/**
+ * Inline SVG icons from this file, passed through wp_kses with an SVG allowlist.
+ */
+function ks_kses_svg(string $svg): string
+{
+    $common = ['fill' => true, 'stroke' => true, 'stroke-width' => true, 'stroke-linecap' => true, 'stroke-linejoin' => true];
+
+    return wp_kses($svg, [
+        'svg' => $common + ['viewbox' => true, 'width' => true, 'height' => true, 'aria-hidden' => true, 'focusable' => true, 'xmlns' => true, 'class' => true],
+        'path' => $common + ['d' => true],
+        'circle' => $common + ['cx' => true, 'cy' => true, 'r' => true],
+        'rect' => $common + ['x' => true, 'y' => true, 'width' => true, 'height' => true, 'rx' => true, 'ry' => true],
+        'polyline' => $common + ['points' => true],
+        'line' => $common + ['x1' => true, 'y1' => true, 'x2' => true, 'y2' => true],
+        'polygon' => $common + ['points' => true],
+    ]);
+}
+
 function ks_section_id_attr(array $attrs, string $fallback = ''): string
 {
     $id = sanitize_title((string) ($attrs['anchor'] ?? ''));
@@ -983,7 +1001,7 @@ add_action('enqueue_block_editor_assets', function (): void {
         return;
     }
 
-    $manifest = json_decode((string) file_get_contents($manifestPath), true);
+    $manifest = json_decode((string) file_get_contents($manifestPath), true); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file, not a URL.
     if (! is_array($manifest)) {
         return;
     }
@@ -1001,7 +1019,7 @@ add_action('enqueue_block_editor_assets', function (): void {
 
     $depsFile = get_template_directory().'/public/build/assets/blocks.deps.json';
     if (file_exists($depsFile)) {
-        $fromDeps = json_decode((string) file_get_contents($depsFile), true);
+        $fromDeps = json_decode((string) file_get_contents($depsFile), true); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file, not a URL.
         if (is_array($fromDeps)) {
             $wpDeps = array_unique(array_merge($wpDeps, $fromDeps));
         }
@@ -1011,7 +1029,7 @@ add_action('enqueue_block_editor_assets', function (): void {
         'acreline-blocks',
         $url,
         $wpDeps,
-        null,
+        null, // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Vite puts a content hash in the file name.
         true
     );
 
@@ -1019,6 +1037,8 @@ add_action('enqueue_block_editor_assets', function (): void {
         'themeUri' => get_template_directory_uri(),
         'partnerDefaults' => PartnerLogos::themeFilePartners(),
         'customBlocks' => ks_get_custom_block_definitions(),
+        // The Custom Block only shows in the inserter with Acreline Pro (Block Generator).
+        'isPro' => acreline_is_pro(),
         'restUrl' => rest_url('acreline/v1/'),
         'nonce' => wp_create_nonce('wp_rest'),
     ]);
@@ -1155,7 +1175,7 @@ function ks_migration_page(): void
 
     $result = null;
 
-    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['ks_migrate_nonce'])) {
+    if (isset($_SERVER['REQUEST_METHOD']) && sanitize_key(wp_unslash($_SERVER['REQUEST_METHOD'])) === 'post' && isset($_POST['ks_migrate_nonce'])) {
         if (! wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['ks_migrate_nonce'])), 'ks_migrate')) {
             wp_die(esc_html__('Security check failed.', 'acreline'));
         }
@@ -1258,7 +1278,8 @@ add_action('rest_api_init', function (): void {
 
             return rest_ensure_response(['success' => true, 'block' => $defs[$id]]);
         },
-        'permission_callback' => fn () => current_user_can('manage_options'),
+        // Creating and deleting custom blocks is Acreline Pro (Block Generator).
+        'permission_callback' => fn () => acreline_is_pro() && current_user_can('manage_options'),
     ]);
 
     register_rest_route('acreline/v1', '/custom-blocks/(?P<id>[a-z0-9_]+)', [
@@ -1271,7 +1292,8 @@ add_action('rest_api_init', function (): void {
 
             return rest_ensure_response(['success' => true]);
         },
-        'permission_callback' => fn () => current_user_can('manage_options'),
+        // Creating and deleting custom blocks is Acreline Pro (Block Generator).
+        'permission_callback' => fn () => acreline_is_pro() && current_user_can('manage_options'),
     ]);
 });
 
@@ -1343,23 +1365,23 @@ function ks_render_home_hero(array $attrs): string
 
     ob_start();
     ?>
-    <?php echo $ldjson; // already escaped?>
-    <section class="<?php echo $heroClass; ?>" id="top" aria-labelledby="hero-heading" style="--hero-photo:url('<?php echo $imgUrl; ?>')">
+    <?php echo $ldjson; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON built by wp_json_encode() with JSON_HEX_TAG in ks_home_ldjson().?>
+    <section class="<?php echo esc_attr($heroClass); ?>" id="top" aria-labelledby="hero-heading" style="--hero-photo:url('<?php echo esc_url($imgUrl); ?>')">
       <figure class="hero-media">
         <picture>
           <?php if ($imgPortrait !== '') { ?><source media="(max-width: 599px)" srcset="<?php echo esc_attr($imgPortrait); ?>" sizes="100vw" width="900" height="1600"><?php } ?>
-          <img src="<?php echo $imgUrl; ?>" srcset="<?php echo $imgSrcset; ?>" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high" loading="eager" decoding="sync">
+          <img src="<?php echo esc_url($imgUrl); ?>" srcset="<?php echo esc_attr($imgSrcset); ?>" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high" loading="eager" decoding="sync">
         </picture>
       </figure>
       <div class="hero-veil" aria-hidden="true"<?php if ($veilStyle) { ?> style="<?php echo esc_attr($veilStyle); ?>"<?php } ?>></div>
       <div class="hero-inner">
-        <p class="hero-eyebrow"><?php echo $eyebrow; ?></p>
-        <h1 id="hero-heading"><?php echo $title; ?></h1>
-        <?php if ($text) { ?><p class="hero-sub"><?php echo $text; ?></p><?php } ?>
+        <p class="hero-eyebrow"><?php echo esc_html($eyebrow); ?></p>
+        <h1 id="hero-heading"><?php echo wp_kses_post($title); ?></h1>
+        <?php if ($text) { ?><p class="hero-sub"><?php echo wp_kses_post($text); ?></p><?php } ?>
         <ul class="hero-proof">
           <li><strong><?php echo esc_html($count ?: 8); ?></strong> <?php esc_html_e('sample listings', 'acreline'); ?></li>
           <li><strong><?php echo esc_html($townships ?: 3); ?></strong> <?php esc_html_e('townships', 'acreline'); ?></li>
-          <li><a href="<?php echo $bookUrl; ?>"><?php esc_html_e('Book a showing', 'acreline'); ?></a></li>
+          <li><a href="<?php echo esc_url($bookUrl); ?>"><?php esc_html_e('Book a showing', 'acreline'); ?></a></li>
         </ul>
         <form class="hero-search" id="heroSearchForm" role="search" aria-label="<?php esc_attr_e('Search sample listings', 'acreline'); ?>">
           <div class="hero-search-row">
@@ -1397,7 +1419,7 @@ function ks_render_home_hero(array $attrs): string
           </div>
           <div class="hero-search-actions">
             <a class="hero-search-link" href="<?php echo esc_url($listUrl); ?>"><?php echo esc_html($secondary); ?></a>
-            <button type="submit" class="<?php echo $primaryBtnClass; ?>"><?php echo esc_html($primary); ?></button>
+            <button type="submit" class="<?php echo esc_attr($primaryBtnClass); ?>"><?php echo esc_html($primary); ?></button>
           </div>
         </form>
       </div>
@@ -1430,23 +1452,23 @@ function ks_render_page_hero(array $attrs): string
 
     ob_start();
     ?>
-    <section class="<?php echo $heroClass; ?>" aria-labelledby="page-hero-heading" style="--hero-photo:url('<?php echo $thumbUrl; ?>')">
+    <section class="<?php echo esc_attr($heroClass); ?>" aria-labelledby="page-hero-heading" style="--hero-photo:url('<?php echo esc_url($thumbUrl); ?>')">
       <figure class="page-hero-media">
         <picture>
           <?php if ($thumbPortrait !== '') { ?><source media="(max-width: 599px)" srcset="<?php echo esc_attr($thumbPortrait); ?>" sizes="100vw" width="900" height="1600"><?php } ?>
-          <img src="<?php echo $thumbUrl; ?>" srcset="<?php echo $thumbSrcset; ?>" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high" loading="eager" decoding="sync">
+          <img src="<?php echo esc_url($thumbUrl); ?>" srcset="<?php echo esc_attr($thumbSrcset); ?>" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high" loading="eager" decoding="sync">
         </picture>
       </figure>
       <div class="page-hero-veil" aria-hidden="true"<?php if ($veilStyle) { ?> style="<?php echo esc_attr($veilStyle); ?>"<?php } ?>></div>
       <div class="page-hero-inner">
-        <?php if ($brand) { ?><p class="hero-brand"><?php echo $brand; ?></p><?php } ?>
-        <?php if ($eyebrow) { ?><p class="hero-eyebrow"><?php echo $eyebrow; ?></p><?php } ?>
-        <h1 id="page-hero-heading"><?php echo $title; ?></h1>
-        <?php if ($text) { ?><p><?php echo $text; ?></p><?php } ?>
+        <?php if ($brand) { ?><p class="hero-brand"><?php echo esc_html($brand); ?></p><?php } ?>
+        <?php if ($eyebrow) { ?><p class="hero-eyebrow"><?php echo esc_html($eyebrow); ?></p><?php } ?>
+        <h1 id="page-hero-heading"><?php echo wp_kses_post($title); ?></h1>
+        <?php if ($text) { ?><p><?php echo wp_kses_post($text); ?></p><?php } ?>
         <div class="page-hero-cta">
-          <a class="<?php echo $primaryBtnClass; ?>" href="<?php echo $pUrl; ?>"><?php echo $primary; ?></a>
+          <a class="<?php echo esc_attr($primaryBtnClass); ?>" href="<?php echo esc_url($pUrl); ?>"><?php echo esc_html($primary); ?></a>
           <?php if ($secondary && $sUrl) { ?>
-            <a class="<?php echo $secondaryBtnClass; ?>" href="<?php echo $sUrl; ?>"><?php echo $secondary; ?></a>
+            <a class="<?php echo esc_attr($secondaryBtnClass); ?>" href="<?php echo esc_url($sUrl); ?>"><?php echo esc_html($secondary); ?></a>
           <?php } ?>
         </div>
       </div>
@@ -1482,14 +1504,14 @@ function ks_render_intent_cards(array $attrs): string
       <div class="wrap">
         <header class="<?php echo esc_attr($gridClass); ?>">
           <p class="eyebrow"><?php echo esc_html($a['eyebrow'] ?? 'Start here'); ?></p>
-          <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses($a['title'] ?? 'Pick the path', ['em' => [], 'strong' => []]); ?></<?php echo $hTag; ?>>
+          <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses($a['title'] ?? 'Pick the path', ['em' => [], 'strong' => []]); ?></<?php echo tag_escape($hTag); ?>>
           <p><?php echo wp_kses($a['text'] ?? '', ['em' => [], 'strong' => [], 'br' => []]); ?></p>
         </header>
         <div class="<?php echo esc_attr($gridCls); ?>">
-          <a class="intent-card<?php echo esc_attr($cardCls); ?>" href="<?php echo $listUrl; ?>">
+          <a class="intent-card<?php echo esc_attr($cardCls); ?>" href="<?php echo esc_url($listUrl); ?>">
             <?php if ($cardStyle !== 'flat') { ?>
             <figure class="intent-photo">
-              <img src="<?php echo $themeUri; ?>/public/images/intent-buy.jpg" width="1200" height="900" alt="" decoding="async">
+              <img src="<?php echo esc_url($themeUri); ?>/public/images/intent-buy.jpg" width="1200" height="900" alt="" decoding="async">
             </figure>
             <?php } ?>
             <div class="intent-copy">
@@ -1502,7 +1524,7 @@ function ks_render_intent_cards(array $attrs): string
           <a class="intent-card<?php echo esc_attr($cardCls); ?>" href="#value">
             <?php if ($cardStyle !== 'flat') { ?>
             <figure class="intent-photo">
-              <img src="<?php echo $themeUri; ?>/public/images/intent-sell.jpg" width="1200" height="900" alt="" decoding="async">
+              <img src="<?php echo esc_url($themeUri); ?>/public/images/intent-sell.jpg" width="1200" height="900" alt="" decoding="async">
             </figure>
             <?php } ?>
             <div class="intent-copy">
@@ -1512,10 +1534,10 @@ function ks_render_intent_cards(array $attrs): string
               <span class="intent-go"><?php echo esc_html($a['sellCta'] ?? 'Estimate value'); ?> →</span>
             </div>
           </a>
-          <a class="intent-card is-primary<?php echo esc_attr($cardCls); ?>" href="<?php echo $bookUrl; ?>">
+          <a class="intent-card is-primary<?php echo esc_attr($cardCls); ?>" href="<?php echo esc_url($bookUrl); ?>">
             <?php if ($cardStyle !== 'flat') { ?>
             <figure class="intent-photo intent-photo--ground">
-              <img src="<?php echo $themeUri; ?>/public/images/intent-tour.jpg" width="1200" height="900" alt="" decoding="async">
+              <img src="<?php echo esc_url($themeUri); ?>/public/images/intent-tour.jpg" width="1200" height="900" alt="" decoding="async">
             </figure>
             <?php } ?>
             <div class="intent-copy">
@@ -1566,10 +1588,10 @@ function ks_render_spotlight(array $attrs): string
     ?>
     <section class="<?php echo esc_attr($sectionClass); ?>"<?php echo ks_section_id_attr($attrs); ?> aria-labelledby="<?php echo esc_attr($hid); ?>">
       <div class="wrap">
-        <header class="<?php echo $headClass; ?>">
-          <p class="eyebrow"><?php echo $eyebrow; ?></p>
-          <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $title; ?></<?php echo $hTag; ?>>
-          <p><?php echo $text; ?></p>
+        <header class="<?php echo esc_attr($headClass); ?>">
+          <p class="eyebrow"><?php echo esc_html($eyebrow); ?></p>
+          <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>>
+          <p><?php echo wp_kses_post($text); ?></p>
         </header>
         <div class="listing-mini-grid<?php echo esc_attr($gridClass); ?> reveal">
           <?php if ($featured) {
@@ -1619,14 +1641,14 @@ function ks_render_booking_section(array $attrs): string
     ?>
     <section class="<?php echo esc_attr($sectionClass); ?>"<?php echo ks_section_id_attr($attrs, 'book-showing'); ?> aria-labelledby="<?php echo esc_attr($hid); ?>">
       <div class="wrap">
-        <header class="<?php echo $headClass; ?>">
-          <p class="eyebrow"><?php echo $eyebrow; ?></p>
-          <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $title; ?></<?php echo $hTag; ?>>
-          <p><?php echo $text; ?></p>
+        <header class="<?php echo esc_attr($headClass); ?>">
+          <p class="eyebrow"><?php echo esc_html($eyebrow); ?></p>
+          <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>>
+          <p><?php echo wp_kses_post($text); ?></p>
         </header>
         <div class="booking-shell reveal<?php echo $showSidePhoto ? '' : ' ks-no-photo'; ?>">
-          <?php echo $bookingForm; ?>
-          <?php echo $bookingPhoto; ?>
+          <?php echo $bookingForm; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ks_booking_form_html() escapes every value it prints.?>
+          <?php echo $bookingPhoto; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ks_booking_photo_html() escapes every value it prints.?>
         </div>
       </div>
     </section>
@@ -1659,10 +1681,10 @@ function ks_render_market_stats(array $attrs): string
     ?>
     <section class="<?php echo esc_attr($sectionClass); ?>"<?php echo ks_section_id_attr($attrs); ?> aria-labelledby="<?php echo esc_attr($hid); ?>">
       <div class="wrap">
-        <header class="<?php echo $headClass; ?>">
-          <p class="eyebrow"><?php echo $eyebrow; ?></p>
-          <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $title; ?></<?php echo $hTag; ?>>
-          <?php if ($text) { ?><p><?php echo $text; ?></p><?php } ?>
+        <header class="<?php echo esc_attr($headClass); ?>">
+          <p class="eyebrow"><?php echo esc_html($eyebrow); ?></p>
+          <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>>
+          <?php if ($text) { ?><p><?php echo wp_kses_post($text); ?></p><?php } ?>
         </header>
         <div class="<?php echo esc_attr($gridClass); ?>">
           <?php foreach ($stats as [$val, $lbl, $sub, $dir]) { ?>
@@ -1716,16 +1738,16 @@ function ks_render_how_it_works(array $attrs): string
     ?>
     <section class="<?php echo esc_attr($sectionClass); ?>"<?php echo ks_section_id_attr($attrs); ?> aria-labelledby="<?php echo esc_attr($hid); ?>">
       <div class="wrap">
-        <header class="<?php echo $headClass; ?>">
-          <p class="eyebrow"><?php echo $eyebrow; ?></p>
-          <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $title; ?></<?php echo $hTag; ?>>
-          <p><?php echo $text; ?></p>
+        <header class="<?php echo esc_attr($headClass); ?>">
+          <p class="eyebrow"><?php echo esc_html($eyebrow); ?></p>
+          <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>>
+          <p><?php echo wp_kses_post($text); ?></p>
         </header>
         <ol class="step-grid reveal">
           <?php foreach ($steps as $i => [$img, $alt, $stepTitle, $stepText]) { ?>
             <li class="step">
               <figure class="step-photo">
-                <img src="<?php echo $themeUri; ?>/public/images/<?php echo esc_attr($img); ?>"
+                <img src="<?php echo esc_url($themeUri); ?>/public/images/<?php echo esc_attr($img); ?>"
                      width="1200" height="800" alt="<?php echo esc_attr($alt); ?>" loading="lazy" decoding="async">
               </figure>
               <div class="step-copy">
@@ -1733,7 +1755,7 @@ function ks_render_how_it_works(array $attrs): string
                 <p><?php echo esc_html($stepText); ?></p>
               </div>
               <?php if ($i === count($steps) - 1) { ?>
-                <a class="btn btn-primary" href="<?php echo $ctaUrl; ?>"><?php echo esc_html($ctaLabel); ?></a>
+                <a class="btn btn-primary" href="<?php echo esc_url($ctaUrl); ?>"><?php echo esc_html($ctaLabel); ?></a>
               <?php } ?>
             </li>
           <?php } ?>
@@ -1761,10 +1783,10 @@ function ks_render_agent_tools(array $attrs): string
     ?>
     <section class="<?php echo esc_attr($sectionClass); ?>"<?php echo ks_section_id_attr($attrs, 'value'); ?> aria-labelledby="<?php echo esc_attr($hid); ?>">
       <div class="wrap">
-        <header class="<?php echo $headClass; ?>">
-          <p class="eyebrow"><?php echo $eyebrow; ?></p>
-          <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $title; ?></<?php echo $hTag; ?>>
-          <p><?php echo $text; ?></p>
+        <header class="<?php echo esc_attr($headClass); ?>">
+          <p class="eyebrow"><?php echo esc_html($eyebrow); ?></p>
+          <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>>
+          <p><?php echo wp_kses_post($text); ?></p>
         </header>
         <div class="tools-grid">
           <?php if ($showValue) { ?>
@@ -1856,8 +1878,8 @@ function ks_render_seo_content(array $attrs): string
         <div class="seo-block reveal">
           <div>
             <p class="eyebrow"><?php esc_html_e('Market notes', 'acreline'); ?></p>
-            <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $title; ?></<?php echo $hTag; ?>>
-            <?php if ($text !== '') { ?><p><?php echo $text; ?></p><?php } ?>
+            <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo esc_html($title); ?></<?php echo tag_escape($hTag); ?>>
+            <?php if ($text !== '') { ?><p><?php echo wp_kses_post($text); ?></p><?php } ?>
             <div class="prose-tight">
               <p><?php esc_html_e('This sample county has three neighborhoods buyers actually compare: North Ridge for established streets, Mill Creek for value and parks, and Oak Hollow for a walkable core.', 'acreline'); ?></p>
               <h3><?php esc_html_e('When you are buying a house', 'acreline'); ?></h3>
@@ -1866,9 +1888,9 @@ function ks_render_seo_content(array $attrs): string
               <p><?php esc_html_e('Start with dues, parking, and permitted use. A storefront without a clear lease path is a different product than a turnkey house.', 'acreline'); ?></p>
             </div>
             <p class="help-links">
-              <a href="<?php echo $guideUrl; ?>"><?php esc_html_e('Buyer guide →', 'acreline'); ?></a>
-              <a href="<?php echo $areasUrl; ?>"><?php esc_html_e('Neighborhood notes →', 'acreline'); ?></a>
-              <a href="<?php echo $listingsUrl; ?>"><?php esc_html_e('Sample listings →', 'acreline'); ?></a>
+              <a href="<?php echo esc_url($guideUrl); ?>"><?php esc_html_e('Buyer guide →', 'acreline'); ?></a>
+              <a href="<?php echo esc_url($areasUrl); ?>"><?php esc_html_e('Neighborhood notes →', 'acreline'); ?></a>
+              <a href="<?php echo esc_url($listingsUrl); ?>"><?php esc_html_e('Sample listings →', 'acreline'); ?></a>
             </p>
           </div>
           <div class="scan-grid cols-2">
@@ -1937,10 +1959,10 @@ function ks_render_reviews(array $attrs): string
     ?>
     <section class="<?php echo esc_attr($sectionClass); ?>"<?php echo ks_section_id_attr($attrs); ?> aria-labelledby="<?php echo esc_attr($hid); ?>">
       <div class="wrap">
-        <header class="<?php echo $headClass; ?>">
-          <p class="eyebrow"><?php echo $eyebrow; ?></p>
-          <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $title; ?></<?php echo $hTag; ?>>
-          <p><?php echo $text; ?></p>
+        <header class="<?php echo esc_attr($headClass); ?>">
+          <p class="eyebrow"><?php echo esc_html($eyebrow); ?></p>
+          <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>>
+          <p><?php echo wp_kses_post($text); ?></p>
           <p class="testi-avg"><?php esc_html_e('4.9 sample average — demo scores, not a brokerage claim.', 'acreline'); ?></p>
         </header>
         <div class="<?php echo esc_attr($gridCls); ?>" data-reviews-source="demo">
@@ -1955,21 +1977,21 @@ function ks_render_reviews(array $attrs): string
             <article class="review-card testi">
               <div class="review-card__head">
                 <?php if ($showPhoto) { ?>
-                <img class="review-card__photo" src="<?php echo $photoUrl; ?>" alt="<?php echo esc_attr(__('Portrait of ', 'acreline').$author); ?>" width="52" height="52" loading="lazy" decoding="async">
+                <img class="review-card__photo" src="<?php echo esc_url($photoUrl); ?>" alt="<?php echo esc_attr(__('Portrait of ', 'acreline').$author); ?>" width="52" height="52" loading="lazy" decoding="async">
                 <?php } ?>
                 <div class="review-card__identity">
                   <p class="review-card__author testi-name"><?php echo esc_html($author); ?></p>
                   <span class="review-card__loc testi-loc"><?php echo esc_html($loc); ?></span>
                   <div class="review-card__meta testi-rating">
                     <?php if ($showRating) { ?>
-                    <span class="visually-hidden"><?php echo esc_html(sprintf(__('Sample rating %s out of 5', 'acreline'), $score)); ?></span>
+                    <span class="visually-hidden"><?php echo esc_html(sprintf(/* translators: %s: star rating, e.g. 4.8. */ __('Sample rating %s out of 5', 'acreline'), $score)); ?></span>
                     <span class="testi-stars" aria-hidden="true">
                       <?php for ($i = 1; $i <= 5; $i++) {
                           $fill = max(0, min(1, $rating - ($i - 1)));
                           $cls = $fill >= 1 ? 'is-full' : ($fill > 0 ? 'is-partial' : 'is-empty');
-                          $style = ($fill > 0 && $fill < 1) ? ' style="--star-fill:'.((int) round($fill * 100)).'%"' : '';
+                          $fillPct = (int) round($fill * 100);
                           ?>
-                        <span class="testi-star <?php echo esc_attr($cls); ?>"<?php echo $style; ?>>
+                        <span class="testi-star <?php echo esc_attr($cls); ?>" style="--star-fill:<?php echo (int) $fillPct; ?>%">
                           <svg viewBox="0 0 24 24" focusable="false"><path class="testi-star-empty" d="<?php echo esc_attr($starPath); ?>"/><path class="testi-star-fill" d="<?php echo esc_attr($starPath); ?>"/></svg>
                         </span>
                       <?php } ?>
@@ -2033,9 +2055,9 @@ function ks_render_faq_list(array $attrs): string
     ?>
     <section class="<?php echo esc_attr($sectionClass); ?>"<?php echo ks_section_id_attr($attrs); ?> aria-labelledby="<?php echo esc_attr($hid); ?>">
       <div class="wrap">
-        <header class="<?php echo $headClass; ?>">
-          <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $title; ?></<?php echo $hTag; ?>>
-          <p><?php echo $text; ?></p>
+        <header class="<?php echo esc_attr($headClass); ?>">
+          <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>>
+          <p><?php echo wp_kses_post($text); ?></p>
         </header>
         <?php if ($faqStyle === 'accordion') { ?>
           <div class="<?php echo esc_attr($faqListClass); ?>">
@@ -2102,11 +2124,11 @@ function ks_render_cta_band(array $attrs): string
     <section class="<?php echo esc_attr($sectionClass); ?>"<?php echo ks_section_id_attr($attrs); ?> aria-labelledby="<?php echo esc_attr($hid); ?>">
       <div class="wrap">
         <div class="<?php echo esc_attr($bandClass); ?>">
-          <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $title; ?></<?php echo $hTag; ?>>
-          <p><?php echo $text; ?></p>
+          <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>>
+          <p><?php echo wp_kses_post($text); ?></p>
           <div class="cta-actions">
-            <a class="<?php echo esc_attr($primaryClass); ?>" href="<?php echo $pUrl; ?>"><?php echo $pLabel; ?></a>
-            <a class="<?php echo esc_attr($secondaryClass); ?>" href="<?php echo $sUrl; ?>"><?php echo $sLabel; ?></a>
+            <a class="<?php echo esc_attr($primaryClass); ?>" href="<?php echo esc_url($pUrl); ?>"><?php echo esc_html($pLabel); ?></a>
+            <a class="<?php echo esc_attr($secondaryClass); ?>" href="<?php echo esc_url($sUrl); ?>"><?php echo esc_html($sLabel); ?></a>
           </div>
         </div>
       </div>
@@ -2139,14 +2161,14 @@ function ks_render_intro_section(array $attrs): string
     ?>
     <section class="<?php echo esc_attr($sectionClass); ?>"<?php echo ks_section_id_attr($attrs); ?>>
       <div class="wrap <?php echo esc_attr($leadClass); ?>">
-        <?php if ($eyebrow) { ?><p class="eyebrow"><?php echo $eyebrow; ?></p><?php } ?>
+        <?php if ($eyebrow) { ?><p class="eyebrow"><?php echo esc_html($eyebrow); ?></p><?php } ?>
         <div>
-          <?php if ($title) { ?><<?php echo $hTag; ?>><?php echo $title; ?></<?php echo $hTag; ?>><?php } ?>
-          <?php if ($text) { ?><p class="lede"><?php echo $text; ?></p><?php } ?>
+          <?php if ($title) { ?><<?php echo tag_escape($hTag); ?>><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>><?php } ?>
+          <?php if ($text) { ?><p class="lede"><?php echo wp_kses_post($text); ?></p><?php } ?>
           <?php if ($primary !== '' || $secondary !== '') { ?>
             <p class="ks-intro__cta">
-              <?php if ($primary !== '') { ?><a class="btn btn-primary" href="<?php echo $primaryUrl; ?>"><?php echo esc_html($primary); ?></a><?php } ?>
-              <?php if ($secondary !== '') { ?><a class="btn btn-ghost" href="<?php echo $secondaryUrl; ?>"><?php echo esc_html($secondary); ?></a><?php } ?>
+              <?php if ($primary !== '') { ?><a class="btn btn-primary" href="<?php echo esc_url($primaryUrl); ?>"><?php echo esc_html($primary); ?></a><?php } ?>
+              <?php if ($secondary !== '') { ?><a class="btn btn-ghost" href="<?php echo esc_url($secondaryUrl); ?>"><?php echo esc_html($secondary); ?></a><?php } ?>
             </p>
           <?php } ?>
         </div>
@@ -2185,10 +2207,10 @@ function ks_render_agent_list(array $attrs): string
     ?>
     <section class="<?php echo esc_attr($sectionClass); ?>"<?php echo ks_section_id_attr($attrs); ?> aria-labelledby="<?php echo esc_attr($hid); ?>">
       <div class="wrap">
-        <header class="<?php echo $headClass; ?> reveal">
-          <p class="eyebrow"><?php echo $eyebrow; ?></p>
-          <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $title; ?></<?php echo $hTag; ?>>
-          <?php if ($text) { ?><p><?php echo $text; ?></p><?php } ?>
+        <header class="<?php echo esc_attr($headClass); ?> reveal">
+          <p class="eyebrow"><?php echo esc_html($eyebrow); ?></p>
+          <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>>
+          <?php if ($text) { ?><p><?php echo wp_kses_post($text); ?></p><?php } ?>
         </header>
 
         <?php if ($showStats && ($totalSold || $totalReviews || $avgDom)) { ?>
@@ -2275,14 +2297,14 @@ function ks_render_agent_list(array $attrs): string
                   $starCount = (int) floor($rating);
                   $partial = $rating - $starCount;
                   ?>
-                <div class="agent-star-row" aria-label="<?php echo esc_attr(sprintf(__('Sample rating: %s out of 5', 'acreline'), $ratingLabel)); ?>">
+                <div class="agent-star-row" role="img" aria-label="<?php echo esc_attr(sprintf(/* translators: %s: star rating, e.g. 4.8. */ __('Sample rating: %s out of 5', 'acreline'), $ratingLabel)); ?>">
                   <span class="agent-stars" aria-hidden="true">
                     <?php for ($i = 1; $i <= 5; $i++) {
                         $fill = max(0, min(1.0, $rating - ($i - 1)));
                         $cls = $fill >= 1 ? 'is-full' : ($fill > 0 ? 'is-partial' : 'is-empty');
-                        $style = ($fill > 0 && $fill < 1) ? ' style="--star-fill:'.((int) round($fill * 100)).'%"' : '';
+                        $fillPct = (int) round($fill * 100);
                         ?>
-                      <span class="testi-star <?php echo esc_attr($cls); ?>"<?php echo $style; ?>>
+                      <span class="testi-star <?php echo esc_attr($cls); ?>" style="--star-fill:<?php echo (int) $fillPct; ?>%">
                         <svg viewBox="0 0 24 24" focusable="false"><path class="testi-star-empty" d="<?php echo esc_attr($starPath); ?>"/><path class="testi-star-fill" d="<?php echo esc_attr($starPath); ?>"/></svg>
                       </span>
                     <?php } ?>
@@ -2346,7 +2368,7 @@ function ks_render_agent_list(array $attrs): string
               <?php } ?>
 
               <?php if ($socialLinks !== []) { ?>
-                <nav class="agent-card__social" aria-label="<?php echo esc_attr(sprintf(__('Social profiles for %s', 'acreline'), $agent['name'])); ?>">
+                <nav class="agent-card__social" aria-label="<?php echo esc_attr(sprintf(/* translators: %s: agent name. */ __('Social profiles for %s', 'acreline'), $agent['name'])); ?>">
                   <?php foreach ($socialLinks as $network => $item) { ?>
                     <a class="agent-social-link" href="<?php echo esc_url($item['url']); ?>" rel="noopener noreferrer" target="_blank"><?php echo esc_html($item['label']); ?></a>
                   <?php } ?>
@@ -2463,8 +2485,8 @@ function ks_render_listing_grid(array $attrs): string
         ?>
     <section class="section">
       <div class="wrap intro-note reveal">
-        <?php if ($introTitle) { ?><<?php echo $introH; ?>><?php echo $introTitle; ?></<?php echo $introH; ?>><?php } ?>
-        <?php if ($introText) { ?><p><?php echo $introText; ?></p><?php } ?>
+        <?php if ($introTitle) { ?><<?php echo tag_escape($introH); ?>><?php echo wp_kses_post($introTitle); ?></<?php echo tag_escape($introH); ?>><?php } ?>
+        <?php if ($introText) { ?><p><?php echo wp_kses_post($introText); ?></p><?php } ?>
       </div>
     </section>
     <?php } ?>
@@ -2624,10 +2646,10 @@ function ks_render_area_grid(array $attrs): string
     ?>
     <section class="<?php echo esc_attr($sectionClass); ?>" aria-labelledby="<?php echo esc_attr($hid); ?>">
       <div class="wrap">
-        <div class="<?php echo $headClass; ?>">
-          <?php if ($gridEyebrow !== '') { ?><p class="eyebrow"><?php echo $gridEyebrow; ?></p><?php } ?>
-          <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $gridTitle; ?></<?php echo $hTag; ?>>
-          <?php if ($gridText) { ?><p><?php echo $gridText; ?></p><?php } ?>
+        <div class="<?php echo esc_attr($headClass); ?>">
+          <?php if ($gridEyebrow !== '') { ?><p class="eyebrow"><?php echo esc_html($gridEyebrow); ?></p><?php } ?>
+          <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($gridTitle); ?></<?php echo tag_escape($hTag); ?>>
+          <?php if ($gridText) { ?><p><?php echo wp_kses_post($gridText); ?></p><?php } ?>
         </div>
         <div class="<?php echo esc_attr($gridClass); ?>">
           <?php foreach ($areas as $idx => $area) {
@@ -2645,7 +2667,7 @@ function ks_render_area_grid(array $attrs): string
                 <p class="area-index" aria-hidden="true"><?php echo esc_html(sprintf('%02d', $idx + 1)); ?></p>
               <?php } ?>
               <p class="area-meta"><?php echo wp_kses($area['meta'], ['em' => [], 'strong' => []]); ?></p>
-              <h3><span class="pin"><?php echo $pinSvg; ?></span><?php echo wp_kses($area['title'], ['em' => [], 'strong' => []]); ?></h3>
+              <h3><span class="pin"><?php echo ks_kses_svg($pinSvg); ?></span><?php echo wp_kses($area['title'], ['em' => [], 'strong' => []]); ?></h3>
               <p><?php echo wp_kses($area['body'], ['em' => [], 'strong' => []]); ?></p>
               <?php if ($area['cta'] !== '' && $area['url'] !== '') { ?>
                 <a class="area-card__cta" href="<?php echo esc_url($area['url']); ?>"><?php echo esc_html($area['cta']); ?></a>
@@ -2687,7 +2709,7 @@ function ks_render_tools_section(array $attrs): string
     <section class="section">
       <div class="wrap">
         <div class="guide-intro reveal">
-          <<?php echo $hTag; ?>><?php echo wp_kses($a['introTitle'] ?? "What's different about buying here", ['em' => [], 'strong' => []]); ?></<?php echo $hTag; ?>>
+          <<?php echo tag_escape($hTag); ?>><?php echo wp_kses($a['introTitle'] ?? "What's different about buying here", ['em' => [], 'strong' => []]); ?></<?php echo tag_escape($hTag); ?>>
           <p><?php echo wp_kses($a['introText'] ?? '', ['em' => [], 'strong' => []]); ?></p>
         </div>
       </div>
@@ -2697,9 +2719,9 @@ function ks_render_tools_section(array $attrs): string
     ?>
     <section class="<?php echo esc_attr($sectionClass); ?>"<?php echo ks_section_id_attr($a); ?> aria-labelledby="<?php echo esc_attr($hid); ?>">
       <div class="wrap">
-        <header class="<?php echo $headClass; ?>">
+        <header class="<?php echo esc_attr($headClass); ?>">
           <p class="eyebrow"><?php echo esc_html($a['eyebrow'] ?? 'Run your numbers'); ?></p>
-          <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses($a['title'] ?? 'Payment and pre-qualification tools', ['em' => [], 'strong' => []]); ?></<?php echo $hTag; ?>>
+          <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses($a['title'] ?? 'Payment and pre-qualification tools', ['em' => [], 'strong' => []]); ?></<?php echo tag_escape($hTag); ?>>
           <p><?php echo wp_kses($a['text'] ?? '', ['em' => [], 'strong' => []]); ?></p>
         </header>
         <?php echo ks_guide_tools_html($a); ?>
@@ -2727,10 +2749,10 @@ function ks_render_how_we_work(array $attrs): string
     ?>
     <section class="<?php echo esc_attr($sectionClass); ?>"<?php echo ks_section_id_attr($attrs); ?> aria-labelledby="<?php echo esc_attr($hid); ?>">
       <div class="wrap">
-        <header class="<?php echo $headClass; ?>">
-          <?php if ($eyebrow !== '') { ?><p class="eyebrow"><?php echo $eyebrow; ?></p><?php } ?>
-          <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $title; ?></<?php echo $hTag; ?>>
-          <?php if ($text !== '') { ?><p><?php echo $text; ?></p><?php } ?>
+        <header class="<?php echo esc_attr($headClass); ?>">
+          <?php if ($eyebrow !== '') { ?><p class="eyebrow"><?php echo esc_html($eyebrow); ?></p><?php } ?>
+          <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>>
+          <?php if ($text !== '') { ?><p><?php echo wp_kses_post($text); ?></p><?php } ?>
         </header>
         <?php echo ks_how_we_work_steps_html($attrs); ?>
       </div>
@@ -2758,12 +2780,12 @@ function ks_render_office_info(array $attrs): string
     ?>
     <div class="<?php echo esc_attr($infoClass); ?>">
       <p class="eyebrow"><?php esc_html_e('Our Office', 'acreline'); ?></p>
-      <<?php echo $hTag; ?>><?php echo $officeTitle; ?></<?php echo $hTag; ?>>
+      <<?php echo tag_escape($hTag); ?>><?php echo esc_html($officeTitle); ?></<?php echo tag_escape($hTag); ?>>
       <dl>
-        <div><dt><?php esc_html_e('Address', 'acreline'); ?></dt><dd><?php echo nl2br($address); ?></dd></div>
-        <div><dt><?php esc_html_e('Phone', 'acreline'); ?></dt><dd><a href="<?php echo $phoneHref; ?>"><?php echo $phone; ?></a></dd></div>
-        <div><dt><?php esc_html_e('Email', 'acreline'); ?></dt><dd><a href="mailto:<?php echo esc_attr($email); ?>"><?php echo $email; ?></a></dd></div>
-        <div><dt><?php esc_html_e('Hours', 'acreline'); ?></dt><dd><?php echo nl2br($hours); ?></dd></div>
+        <div><dt><?php esc_html_e('Address', 'acreline'); ?></dt><dd><?php echo nl2br(esc_html($address)); ?></dd></div>
+        <div><dt><?php esc_html_e('Phone', 'acreline'); ?></dt><dd><a href="<?php echo esc_url($phoneHref); ?>"><?php echo esc_html($phone); ?></a></dd></div>
+        <div><dt><?php esc_html_e('Email', 'acreline'); ?></dt><dd><a href="mailto:<?php echo esc_attr($email); ?>"><?php echo esc_html($email); ?></a></dd></div>
+        <div><dt><?php esc_html_e('Hours', 'acreline'); ?></dt><dd><?php echo nl2br(esc_html($hours)); ?></dd></div>
       </dl>
       <?php if ($showMap) { ?>
       <div class="map-embed" role="img" aria-label="<?php esc_attr_e('Illustrative map showing the sample office', 'acreline'); ?>">
@@ -2801,9 +2823,9 @@ function ks_render_contact_form(array $attrs): string
             <div class="tool-card">
               <h3>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v12H5.17L4 17.17z"/></svg>
-                <?php echo $formTitle; ?>
+                <?php echo wp_kses_post($formTitle); ?>
               </h3>
-              <p class="form-lede"><?php echo $formText; ?></p>
+              <p class="form-lede"><?php echo wp_kses_post($formText); ?></p>
               <form id="contactForm">
                 <div class="form-grid two">
                   <div class="field"><label for="cName"><?php esc_html_e('Full name', 'acreline'); ?></label><input type="text" id="cName" name="name" autocomplete="name" required placeholder="Jordan Weikert"></div>
@@ -2819,7 +2841,7 @@ function ks_render_contact_form(array $attrs): string
                     </select></div>
                   <div class="field field-span"><label for="cMessage"><?php esc_html_e('Message', 'acreline'); ?></label><textarea id="cMessage" name="message" rows="4" placeholder="<?php esc_attr_e('e.g. Looking for a 3-bed near Oak Hollow', 'acreline'); ?>"></textarea></div>
                   <?php echo ks_render_consent_field('contactConsent'); ?>
-                  <div class="field field-span"><button type="submit" class="btn btn-primary btn-block"><?php echo $buttonLabel; ?></button></div>
+                  <div class="field field-span"><button type="submit" class="btn btn-primary btn-block"><?php echo esc_html($buttonLabel); ?></button></div>
                 </div>
               </form>
               <div class="confirm-msg" id="contactConfirm" role="status" aria-live="polite">
@@ -2858,11 +2880,11 @@ function ks_render_book_note(array $attrs): string
     <section class="<?php echo esc_attr($sectionClass); ?>"<?php echo ks_section_id_attr($attrs); ?>>
       <div class="wrap">
         <?php if ($note) { ?>
-          <p class="<?php echo esc_attr(trim('notice '.$noteCls)); ?>"><?php echo $note; ?></p>
+          <p class="<?php echo esc_attr(trim('notice '.$noteCls)); ?>"><?php echo wp_kses_post($note); ?></p>
         <?php } ?>
         <div class="booking-shell<?php echo $showPhoto ? '' : ' ks-no-photo'; ?>">
-          <?php echo $bookingForm; ?>
-          <?php echo $bookingPhoto; ?>
+          <?php echo $bookingForm; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ks_booking_form_html() escapes every value it prints.?>
+          <?php echo $bookingPhoto; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ks_booking_photo_html() escapes every value it prints.?>
         </div>
       </div>
     </section>
@@ -2892,7 +2914,7 @@ function ks_render_custom_block(array $attrs): string
     <section class="<?php echo esc_attr(ks_band_section_class($attrs, 'section ks-custom-block')); ?>"<?php echo ks_section_id_attr($attrs); ?> data-block-id="<?php echo esc_attr($blockId); ?>">
       <div class="wrap">
         <div class="ks-custom-block-inner reveal">
-          <h2 class="ks-custom-block-title"><?php echo $title; ?></h2>
+          <h2 class="ks-custom-block-title"><?php echo esc_html($title); ?></h2>
           <?php foreach ((array) ($def['fields'] ?? []) as $field) {
               $name = sanitize_key((string) ($field['name'] ?? ''));
               $label = esc_html($field['label'] ?? $name);
@@ -2901,11 +2923,11 @@ function ks_render_custom_block(array $attrs): string
                   continue;
               }
               if (($field['type'] ?? 'text') === 'textarea') { ?>
-                <div class="ks-field-block"><p class="ks-field-label"><?php echo $label; ?></p><div class="ks-field-body"><?php echo $value; ?></div></div>
+                <div class="ks-field-block"><p class="ks-field-label"><?php echo esc_html($label); ?></p><div class="ks-field-body"><?php echo wp_kses_post($value); ?></div></div>
               <?php } elseif (($field['type'] ?? 'text') === 'image') { ?>
                 <figure class="ks-field-image"><img src="<?php echo esc_url($value); ?>" alt="<?php echo esc_attr($label); ?>" loading="lazy"></figure>
               <?php } else { ?>
-                <p class="ks-field-text"><span class="ks-field-label"><?php echo $label; ?>:</span> <?php echo $value; ?></p>
+                <p class="ks-field-text"><span class="ks-field-label"><?php echo esc_html($label); ?>:</span> <?php echo wp_kses_post($value); ?></p>
               <?php }
               } ?>
         </div>
@@ -3010,7 +3032,7 @@ function ks_render_trust_strip(array $attrs): string
         <ul class="contact-trust-list" role="list">
           <?php foreach ($items as $i => $item) { ?>
             <li>
-              <span class="contact-trust-icon" aria-hidden="true"><?php echo $icons[$i] ?? $icons[0]; ?></span>
+              <span class="contact-trust-icon" aria-hidden="true"><?php echo ks_kses_svg($icons[$i] ?? $icons[0]); ?></span>
               <div>
                 <strong><?php echo esc_html($item['title']); ?></strong>
                 <span><?php echo esc_html($item['text']); ?></span>
@@ -3044,10 +3066,10 @@ function ks_render_checklist(array $attrs): string
     ?>
     <section class="<?php echo esc_attr($sectionClass); ?>"<?php echo ks_section_id_attr($attrs); ?> aria-labelledby="<?php echo esc_attr($hid); ?>">
       <div class="wrap">
-        <header class="<?php echo $headClass; ?>">
-          <?php if ($eyebrow !== '') { ?><p class="eyebrow"><?php echo $eyebrow; ?></p><?php } ?>
-          <?php if ($title !== '') { ?><<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $title; ?></<?php echo $hTag; ?>><?php } ?>
-          <?php if ($text !== '') { ?><p><?php echo $text; ?></p><?php } ?>
+        <header class="<?php echo esc_attr($headClass); ?>">
+          <?php if ($eyebrow !== '') { ?><p class="eyebrow"><?php echo esc_html($eyebrow); ?></p><?php } ?>
+          <?php if ($title !== '') { ?><<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>><?php } ?>
+          <?php if ($text !== '') { ?><p><?php echo wp_kses_post($text); ?></p><?php } ?>
         </header>
         <ol class="guide-checklist" role="list">
           <?php foreach ($items as $i => $item) { ?>
@@ -3063,10 +3085,10 @@ function ks_render_checklist(array $attrs): string
         <?php if ($primaryLabel !== '' || $secondaryLabel !== '') { ?>
           <p style="margin-top:32px;text-align:center">
             <?php if ($primaryLabel !== '') { ?>
-              <a class="btn btn-primary" href="<?php echo $primaryUrl; ?>"><?php echo esc_html($primaryLabel); ?></a>
+              <a class="btn btn-primary" href="<?php echo esc_url($primaryUrl); ?>"><?php echo esc_html($primaryLabel); ?></a>
             <?php } ?>
             <?php if ($secondaryLabel !== '') { ?>
-              <a class="btn btn-outline" href="<?php echo $secondaryUrl; ?>" style="margin-left:12px"><?php echo esc_html($secondaryLabel); ?></a>
+              <a class="btn btn-outline" href="<?php echo esc_url($secondaryUrl); ?>" style="margin-left:12px"><?php echo esc_html($secondaryLabel); ?></a>
             <?php } ?>
           </p>
         <?php } ?>
@@ -3096,12 +3118,12 @@ function ks_render_prep_checklist(array $attrs): string
     <section class="<?php echo esc_attr($sectionClass); ?>"<?php echo ks_section_id_attr($attrs); ?> aria-labelledby="<?php echo esc_attr($hid); ?>">
       <div class="wrap book-prep-grid">
         <div class="book-prep-col">
-          <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>" class="book-prep-heading"><?php echo $leftHeading; ?></<?php echo $hTag; ?>>
-          <?php if ($leftLead !== '') { ?><p class="book-prep-lead"><?php echo $leftLead; ?></p><?php } ?>
+          <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>" class="book-prep-heading"><?php echo esc_html($leftHeading); ?></<?php echo tag_escape($hTag); ?>>
+          <?php if ($leftLead !== '') { ?><p class="book-prep-lead"><?php echo esc_html($leftLead); ?></p><?php } ?>
           <ul class="book-checklist" role="list">
             <?php foreach ($leftItems as $item) { ?>
               <li>
-                <?php echo $checkSvg; ?>
+                <?php echo ks_kses_svg($checkSvg); ?>
                 <strong><?php echo esc_html($item['title']); ?></strong>
                 <span><?php echo esc_html($item['text']); ?></span>
               </li>
@@ -3109,12 +3131,12 @@ function ks_render_prep_checklist(array $attrs): string
           </ul>
         </div>
         <div class="book-prep-col">
-          <<?php echo $hTag; ?> class="book-prep-heading"><?php echo $rightHeading; ?></<?php echo $hTag; ?>>
-          <?php if ($rightLead !== '') { ?><p class="book-prep-lead"><?php echo $rightLead; ?></p><?php } ?>
+          <<?php echo tag_escape($hTag); ?> class="book-prep-heading"><?php echo esc_html($rightHeading); ?></<?php echo tag_escape($hTag); ?>>
+          <?php if ($rightLead !== '') { ?><p class="book-prep-lead"><?php echo esc_html($rightLead); ?></p><?php } ?>
           <ul class="book-checklist book-checklist--accent" role="list">
             <?php foreach ($rightItems as $item) { ?>
               <li>
-                <?php echo $starSvg; ?>
+                <?php echo ks_kses_svg($starSvg); ?>
                 <strong><?php echo esc_html($item['title']); ?></strong>
                 <span><?php echo esc_html($item['text']); ?></span>
               </li>
@@ -3166,26 +3188,26 @@ function ks_render_compare_table(array $attrs): string
     ?>
     <section class="<?php echo esc_attr($sectionClass); ?>"<?php echo ks_section_id_attr($attrs); ?> aria-labelledby="<?php echo esc_attr($hid); ?>">
       <div class="wrap">
-        <header class="<?php echo $headClass; ?>">
-          <?php if ($eyebrow !== '') { ?><p class="eyebrow"><?php echo $eyebrow; ?></p><?php } ?>
-          <?php if ($title !== '') { ?><<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $title; ?></<?php echo $hTag; ?>><?php } ?>
-          <?php if ($text !== '') { ?><p><?php echo $text; ?></p><?php } ?>
+        <header class="<?php echo esc_attr($headClass); ?>">
+          <?php if ($eyebrow !== '') { ?><p class="eyebrow"><?php echo esc_html($eyebrow); ?></p><?php } ?>
+          <?php if ($title !== '') { ?><<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>><?php } ?>
+          <?php if ($text !== '') { ?><p><?php echo wp_kses_post($text); ?></p><?php } ?>
         </header>
         <div class="areas-compare-wrap reveal" role="region" aria-label="<?php esc_attr_e('Area comparison table', 'acreline'); ?>">
           <table class="areas-compare-table" aria-describedby="<?php echo esc_attr($hid); ?>">
             <thead>
               <tr>
-                <?php foreach ($cols as $col) { ?><th scope="col"><?php echo $col; ?></th><?php } ?>
+                <?php foreach ($cols as $col) { ?><th scope="col"><?php echo esc_html($col); ?></th><?php } ?>
               </tr>
             </thead>
             <tbody>
               <?php foreach ($rows as $row) { ?>
                 <tr>
-                  <th scope="row" class="ac-area-name"><?php echo $row[0]; ?></th>
-                  <td><?php echo $row[1]; ?></td>
-                  <td><?php echo $row[2]; ?></td>
-                  <td><?php echo $row[3]; ?></td>
-                  <td><?php echo $row[4]; ?></td>
+                  <th scope="row" class="ac-area-name"><?php echo esc_html($row[0]); ?></th>
+                  <td><?php echo esc_html($row[1]); ?></td>
+                  <td><?php echo esc_html($row[2]); ?></td>
+                  <td><?php echo esc_html($row[3]); ?></td>
+                  <td><?php echo esc_html($row[4]); ?></td>
                 </tr>
               <?php } ?>
             </tbody>
@@ -3194,7 +3216,7 @@ function ks_render_compare_table(array $attrs): string
         <?php if ($disclaimer !== '') { ?>
           <p class="areas-compare-disclaimer">
             <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 7v.5"/></svg>
-            <?php echo $disclaimer; ?>
+            <?php echo esc_html($disclaimer); ?>
           </p>
         <?php } ?>
       </div>
@@ -3233,11 +3255,11 @@ function ks_render_topic_cards(array $attrs): string
     ?>
     <section class="<?php echo esc_attr($sectionClass); ?>"<?php echo ks_section_id_attr($attrs); ?> aria-labelledby="<?php echo esc_attr($hid); ?>">
       <div class="wrap">
-        <header class="<?php echo $headClass; ?>">
-          <?php if ($eyebrow !== '') { ?><p class="eyebrow"><?php echo $eyebrow; ?></p><?php } ?>
+        <header class="<?php echo esc_attr($headClass); ?>">
+          <?php if ($eyebrow !== '') { ?><p class="eyebrow"><?php echo esc_html($eyebrow); ?></p><?php } ?>
           <div>
-            <?php if ($title !== '') { ?><<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $title; ?></<?php echo $hTag; ?>><?php } ?>
-            <?php if ($text !== '') { ?><p class="lede"><?php echo $text; ?></p><?php } ?>
+            <?php if ($title !== '') { ?><<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>><?php } ?>
+            <?php if ($text !== '') { ?><p class="lede"><?php echo wp_kses_post($text); ?></p><?php } ?>
           </div>
         </header>
         <div class="scan-grid cols-3 reveal">
@@ -3281,7 +3303,7 @@ function ks_render_post_grid(array $attrs): string
       <div class="wrap">
         <?php if ($title !== '') { ?>
           <header class="<?php echo esc_attr(ks_head_class($attrs)); ?>">
-            <<?php echo $hTag; ?>><?php echo $title; ?></<?php echo $hTag; ?>>
+            <<?php echo tag_escape($hTag); ?>><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>>
           </header>
         <?php } ?>
         <?php if (! $query->have_posts()) { ?>
@@ -3431,10 +3453,10 @@ function ks_render_region_coverage(array $attrs): string
     <section class="<?php echo esc_attr($sectionClass); ?>" aria-labelledby="<?php echo esc_attr($hid); ?>">
       <div class="wrap">
         <div class="ks-region__intro">
-          <header class="<?php echo $headClass; ?>">
-            <?php if ($eyebrow !== '') { ?><p class="eyebrow"><?php echo $eyebrow; ?></p><?php } ?>
-            <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $title; ?></<?php echo $hTag; ?>>
-            <?php if ($text !== '') { ?><p><?php echo $text; ?></p><?php } ?>
+          <header class="<?php echo esc_attr($headClass); ?>">
+            <?php if ($eyebrow !== '') { ?><p class="eyebrow"><?php echo esc_html($eyebrow); ?></p><?php } ?>
+            <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>>
+            <?php if ($text !== '') { ?><p><?php echo wp_kses_post($text); ?></p><?php } ?>
           </header>
           <?php if ($showMethods && $methods !== []) { ?>
             <ol class="ks-region__methods">
@@ -3482,7 +3504,7 @@ function ks_render_region_coverage(array $attrs): string
                   <p class="ks-region-card__meta"><?php echo wp_kses($area['kicker'], ['em' => [], 'strong' => []]); ?></p>
                 <?php } ?>
                 <h3>
-                  <?php if ($iconStyle === 'pin') { ?><span class="ks-region-card__pin"><?php echo $pinSvg; ?></span><?php } ?>
+                  <?php if ($iconStyle === 'pin') { ?><span class="ks-region-card__pin"><?php echo ks_kses_svg($pinSvg); ?></span><?php } ?>
                   <?php echo wp_kses($area['title'], ['em' => [], 'strong' => []]); ?>
                 </h3>
                 <?php if ($area['body'] !== '') { ?>
@@ -3516,7 +3538,7 @@ function ks_render_region_coverage(array $attrs): string
             '@type' => 'ItemList',
             'name' => wp_strip_all_tags((string) ($a['title'] ?? 'Service areas')),
             'itemListElement' => $items,
-        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE).'</script>';
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG).'</script>';
     }
 
     return (string) ob_get_clean();
@@ -3570,10 +3592,10 @@ function ks_render_pricing_plans(array $attrs): string
     ?>
     <section class="<?php echo esc_attr($sectionClass); ?>" aria-labelledby="<?php echo esc_attr($hid); ?>">
       <div class="wrap">
-        <header class="<?php echo $headClass; ?>">
-          <?php if ($eyebrow !== '') { ?><p class="eyebrow"><?php echo $eyebrow; ?></p><?php } ?>
-          <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $title; ?></<?php echo $hTag; ?>>
-          <?php if ($text !== '') { ?><p><?php echo $text; ?></p><?php } ?>
+        <header class="<?php echo esc_attr($headClass); ?>">
+          <?php if ($eyebrow !== '') { ?><p class="eyebrow"><?php echo esc_html($eyebrow); ?></p><?php } ?>
+          <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>>
+          <?php if ($text !== '') { ?><p><?php echo wp_kses_post($text); ?></p><?php } ?>
         </header>
         <div class="<?php echo esc_attr($gridClass); ?>">
           <?php foreach ($plans as $plan) { ?>
@@ -3696,24 +3718,24 @@ function ks_render_logo_strip(array $attrs): string
     ?>
     <section class="<?php echo esc_attr($sectionClass); ?>"<?php echo ks_section_id_attr($a); ?> aria-labelledby="<?php echo esc_attr($hid); ?>">
       <div class="wrap">
-        <header class="<?php echo $headClass; ?>">
-          <?php if ($eyebrow !== '') { ?><p class="eyebrow"><?php echo $eyebrow; ?></p><?php } ?>
-          <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $title; ?></<?php echo $hTag; ?>>
-          <?php if ($text !== '') { ?><p><?php echo $text; ?></p><?php } ?>
+        <header class="<?php echo esc_attr($headClass); ?>">
+          <?php if ($eyebrow !== '') { ?><p class="eyebrow"><?php echo esc_html($eyebrow); ?></p><?php } ?>
+          <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>>
+          <?php if ($text !== '') { ?><p><?php echo wp_kses_post($text); ?></p><?php } ?>
         </header>
         <div class="logo-strip__grid ks-cols--<?php echo esc_attr($cols); ?> ks-logos--<?php echo esc_attr($chip); ?>">
           <?php foreach ($logos as $logo) {
               $tag = $logo['url'] !== '' ? 'a' : 'div';
-              $href = $logo['url'] !== '' ? ' href="'.esc_url($logo['url']).'"' : '';
+              $href = $logo['url'];
               $chipClass = 'logo-chip'.($grayscale && $logo['image'] !== '' ? ' is-muted' : '');
               ?>
-            <<?php echo $tag; ?> class="<?php echo esc_attr($chipClass); ?>"<?php echo $href; ?><?php echo $tag === 'a' ? ' rel="noopener noreferrer"' : ''; ?>>
+            <<?php echo tag_escape($tag); ?> class="<?php echo esc_attr($chipClass); ?>"<?php if ($tag === 'a') { ?> href="<?php echo esc_url($href); ?>"<?php } ?><?php echo $tag === 'a' ? ' rel="noopener noreferrer"' : ''; ?>>
               <?php if ($logo['image'] !== '') { ?>
                 <img src="<?php echo esc_url($logo['image']); ?>" alt="<?php echo esc_attr($logo['alt']); ?>" width="200" height="48" loading="lazy" decoding="async">
               <?php } else { ?>
                 <span class="logo-chip__word"><?php echo esc_html($logo['label']); ?></span>
               <?php } ?>
-            </<?php echo $tag; ?>>
+            </<?php echo tag_escape($tag); ?>>
           <?php } ?>
         </div>
       </div>
@@ -3942,28 +3964,28 @@ function ks_render_newsletter(array $attrs): string
     <section class="<?php echo esc_attr($sectionClass); ?>"<?php echo ks_section_id_attr($a); ?>>
       <div class="wrap">
         <div class="<?php echo esc_attr($newsClass); ?>">
-          <span class="ks-newsletter__mark" aria-hidden="true"><?php echo $houseSvg; ?></span>
+          <span class="ks-newsletter__mark" aria-hidden="true"><?php echo ks_kses_svg($houseSvg); ?></span>
           <div class="ks-newsletter__inner">
             <div class="<?php echo esc_attr($copyClass); ?>">
               <?php if ($eyebrow !== '' || $cadence !== '') { ?>
                 <div class="ks-newsletter__masthead">
                   <?php if ($eyebrow !== '') { ?>
                     <p class="eyebrow ks-newsletter__eyebrow">
-                      <span class="ks-newsletter__badge" aria-hidden="true"><?php echo $mailSvg; ?></span>
-                      <?php echo $eyebrow; ?>
+                      <span class="ks-newsletter__badge" aria-hidden="true"><?php echo ks_kses_svg($mailSvg); ?></span>
+                      <?php echo esc_html($eyebrow); ?>
                     </p>
                   <?php } ?>
                   <?php if ($cadence !== '') { ?>
-                    <p class="ks-newsletter__cadence"><?php echo $cadence; ?></p>
+                    <p class="ks-newsletter__cadence"><?php echo esc_html($cadence); ?></p>
                   <?php } ?>
                 </div>
               <?php } ?>
-              <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $title; ?></<?php echo $hTag; ?>>
-              <?php if ($text !== '') { ?><p class="ks-newsletter__lede"><?php echo $text; ?></p><?php } ?>
+              <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>>
+              <?php if ($text !== '') { ?><p class="ks-newsletter__lede"><?php echo wp_kses_post($text); ?></p><?php } ?>
               <?php if ($showHighlights && $highlights !== []) { ?>
                 <div class="ks-newsletter__highlights">
                   <?php if ($highlightsLabel !== '') { ?>
-                    <p class="ks-newsletter__highlights-label"><?php echo $highlightsLabel; ?></p>
+                    <p class="ks-newsletter__highlights-label"><?php echo esc_html($highlightsLabel); ?></p>
                   <?php } ?>
                   <ul class="ks-newsletter__chips">
                     <?php foreach ($highlights as $chip) { ?>
@@ -3975,38 +3997,38 @@ function ks_render_newsletter(array $attrs): string
             </div>
             <div class="ks-newsletter__panel">
               <form class="ks-newsletter__form" id="<?php echo esc_attr($formId); ?>" aria-labelledby="<?php echo esc_attr($hid); ?>">
-                <?php if ($formEyebrow !== '') { ?><p class="ks-newsletter__form-kicker"><?php echo $formEyebrow; ?></p><?php } ?>
-                <?php if ($formTitle !== '') { ?><p class="ks-newsletter__form-title"><?php echo $formTitle; ?></p><?php } ?>
+                <?php if ($formEyebrow !== '') { ?><p class="ks-newsletter__form-kicker"><?php echo esc_html($formEyebrow); ?></p><?php } ?>
+                <?php if ($formTitle !== '') { ?><p class="ks-newsletter__form-title"><?php echo wp_kses_post($formTitle); ?></p><?php } ?>
                 <div class="ks-newsletter__row">
                   <div class="field">
-                    <label for="<?php echo esc_attr($fid); ?>"><?php echo $emailLabel; ?></label>
-                    <input type="email" id="<?php echo esc_attr($fid); ?>" name="email" autocomplete="email" required placeholder="<?php echo $placeholder; ?>">
+                    <label for="<?php echo esc_attr($fid); ?>"><?php echo esc_html($emailLabel); ?></label>
+                    <input type="email" id="<?php echo esc_attr($fid); ?>" name="email" autocomplete="email" required placeholder="<?php echo esc_attr($placeholder); ?>">
                   </div>
-                  <button type="submit" class="btn btn-primary"><?php echo $buttonLabel; ?></button>
+                  <button type="submit" class="btn btn-primary"><?php echo esc_html($buttonLabel); ?></button>
                 </div>
                 <?php if ($showBenefits && $benefits !== []) { ?>
                   <ul class="ks-newsletter__benefits">
                     <?php foreach ($benefits as $benefit) { ?>
-                      <li><span aria-hidden="true"><?php echo $checkSvg; ?></span><?php echo esc_html($benefit); ?></li>
+                      <li><span aria-hidden="true"><?php echo ks_kses_svg($checkSvg); ?></span><?php echo esc_html($benefit); ?></li>
                     <?php } ?>
                   </ul>
                 <?php } ?>
-                <p class="ks-newsletter__note" id="<?php echo esc_attr($nid); ?>" role="status" aria-live="polite"><?php echo $showDisclaimer ? $note : ''; ?></p>
+                <p class="ks-newsletter__note" id="<?php echo esc_attr($nid); ?>" role="status" aria-live="polite"><?php echo $showDisclaimer ? esc_html($note) : ''; ?></p>
               </form>
             </div>
             <?php if ($teasers !== []) { ?>
               <div class="ks-newsletter__digest">
                 <?php if ($teasersLabel !== '') { ?>
-                  <p class="ks-newsletter__digest-label"><?php echo $teasersLabel; ?></p>
+                  <p class="ks-newsletter__digest-label"><?php echo esc_html($teasersLabel); ?></p>
                 <?php } ?>
                 <ul class="ks-newsletter__teasers">
                   <?php foreach ($teasers as $teaser) {
                       $tag = $teaser['url'] !== '' ? 'a' : 'div';
-                      $href = $tag === 'a' ? ' href="'.esc_url($teaser['url']).'"' : '';
+                      $href = $teaser['url'];
                       $initial = strtoupper(substr(wp_strip_all_tags($teaser['title']), 0, 1));
                       ?>
                     <li>
-                      <<?php echo $tag; ?> class="ks-newsletter__teaser"<?php echo $href; ?>>
+                      <<?php echo tag_escape($tag); ?> class="ks-newsletter__teaser"<?php if ($tag === 'a') { ?> href="<?php echo esc_url($href); ?>"<?php } ?>>
                         <span class="ks-newsletter__thumb" aria-hidden="true">
                           <?php if ($teaser['image'] !== '') { ?>
                             <img src="<?php echo esc_url($teaser['image']); ?>" alt="" width="72" height="72" loading="lazy" decoding="async">
@@ -4021,7 +4043,7 @@ function ks_render_newsletter(array $attrs): string
                         <?php if ($teaser['price'] !== '') { ?>
                           <span class="ks-newsletter__teaser-price"><?php echo esc_html($teaser['price']); ?></span>
                         <?php } ?>
-                      </<?php echo $tag; ?>>
+                      </<?php echo tag_escape($tag); ?>>
                     </li>
                   <?php } ?>
                 </ul>
@@ -4088,13 +4110,13 @@ function ks_render_team_intro(array $attrs): string
       <div class="wrap">
         <div class="ks-team-intro__grid">
           <div class="ks-team-intro__copy">
-            <?php if ($eyebrow !== '') { ?><p class="eyebrow"><?php echo $eyebrow; ?></p><?php } ?>
-            <<?php echo $hTag; ?> id="<?php echo esc_attr($hid); ?>"><?php echo $title; ?></<?php echo $hTag; ?>>
-            <?php if ($text !== '') { ?><p class="lede"><?php echo $text; ?></p><?php } ?>
+            <?php if ($eyebrow !== '') { ?><p class="eyebrow"><?php echo esc_html($eyebrow); ?></p><?php } ?>
+            <<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>>
+            <?php if ($text !== '') { ?><p class="lede"><?php echo wp_kses_post($text); ?></p><?php } ?>
             <?php if ($primary !== '' || $secondary !== '') { ?>
               <p class="ks-team-intro__cta">
-                <?php if ($primary !== '') { ?><a class="btn btn-primary" href="<?php echo $primaryUrl; ?>"><?php echo esc_html($primary); ?></a><?php } ?>
-                <?php if ($secondary !== '') { ?><a class="btn btn-ghost" href="<?php echo $secondaryUrl; ?>"><?php echo esc_html($secondary); ?></a><?php } ?>
+                <?php if ($primary !== '') { ?><a class="btn btn-primary" href="<?php echo esc_url($primaryUrl); ?>"><?php echo esc_html($primary); ?></a><?php } ?>
+                <?php if ($secondary !== '') { ?><a class="btn btn-ghost" href="<?php echo esc_url($secondaryUrl); ?>"><?php echo esc_html($secondary); ?></a><?php } ?>
               </p>
             <?php } ?>
           </div>
@@ -4241,7 +4263,7 @@ function ks_booking_form_html(): string
     ob_start();
     ?>
     <div class="booking-form-wrap">
-      <form id="showingForm" class="form-grid" data-rest="<?php echo $restUrl; ?>" data-nonce="<?php echo $nonce; ?>">
+      <form id="showingForm" class="form-grid" data-rest="<?php echo esc_url($restUrl); ?>" data-nonce="<?php echo esc_attr($nonce); ?>">
         <div class="field">
           <label for="sfListing"><?php esc_html_e('Property', 'acreline'); ?></label>
           <select id="sfListing" name="listing_id" required>
@@ -4278,7 +4300,7 @@ function ks_booking_form_html(): string
           <label for="sfNotes"><?php esc_html_e('Notes', 'acreline'); ?></label>
           <textarea id="sfNotes" name="notes" rows="3" placeholder="<?php esc_attr_e('Pets, gate code, first-time buyer…', 'acreline'); ?>"></textarea>
         </div>
-        <?php echo \App\ks_booking_extra_fields_html('sf'); ?>
+        <?php echo ks_booking_extra_fields_html('sf'); ?>
         <div class="field field-span">
           <div id="showingSlots" class="slot-grid" role="group" aria-label="<?php esc_attr_e('Choose a time slot', 'acreline'); ?>">
             <button type="button" class="slot" data-time="9:00 AM">9:00 AM</button>
@@ -4307,7 +4329,7 @@ function ks_booking_photo_html(): string
     ob_start();
     ?>
     <div class="booking-photo" aria-hidden="true">
-      <img src="<?php echo $themeUri; ?>/public/images/booking-showing.jpg" width="800" height="1000" alt="" loading="lazy" decoding="async">
+      <img src="<?php echo esc_url($themeUri); ?>/public/images/booking-showing.jpg" width="800" height="1000" alt="" loading="lazy" decoding="async">
     </div>
     <?php
     return (string) ob_get_clean();
@@ -4349,29 +4371,29 @@ function ks_guide_tools_html(array $a = []): string
     <div class="<?php echo esc_attr($gridClass); ?>">
       <?php if ($showLoan) { ?>
       <div class="<?php echo esc_attr($panelClass); ?>">
-        <h3><?php echo $loanTitle; ?></h3>
-        <p class="lede"><?php echo $loanLede; ?></p>
+        <h3><?php echo esc_html($loanTitle); ?></h3>
+        <p class="lede"><?php echo esc_html($loanLede); ?></p>
         <form id="loanForm" class="form-grid two">
           <div class="field"><label for="lPrice"><?php esc_html_e('Property price', 'acreline'); ?></label><input type="number" id="lPrice" name="price" min="50000" step="5000" value="400000" required></div>
           <div class="field"><label for="lDown"><?php esc_html_e('Down payment %', 'acreline'); ?></label><select id="lDown"><option value="10">10%</option><option value="20" selected>20%</option><option value="30">30%</option></select></div>
           <div class="field"><label for="lRate"><?php esc_html_e('Interest rate %', 'acreline'); ?></label><input type="number" id="lRate" min="1" max="20" step="0.25" value="7.25" required></div>
           <div class="field"><label for="lTerm"><?php esc_html_e('Loan term', 'acreline'); ?></label><select id="lTerm"><option value="15">15 years</option><option value="20">20 years</option><option value="25" selected>25 years</option><option value="30">30 years</option></select></div>
-          <div class="field field-span"><button type="submit" class="btn btn-primary btn-block"><?php echo $loanBtn; ?></button></div>
+          <div class="field field-span"><button type="submit" class="btn btn-primary btn-block"><?php echo esc_html($loanBtn); ?></button></div>
         </form>
         <div id="loanResult" role="status" aria-live="polite"></div>
       </div>
       <?php } ?>
       <?php if ($showPrequal) { ?>
       <div class="<?php echo esc_attr($panelClass); ?>">
-        <h3><?php echo $prequalTitle; ?></h3>
-        <p class="lede"><?php echo $prequalLede; ?></p>
+        <h3><?php echo esc_html($prequalTitle); ?></h3>
+        <p class="lede"><?php echo esc_html($prequalLede); ?></p>
         <form id="prequalForm" class="form-grid two">
           <div class="field"><label for="pqIncome"><?php esc_html_e('Annual household income', 'acreline'); ?></label><input type="number" id="pqIncome" min="20000" step="1000" value="95000" required></div>
           <div class="field"><label for="pqDebt"><?php esc_html_e('Monthly debt payments', 'acreline'); ?></label><input type="number" id="pqDebt" min="0" step="50" value="500"></div>
           <div class="field"><label for="pqCredit"><?php esc_html_e('Credit score range', 'acreline'); ?></label>
             <select id="pqCredit"><option value="620-649">620–649</option><option value="650-699">650–699</option><option value="700-749" selected>700–749</option><option value="750+">750+</option></select></div>
           <div class="field"><label for="pqDown"><?php esc_html_e('Cash available for down', 'acreline'); ?></label><input type="number" id="pqDown" min="0" step="1000" value="80000"></div>
-          <div class="field field-span"><button type="submit" class="btn btn-primary btn-block"><?php echo $prequalBtn; ?></button></div>
+          <div class="field field-span"><button type="submit" class="btn btn-primary btn-block"><?php echo esc_html($prequalBtn); ?></button></div>
         </form>
         <div id="prequalResult" role="status" aria-live="polite"></div>
       </div>
@@ -4422,11 +4444,51 @@ function ks_how_we_work_steps_html(array $attrs = []): string
     return (string) ob_get_clean();
 }
 
+/**
+ * RealEstateAgent JSON-LD for the home hero, built from Customize → Identity.
+ *
+ * Before 1.6.0 this printed fixed concept values (555 phone, 100 Concept Way, a
+ * "fictional brokerage" description) on every site, including buyers' live sites.
+ * The concept wording now prints only while the demo chrome is on.
+ *
+ * @param  array<string, mixed>  $identity
+ */
 function ks_home_ldjson(array $identity): string
 {
-    $brand = esc_js($identity['brand'] ?? 'Acreline');
-    $url = esc_url(home_url('/'));
-    $email = esc_js($identity['email'] ?? 'hello@acreline-concept.test');
+    $brand = wp_strip_all_tags((string) ($identity['brand'] ?? get_bloginfo('name')));
+    $isDemo = ! empty($identity['showDemoChrome']);
 
-    return '<script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"'.esc_js($brand).' (Concept Demo)","description":"Fictional concept brokerage for design demonstration. Not a live MLS or licensed office.","url":"'.esc_js($url).'","telephone":"+1-555-010-0455","email":"'.esc_js($email).'","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"100 Concept Way","addressLocality":"Sample Borough","addressRegion":"PA","postalCode":"00000","addressCountry":"US"}}</script>';
+    $data = [
+        '@context' => 'https://schema.org',
+        '@type' => 'RealEstateAgent',
+        'name' => $isDemo ? $brand.' (Concept Demo)' : $brand,
+        'url' => home_url('/'),
+    ];
+
+    $description = $isDemo
+        ? 'Fictional concept brokerage for design demonstration. Not a live MLS or licensed office.'
+        : wp_strip_all_tags((string) ($identity['tagline'] ?? ''));
+    if ($description !== '') {
+        $data['description'] = $description;
+    }
+
+    $phone = wp_strip_all_tags((string) ($identity['phone'] ?? ''));
+    if ($phone !== '') {
+        $data['telephone'] = $phone;
+    }
+
+    $email = sanitize_email((string) ($identity['email'] ?? ''));
+    if ($email !== '') {
+        $data['email'] = $email;
+    }
+
+    // Identity stores the address as free text, which schema.org accepts for `address`.
+    $address = trim(preg_replace('/\s*\n\s*/', ', ', wp_strip_all_tags((string) ($identity['address'] ?? ''))) ?? '');
+    if ($address !== '') {
+        $data['address'] = $address;
+    }
+
+    $json = wp_json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);
+
+    return is_string($json) ? '<script type="application/ld+json">'.$json.'</script>' : '';
 }

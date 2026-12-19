@@ -9,6 +9,32 @@
 
 namespace App;
 
+/**
+ * Theme Desk tickets are an Acreline Pro feature (app/pro__premium_only/support-tickets.php).
+ */
+function ks_tickets_enabled(): bool
+{
+    return function_exists(__NAMESPACE__.'\\ks_render_support_ticket');
+}
+
+/**
+ * What the ticket tab shows in the free version: where to get help instead.
+ */
+function ks_render_tickets_pro_note(): void
+{
+    echo '<section class="cobble-card">';
+    echo '<h2>'.esc_html__('Support tickets', 'acreline').'</h2>';
+    echo '<p>'.esc_html__('Tickets from this screen and email support come with Acreline Pro. The free version includes the setup guides under Support.', 'acreline').'</p>';
+    printf(
+        '<p><a class="button" href="%1$s">%2$s</a> <a class="button" href="%3$s">%4$s</a></p>',
+        esc_url(ks_support_topic_url()),
+        esc_html__('Open the guides', 'acreline'),
+        esc_url(acreline_upgrade_url()),
+        esc_html__('About Acreline Pro', 'acreline')
+    );
+    echo '</section>';
+}
+
 function ks_support_email(): string
 {
     $email = sanitize_email((string) apply_filters('acreline/support_email', 'matt@matthummel.com'));
@@ -121,12 +147,20 @@ function ks_support_overview_html(): string
     <ul class="cobble-docs-list">
       <li>
         <?php
-        printf(
-            /* translators: 1: link to the ticket form, 2: support email as a link. */
-            esc_html__('%1$s, or email %2$s. Updates and email support come with an active licence.', 'acreline'),
-            '<a href="'.esc_url(ks_settings_url('ticket')).'">'.esc_html__('Create a ticket', 'acreline').'</a>',
-            '<a href="'.esc_url($mailto).'">'.esc_html($email).'</a>'
-        );
+        if (ks_tickets_enabled()) {
+            printf(
+                /* translators: 1: link to the ticket form, 2: support email as a link. */
+                esc_html__('%1$s, or email %2$s. Updates and email support come with an active licence.', 'acreline'),
+                '<a href="'.esc_url(ks_settings_url('ticket')).'">'.esc_html__('Create a ticket', 'acreline').'</a>',
+                '<a href="'.esc_url($mailto).'">'.esc_html($email).'</a>'
+            );
+        } else {
+            printf(
+                /* translators: %s: link to the Acreline Pro page. */
+                esc_html__('Start with the guides on this page. Tickets and email support come with %s.', 'acreline'),
+                '<a href="'.esc_url(acreline_upgrade_url()).'">'.esc_html__('Acreline Pro', 'acreline').'</a>'
+            );
+        }
     ?>
       </li>
       <li><?php esc_html_e('Purchase questions, licences, and refunds go through the store where you bought the theme.', 'acreline'); ?></li>
@@ -189,8 +223,10 @@ function ks_support_overview_html(): string
     </p>
     <p class="description"><?php esc_html_e('Click in the box and copy it.', 'acreline'); ?></p>
     <p class="cobble-actions">
-      <a class="button button-primary" href="<?php echo esc_url(ks_settings_url('ticket')); ?>"><?php esc_html_e('Create a ticket', 'acreline'); ?></a>
-      <a class="button" href="<?php echo esc_url($mailto); ?>"><?php esc_html_e('Email support', 'acreline'); ?></a>
+      <?php if (ks_tickets_enabled()) { ?>
+        <a class="button button-primary" href="<?php echo esc_url(ks_settings_url('ticket')); ?>"><?php esc_html_e('Create a ticket', 'acreline'); ?></a>
+        <a class="button" href="<?php echo esc_url($mailto); ?>"><?php esc_html_e('Email support', 'acreline'); ?></a>
+      <?php } ?>
       <a class="button" href="<?php echo esc_url(ks_docs_web_url()); ?>"><?php esc_html_e('Open the guides on GitHub', 'acreline'); ?></a>
     </p>
     <?php
@@ -273,12 +309,14 @@ function ks_render_support_topics(string $topic, bool $fetch = true, string $tab
         ($tab === 'support' && $topic === '') ? ' aria-current="page"' : '',
         esc_html__('Overview', 'acreline')
     );
-    printf(
-        '<li><a class="cobble-nav-support" href="%1$s"%2$s><span class="cobble-nav-label">%3$s</span></a></li>',
-        esc_url(ks_settings_url('ticket')),
-        $tab === 'ticket' ? ' aria-current="page"' : '',
-        esc_html__('Create a ticket', 'acreline')
-    );
+    if (ks_tickets_enabled()) {
+        printf(
+            '<li><a class="cobble-nav-support" href="%1$s"%2$s><span class="cobble-nav-label">%3$s</span></a></li>',
+            esc_url(ks_settings_url('ticket')),
+            $tab === 'ticket' ? ' aria-current="page"' : '',
+            esc_html__('Create a ticket', 'acreline')
+        );
+    }
     echo '</ul>';
     if ($topics === []) {
         if ($fetch && ks_docs_enabled()) {

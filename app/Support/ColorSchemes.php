@@ -8,52 +8,25 @@ namespace App\Support;
 class ColorSchemes
 {
     /**
+     * Free styles: Forest, Navy, Charcoal. Acreline Pro adds five more through the
+     * acreline/color_schemes filter (app/pro__premium_only/pro.php).
+     *
      * @return array<string, array{label: string, accent: string, paper: string, ink: string}>
      */
     public static function all(): array
     {
-        return [
+        $free = [
             'forest' => [
                 'label' => __('Forest', 'acreline'),
                 'accent' => '#1f6b4a',
                 'paper' => '#f5f4f1',
                 'ink' => '#141210',
             ],
-            'clay' => [
-                'label' => __('Clay', 'acreline'),
-                'accent' => '#9a4324',
-                'paper' => '#f6f1ea',
-                'ink' => '#1c1612',
-            ],
             'navy' => [
                 'label' => __('Navy', 'acreline'),
                 'accent' => '#1e3a5f',
                 'paper' => '#f3f2ee',
                 'ink' => '#12151a',
-            ],
-            'burgundy' => [
-                'label' => __('Burgundy', 'acreline'),
-                'accent' => '#722f37',
-                'paper' => '#f6f1ee',
-                'ink' => '#1a1214',
-            ],
-            'harvest' => [
-                'label' => __('Harvest', 'acreline'),
-                'accent' => '#7a5b14',
-                'paper' => '#f7f3e8',
-                'ink' => '#1a160c',
-            ],
-            'lake' => [
-                'label' => __('Lake', 'acreline'),
-                'accent' => '#0e5f5c',
-                'paper' => '#f0f4f3',
-                'ink' => '#101716',
-            ],
-            'orchard' => [
-                'label' => __('Orchard', 'acreline'),
-                'accent' => '#5c3d6e',
-                'paper' => '#f5f1f4',
-                'ink' => '#161218',
             ],
             'charcoal' => [
                 'label' => __('Charcoal', 'acreline'),
@@ -62,6 +35,10 @@ class ColorSchemes
                 'ink' => '#141210',
             ],
         ];
+
+        $schemes = apply_filters('acreline/color_schemes', $free);
+
+        return is_array($schemes) && isset($schemes['forest']) ? $schemes : $free;
     }
 
     public static function defaultKey(): string

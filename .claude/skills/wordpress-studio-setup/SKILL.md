@@ -5,9 +5,9 @@ description: Bootstrap a local WordPress site for Acreline theme edits. Mac uses
 
 # wordpress-studio-setup (Acreline)
 
-Use this skill when Matt asks to set up a **local WordPress site** for this theme (`acreline`), sync Cursor with Studio, or spin up a `.local` site.
+Use this skill when Matt asks to set up a **local WordPress site** for this theme (`acreline`), connect Claude Code to Studio, or spin up a `.local` site.
 
-Tracker: Notion **Dev To-Do — Future WordPress Projects** (project slug `acreline`). Human SOP: *SOP — Local WordPress with Studio & Cursor*.
+Tracker: Notion **Dev To-Do — Future WordPress Projects** (project slug `acreline`). Human SOP: *SOP — Local WordPress with Studio*.
 
 This repo is the **Sage 11 theme only**. WordPress core lives outside git.
 
@@ -57,9 +57,9 @@ cd /path/to/wp-acreline && composer install && npm install && npm run build
 
 Prefer a **symlink** from `~/Studio/acreline/wp-content/themes/acreline` to the git clone so local edits stay in git.
 
-Cursor workspace for a running site: WordPress root `~/Studio/acreline` **or** the theme clone if that is where git lives.
+Run Claude Code from the theme clone (where git lives).
 
-MCP (`.cursor/mcp.json` in this repo):
+MCP (`.mcp.json` in this repo, loaded by Claude Code):
 
 ```json
 {
@@ -72,7 +72,7 @@ MCP (`.cursor/mcp.json` in this repo):
 }
 ```
 
-If MCP is red, launch Cursor from Terminal after Homebrew: `eval "$(/opt/homebrew/bin/brew shellenv)"` then `cursor .`
+If the Studio MCP server fails to start, make sure `studio` is on your PATH (after Homebrew: `eval "$(/opt/homebrew/bin/brew shellenv)"`), then restart Claude Code.
 
 Done when `studio site status` shows a URL that loads, **acreline** is the active theme, and you have not deleted any sites.
 

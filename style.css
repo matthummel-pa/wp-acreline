@@ -1,8 +1,8 @@
 /*
 Theme Name:         Acreline
 Theme URI:          https://acreline.matthummel.com/
-Description:        WordPress theme for real estate agents — searchable listings, showing requests, and Gutenberg marketing pages. Customizer identity and eight color styles. Blade + Tailwind + Vite (Sage 11).
-Version:            1.5.14
+Description:        WordPress theme for real estate agents — searchable listings, showing requests, and Gutenberg marketing pages. Customizer identity and three color styles (eight in Acreline Pro). Blade + Tailwind + Vite (Sage 11).
+Version:            1.6.0
 Author:             Matt Hummel
 Author URI:         https://matthummel.com/
 Text Domain:        acreline
@@ -11,6 +11,11 @@ License:            GNU General Public License v2 or later
 License URI:        https://www.gnu.org/licenses/gpl-2.0.html
 Requires PHP:       8.3
 Requires at least:  6.6
-Tested up to:       7.0.1
+Tested up to:       7.2
 Tags:               blog, custom-colors, custom-logo, custom-menu, featured-images, footer-widgets, theme-options, threaded-comments, translation-ready, sticky-post
+
+Freemius builds the free version from this zip. It drops every file and folder listed
+below, and every file whose name ends in __premium_only (docs/FREEMIUS.md). A folder
+name ending in __premium_only is not enough on its own, so the Pro folder is listed here.
+@fs_premium_only /app/pro__premium_only/
 */

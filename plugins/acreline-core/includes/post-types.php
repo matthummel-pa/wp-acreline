@@ -2,7 +2,7 @@
 
 defined('ABSPATH') || exit;
 
-function keystone_core_register_post_types(): void
+function acreline_core_register_post_types(): void
 {
     register_post_type('listing', [
         'labels' => [
@@ -36,7 +36,10 @@ function keystone_core_register_post_types(): void
         'public' => false,
         'show_ui' => true,
         'show_in_menu' => true,
-        'show_in_rest' => true,
+        // Bookings hold a visitor's name, the listing and the showing time. They are edited in
+        // classic metaboxes, so nothing needs them in the REST API, and leaving show_in_rest on let
+        // anyone list published bookings at /wp-json/wp/v2/booking.
+        'show_in_rest' => false,
         'has_archive' => false,
         'rewrite' => false,
         'menu_icon' => 'dashicons-calendar-alt',
@@ -66,7 +69,7 @@ function keystone_core_register_post_types(): void
     ]);
 }
 
-add_action('init', 'keystone_core_register_post_types');
+add_action('init', 'acreline_core_register_post_types');
 
 add_filter('request', static function (array $vars): array {
     foreach (['listing', 'agent'] as $var) {

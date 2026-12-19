@@ -32,7 +32,7 @@ function ks_wizard_is_complete(): bool
 
 function ks_wizard_current_step(): string
 {
-    $requested = isset($_GET['step']) ? sanitize_key((string) $_GET['step']) : '';
+    $requested = isset($_GET['step']) ? sanitize_key(wp_unslash($_GET['step'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only step navigation, checked against a fixed list.
     if (in_array($requested, ks_wizard_steps(), true)) {
         return $requested;
     }
@@ -198,7 +198,8 @@ function ks_handle_setup_wizard(): void
             if (! isset($_POST[$key])) {
                 continue;
             }
-            $raw = wp_unslash((string) $_POST[$key]);
+            // Sanitized on the next line by the callback mapped to this key above.
+            $raw = (string) wp_unslash($_POST[$key]); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
             set_theme_mod($key, $sanitize($raw));
         }
         if (isset($_POST['ks_brand_name'])) {
@@ -230,14 +231,15 @@ function ks_handle_setup_wizard(): void
         $modRaw = [];
         foreach ($wizardKeys as $key) {
             if (isset($_POST[$key])) {
-                $modRaw[$key] = $_POST[$key];
+                // Compliance::saveFromPost() unslashes and sanitizes each key by type (URL, textarea, text).
+                $modRaw[$key] = $_POST[$key]; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash
             }
         }
         Compliance::saveFromPost($modRaw, $wizardKeys);
     }
 
     if ($step === 'colors') {
-        $schemeKey = ColorSchemes::sanitizeKey($_POST['ks_color_scheme'] ?? ColorSchemes::defaultKey());
+        $schemeKey = ColorSchemes::sanitizeKey(sanitize_key((string) wp_unslash($_POST['ks_color_scheme'] ?? ColorSchemes::defaultKey())));
         $scheme = ColorSchemes::all()[$schemeKey];
         set_theme_mod('ks_color_scheme', $schemeKey);
         set_theme_mod('ks_accent', $scheme['accent']);
@@ -425,14 +427,14 @@ function ks_wizard_step_compliance(): void
     echo esc_html__('Require consent checkbox on showing and contact forms', 'acreline').'</label></p>';
     echo '<p><label><input type="checkbox" name="ks_show_license_footer" value="1" '.checked(Compliance::flag('ks_show_license_footer'), true, false).'> ';
     echo esc_html__('Show brokerage ID in the footer when fields are filled', 'acreline').'</label></p>';
-    echo '<p class="ks-wizard__note">'.esc_html__('MLS/IDX disclaimer, custom Fair Housing copy, and SMS language live under Customize → Compliance or Appearance → Acreline Settings → Compliance. REALTOR® is a trademark — use it only if you are a member.', 'acreline').'</p>';
+    echo '<p class="ks-wizard__note">'.esc_html__('MLS/IDX disclaimer, custom Fair Housing copy, and SMS language live under Customize → Compliance or Appearance → Theme Settings → Compliance. REALTOR® is a trademark — use it only if you are a member.', 'acreline').'</p>';
 }
 
 function ks_wizard_step_colors(): void
 {
     $current = ColorSchemes::currentKey();
-    $demoOn = \App\ks_hero_value_on(get_theme_mod('ks_show_demo_chrome', true));
-    $creditOn = (bool) get_theme_mod('ks_show_credit', true);
+    $demoOn = \App\ks_hero_value_on(get_theme_mod('ks_show_demo_chrome', acreline_is_concept_demo()));
+    $creditOn = (bool) get_theme_mod('ks_show_credit', acreline_is_concept_demo());
 
     echo '<h2>'.esc_html__('Color style', 'acreline').'</h2>';
     echo '<p>'.esc_html__('Pick a named style. Accent, paper, and ink update together. Fine-tune later in Customize → Colors.', 'acreline').'</p>';

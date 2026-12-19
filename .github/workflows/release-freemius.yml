@@ -1,6 +1,7 @@
-# Tag push: build acreline.zip, attach it to the GitHub Release, and upload it to Freemius as a
-# pending version. Freemius does not show it to customers until the release mode is Released
-# (or Beta) in Developer Dashboard → Deployment.
+# Tag push: build acreline.zip (Pro) and acreline-free.zip, attach both to the GitHub Release,
+# and upload the Pro zip to Freemius as a pending version. Freemius generates its own free
+# version from that upload by stripping every __premium_only path. Nobody sees the release
+# until its mode is Released (or Beta) in Developer Dashboard → Deployment.
 #
 # The tag must match Version: in style.css (v1.5.11 for Version 1.5.11).
 #
@@ -64,11 +65,23 @@ jobs:
       - name: Pack WordPress theme zip
         run: bash bin/build-theme-zip.sh
 
-      - name: Zip has the theme, the init, and the Freemius SDK
+      - name: Free zip has the theme and no Pro code
+        run: |
+          free="dist-theme/${THEME_SLUG}-free.zip"
+          listing="$(unzip -Z1 "$free")"
+          grep -qx "${THEME_SLUG}/style.css" <<<"$listing"
+          grep -qx "${THEME_SLUG}/vendor/freemius/wordpress-sdk/start.php" <<<"$listing"
+          if grep -E '__premium_only' <<<"$listing" | grep -v "^${THEME_SLUG}/vendor/"; then
+            echo "::error::the free zip contains Pro (__premium_only) files" >&2
+            exit 1
+          fi
+
+      - name: Pro zip has the theme, the init, the Pro folder, and the Freemius SDK
         run: |
           listing="$(unzip -Z1 "dist-theme/${THEME_SLUG}.zip")"
           grep -qx "${THEME_SLUG}/style.css" <<<"$listing"
           grep -qx "${THEME_SLUG}/functions.php" <<<"$listing"
+          grep -qx "${THEME_SLUG}/app/pro__premium_only/pro.php" <<<"$listing"
           grep -qx "${THEME_SLUG}/vendor/freemius/wordpress-sdk/start.php" <<<"$listing"
           unzip -p "dist-theme/${THEME_SLUG}.zip" "${THEME_SLUG}/functions.php" | grep -q "define('ACRELINE_FREEMIUS_ID'"
           unzip -p "dist-theme/${THEME_SLUG}.zip" "${THEME_SLUG}/functions.php" | grep -q "define('ACRELINE_FREEMIUS_PUBLIC_KEY'"
@@ -77,10 +90,12 @@ jobs:
             echo "::error::functions.php in the zip mentions a Freemius secret" >&2
             exit 1
           fi
-          if unzip -Z1 "dist-theme/${THEME_SLUG}.zip" | grep -Eiq 'demo-bar'; then
-            echo "::error::the theme zip contains the demo purchase bar" >&2
-            exit 1
-          fi
+          for zip in "dist-theme/${THEME_SLUG}.zip" "dist-theme/${THEME_SLUG}-free.zip"; do
+            if unzip -Z1 "$zip" | grep -Eiq 'demo-bar'; then
+              echo "::error::$zip contains the demo purchase bar" >&2
+              exit 1
+            fi
+          done
 
       - name: Pack the demo-only purchase bar
         run: bash bin/pack-demo-bar.sh
@@ -95,6 +110,7 @@ jobs:
         with:
           files: |
             dist-theme/acreline.zip
+            dist-theme/acreline-free.zip
             dist-theme/acreline-demo-bar.zip
           fail_on_unmatched_files: true
           generate_release_notes: true
@@ -132,5 +148,5 @@ jobs:
           {
             echo "### Dry run: nothing was published"
             echo
-            echo "The zip built and contains the theme, the Freemius init, and the SDK. A tag push would attach it to a GitHub Release and upload it to Freemius as pending."
+            echo "The Pro and free zips built and passed their checks. A tag push would attach both to a GitHub Release and upload the Pro zip to Freemius as pending."
           } >> "$GITHUB_STEP_SUMMARY"

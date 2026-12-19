@@ -1,0 +1,7 @@
+/*
+ * Source for public/build/assets/theme.json only; never enqueued.
+ * `theme(static)` keeps every Tailwind font size and family in the editor presets,
+ * so content that already uses them keeps its classes. app.css drops `static` and
+ * ships only the theme variables the front end uses (about 4 KB gzip less).
+ */
+@import "tailwindcss" theme(static);

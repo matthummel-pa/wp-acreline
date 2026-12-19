@@ -9,52 +9,31 @@ class Typography
      * on modern brokerage and listing sites for both UI and headlines.
      * Faces are self-hosted from resources/css/fonts.css (bin/build-fonts.mjs).
      *
+     * Free fonts: Inter, DM Sans, Source Sans 3. Acreline Pro adds seven more
+     * through the acreline/fonts filter (app/pro__premium_only/pro.php).
+     *
      * @return array<string, array{label: string, stack: string}>
      */
     public static function fonts(): array
     {
-        return [
+        $free = [
             'inter' => [
                 'label' => 'Inter',
                 'stack' => '"Inter", system-ui, sans-serif',
-            ],
-            'plus-jakarta-sans' => [
-                'label' => 'Plus Jakarta Sans',
-                'stack' => '"Plus Jakarta Sans", system-ui, sans-serif',
             ],
             'dm-sans' => [
                 'label' => 'DM Sans',
                 'stack' => '"DM Sans", system-ui, sans-serif',
             ],
-            'manrope' => [
-                'label' => 'Manrope',
-                'stack' => '"Manrope", system-ui, sans-serif',
-            ],
-            'montserrat' => [
-                'label' => 'Montserrat',
-                'stack' => '"Montserrat", system-ui, sans-serif',
-            ],
-            'poppins' => [
-                'label' => 'Poppins',
-                'stack' => '"Poppins", system-ui, sans-serif',
-            ],
             'source-sans-3' => [
                 'label' => 'Source Sans 3',
                 'stack' => '"Source Sans 3", system-ui, sans-serif',
             ],
-            'nunito-sans' => [
-                'label' => 'Nunito Sans',
-                'stack' => '"Nunito Sans", system-ui, sans-serif',
-            ],
-            'outfit' => [
-                'label' => 'Outfit',
-                'stack' => '"Outfit", system-ui, sans-serif',
-            ],
-            'lato' => [
-                'label' => 'Lato',
-                'stack' => '"Lato", system-ui, sans-serif',
-            ],
         ];
+
+        $fonts = apply_filters('acreline/fonts', $free);
+
+        return is_array($fonts) && isset($fonts['inter']) ? $fonts : $free;
     }
 
     /**

@@ -75,7 +75,7 @@ add_action('customize_register', function (WP_Customize_Manager $wp_customize) {
     ]);
 
     $wp_customize->add_setting('ks_show_demo_chrome', [
-        'default' => true,
+        'default' => acreline_is_concept_demo() ? '1' : '',
         'sanitize_callback' => __NAMESPACE__.'\\sanitize_checkbox',
     ]);
     $wp_customize->add_control('ks_show_demo_chrome', [
@@ -85,7 +85,7 @@ add_action('customize_register', function (WP_Customize_Manager $wp_customize) {
     ]);
 
     $wp_customize->add_setting('ks_show_credit', [
-        'default' => true,
+        'default' => acreline_is_concept_demo() ? '1' : '',
         'sanitize_callback' => __NAMESPACE__.'\\sanitize_checkbox',
     ]);
     $wp_customize->add_control('ks_show_credit', [
@@ -103,7 +103,9 @@ add_action('customize_register', function (WP_Customize_Manager $wp_customize) {
 
     $wp_customize->add_section('ks_colors', [
         'title' => __('Colors', 'acreline'),
-        'description' => __('Eight named styles. Pick a style, then tweak accent, paper, or ink. Keep body text dark on a light page.', 'acreline'),
+        'description' => acreline_is_pro()
+            ? __('Eight named styles. Pick a style, then tweak accent, paper, or ink. Keep body text dark on a light page.', 'acreline')
+            : __('Three named styles. Pick a style, then tweak accent, paper, or ink. Keep body text dark on a light page. Acreline Pro adds five more styles and seven more fonts.', 'acreline'),
         'priority' => 35,
     ]);
 
@@ -144,7 +146,7 @@ add_action('customize_register', function (WP_Customize_Manager $wp_customize) {
     ]);
     $wp_customize->add_control('ks_show_style_switcher', [
         'label' => __('Show front-end color style switcher', 'acreline'),
-        'description' => __('The floating “Colors” chip on the public site. On by default for the concept demo. Turn off for a buyer site. Same control as Appearance → Acreline Settings → General.', 'acreline'),
+        'description' => __('The floating “Colors” chip on the public site. On for the concept demo, off on other sites until you turn it on. Same control as Appearance → Theme Settings → General.', 'acreline'),
         'section' => 'ks_colors',
         'type' => 'checkbox',
     ]);
@@ -623,7 +625,8 @@ function ks_register_compliance_customizer(WP_Customize_Manager $wp_customize): 
 }
 
 add_action('wp_head', function () {
-    echo '<style id="keystone-typography">'.Typography::cssVariables().'</style>'."\n";
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- font stacks come from a fixed list and sizes are ints; tags are stripped.
+    echo '<style id="keystone-typography">'.wp_strip_all_tags(Typography::cssVariables()).'</style>'."\n";
 }, 20);
 
 add_action('customize_controls_enqueue_scripts', function () {

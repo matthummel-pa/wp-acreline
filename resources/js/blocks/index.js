@@ -282,7 +282,7 @@ registerBlockType('acreline/home-hero', {
         eyebrow:        { type: 'string',  default: 'Homes, neighborhoods, and local agents' },
         title:          { type: 'string',  default: 'Homes worth <em>walking through.</em>' },
         text:           { type: 'string',  default: '' },
-        imageUrl:       { type: 'string',  default: 'https://images.unsplash.com/photo-1570129477492-45c003edd2be' },
+        imageUrl:       { type: 'string',  default: '' },
         imageId:        { type: 'integer', default: 0 },
         imagePosition:  { type: 'string',  default: 'center' },
         primaryLabel:   { type: 'string',  default: 'Show matches' },
@@ -2421,7 +2421,8 @@ registerBlockType('acreline/custom', {
     description: __('A block created via Tools → Block Generator.', 'acreline'),
     category: 'acreline',
     icon: 'lightbulb',
-    supports: acreSupports,
+    // Free version: saved custom blocks still render and edit, but the block is not offered in the inserter.
+    supports: { ...acreSupports, inserter: Boolean((window.ACRELINE_BLOCKS || {}).isPro) },
     attributes: {
         blockId: { type: 'string', default: '' },
         fields:  { type: 'object', default: {} },

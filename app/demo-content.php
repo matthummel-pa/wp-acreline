@@ -10,15 +10,20 @@ use App\Support\BlockMigration;
 use App\Support\DemoContent;
 use App\Support\DemoPages;
 
+// Only the concept demo seeds itself. A buyer site loads sample content on purpose,
+// from the setup wizard or Tools → Seed Acreline demo, so fiction never appears on a
+// live office site by surprise.
 add_action('init', function () {
-    if (defined('WP_CLI') && WP_CLI) {
+    if ((defined('WP_CLI') && WP_CLI) || ! acreline_is_concept_demo()) {
         return;
     }
     DemoContent::maybeSeed();
 }, 40);
 
 add_action('after_switch_theme', function () {
-    DemoContent::maybeSeed();
+    if (acreline_is_concept_demo()) {
+        DemoContent::maybeSeed();
+    }
     flush_rewrite_rules();
 });
 
@@ -26,12 +31,16 @@ add_action('template_redirect', [DemoPages::class, 'maybeServe'], 1);
 add_filter('template_include', [DemoPages::class, 'templateFile'], 50);
 
 add_action('admin_notices', function () {
-    if (! current_user_can('manage_options') || DemoContent::isComplete()) {
+    if (! current_user_can('manage_options') || DemoContent::isComplete() || get_option(DemoContent::OPTION)) {
+        return;
+    }
+    $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+    if (! $screen || ! in_array($screen->id, ['dashboard', 'themes', 'appearance_page_acreline-settings'], true)) {
         return;
     }
     $url = admin_url('tools.php?page=ks-seed-demo');
     echo '<div class="notice notice-warning is-dismissible"><p>';
-    echo esc_html__('Acreline demo pages and listings are missing, so nav links 404 and the homepage has no inventory.', 'acreline');
+    echo esc_html__('Acreline can load its sample pages, listings, agents, and posts so the menus and homepage have something to show. The samples are fiction; replace or delete them before launch.', 'acreline');
     echo ' <a href="'.esc_url($url).'">'.esc_html__('Load demo content', 'acreline').'</a>';
     echo '</p></div>';
 });
@@ -53,7 +62,7 @@ function render_demo_seed_page(): void
     }
 
     $notice = null;
-    if ('POST' === ($_SERVER['REQUEST_METHOD'] ?? '') && isset($_POST['ks_seed_nonce'])) {
+    if (sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD'] ?? '')) === 'POST' && isset($_POST['ks_seed_nonce'])) {
         check_admin_referer('ks_seed_demo', 'ks_seed_nonce');
         DemoContent::seed();
         update_option(DemoContent::OPTION, '1');
@@ -88,3 +97,14 @@ if (defined('WP_CLI') && WP_CLI) {
         \WP_CLI::success(sprintf('Rebuilt block stacks on %d marketing page(s).', $result['updated']));
     });
 }
+
+// 1.6.0: copy sample photos that older versions hotlinked from Unsplash into the
+// media library, a few per admin page load, then stop for good.
+add_action('admin_init', function () {
+    if (get_option('ks_local_images_v1') || wp_doing_ajax() || ! current_user_can('manage_options')) {
+        return;
+    }
+    if (DemoContent::localizeRemoteImages(3) === 0) {
+        update_option('ks_local_images_v1', '1', false);
+    }
+});

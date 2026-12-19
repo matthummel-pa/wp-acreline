@@ -103,7 +103,7 @@ class Seo
         echo '<meta name="twitter:image" content="'.esc_url($meta['image']).'">'."\n";
 
         if ($meta['jsonld'] !== []) {
-            echo '<script type="application/ld+json">'.wp_json_encode($meta['jsonld'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE).'</script>'."\n";
+            echo '<script type="application/ld+json">'.wp_json_encode($meta['jsonld'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG).'</script>'."\n";
         }
     }
 

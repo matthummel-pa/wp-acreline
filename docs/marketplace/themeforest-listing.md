@@ -73,7 +73,7 @@ WordPress.org-style tags (theme header): `blog, custom-colors, custom-logo, cust
 | Field | Value |
 | --- | --- |
 | **Version** | 1.5.10 |
-| **Software version** | WordPress 6.6, 6.7, 6.8, 7.0 (tested up to 7.0.1) |
+| **Software version** | WordPress 6.6 through 7.2 (tested up to 7.2) |
 | **Compatible browsers** | Chrome, Firefox, Safari, Edge (current two versions) |
 | **Compatible with** | No page builder required. Optional: Yoast, Rank Math, SEOPress, AIOSEO |
 | **Files included** | PHP, CSS, JS (compiled Vite 8 assets + production Composer vendor) |
@@ -186,7 +186,7 @@ WordPress.org-style tags (theme header): `blog, custom-colors, custom-logo, cust
 </ul>
 
 <h3>Credits</h3>
-<p>Fonts from Google Fonts (SIL OFL). Sage / Acorn MIT. Theme code GPLv2 or later. Unsplash demo photos are hotlinks — not bundled in the zip.</p>
+<p>Fonts from Google Fonts (SIL OFL). Sage / Acorn MIT. Theme code GPLv2 or later. Unsplash demo photos are downloaded by the demo importer — not bundled in the zip.</p>
 ```
 
 ---

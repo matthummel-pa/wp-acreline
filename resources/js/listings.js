@@ -11,128 +11,20 @@
   "use strict";
 
   /* ============================= DATA ============================= */
+  // Fallback sample data when the page has no Listing posts. No remote photos:
+  // cards use the gradient until real listings (with uploaded photos) exist.
   var LISTINGS = [
-    {
-      id:1, type:"historic", typeLabel:"Historic Home", status:"active",
-      title:"Ridge Road Brick Farmhouse (c.1890)",
-      address:"1755 Ridge Road, North Ridge, PA 00000",
-      township:"Cumberland", price:525000,
-      beds:4, baths:2, sqft:2400, acres:8.2,
-      image:"https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=900&q=70",
-      grad:"linear-gradient(135deg,#155539,#1f6b4a)",
-      desc:"Original hardwood floors, wraparound porch, restored bank barn. 8+ acres of rolling pasture with hedgerow borders, spring-fed pond, and a farm lane to the rear parcel. Kitchen updated with soapstone counters and farmhouse sink while preserving original character.",
-      lat:28, lng:22
-    },
-    {
-      id:2, type:"land", typeLabel:"Land / Acreage", status:"active",
-      title:"Mill Run Land Parcel — 38 Acres",
-      address:"62 Mill Run Rd, Mill Creek, PA 00000",
-      township:"Straban", price:215000,
-      beds:0, baths:0, sqft:0, acres:38,
-      image:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=70",
-      grad:"linear-gradient(135deg,#059669,#34d399)",
-      desc:"32 tillable acres of Class II Hagerstown silt loam currently leased at $185/acre. 6 acres timber and creek corridor. Road frontage, public water at road. Perc evaluation scheduled — strong future homesite parcel.",
-      lat:52, lng:62
-    },
-    {
-      id:3, type:"farm", typeLabel:"Working Farm", status:"active",
-      title:"Wheatland Farmhouse & Outbuildings — 12.4 Acres",
-      address:"1420 Orchard Farm Rd, North Ridge, PA 00000",
-      township:"Cumberland", price:649000,
-      beds:4, baths:2.5, sqft:2850, acres:12.4,
-      image:"https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?auto=format&fit=crop&w=900&q=70",
-      grad:"linear-gradient(135deg,#1f6b4a,#155539)",
-      desc:"Fully renovated farmhouse with quartz kitchen, two updated baths, new standing-seam roof (2021), and dual-zone HVAC. 40×60 steel pole barn, spring-fed pond, fenced pasture. Solar panels, smart thermostat, EV charger.",
-      lat:20, lng:38
-    },
-    {
-      id:4, type:"home", typeLabel:"Home", status:"active",
-      title:"Ridge Lane Cottage — Walkable to Downtown",
-      address:"980 Ridge Lane, North Ridge, PA 00000",
-      township:"Cumberland", price:349900,
-      beds:3, baths:2, sqft:1680, acres:0.6,
-      image:"https://images.unsplash.com/photo-1628624747186-a941c476b7ef?auto=format&fit=crop&w=900&q=70",
-      grad:"linear-gradient(135deg,#3f3f46,#71717a)",
-      desc:"Move-in ready mid-century cottage 3 blocks from the square. Hardwoods throughout, updated shaker kitchen, screened porch, fenced private backyard. New windows and roof 2020. Public gas, water, sewer.",
-      lat:34, lng:18
-    },
-    {
-      id:5, type:"land", typeLabel:"Land / Acreage", status:"active",
-      title:"Creek Bottom Grazing Land — 45 Acres",
-      address:"215 Creek Bottom Rd, Mill Creek, PA 00000",
-      township:"Straban", price:180000,
-      beds:0, baths:0, sqft:0, acres:45,
-      image:"https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=900&q=70",
-      grad:"linear-gradient(135deg,#047857,#059669)",
-      desc:"4 paddocks of fenced creek-bottom pasture, gravity-fed stock waterer, run-in shed. Perc site identified on high ground — strong future homesite. 38 tillable acres. Road frontage with graveled farm lane.",
-      lat:58, lng:74
-    },
-    {
-      id:6, type:"farm", typeLabel:"Working Farm", status:"pending",
-      title:"Oak Ridge Orchard Farm — 60 Acres",
-      address:"4110 Orchard Lane, Oak Hollow, PA 00000",
-      township:"Franklin", price:875000,
-      beds:4, baths:3, sqft:3200, acres:60,
-      image:"https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=900&q=70",
-      grad:"linear-gradient(135deg,#d97706,#f59e0b)",
-      desc:"60-acre producing apple & peach orchard — 4,200+ trees, 12 varieties, documented yields. Cold storage, grading station, farm stand. Renovated farmhouse. Under contract; reference sale.",
-      lat:70, lng:30
-    },
-    {
-      id:7, type:"historic", typeLabel:"Historic Home", status:"active",
-      title:"The Stone Homestead (c.1852) — 22 Acres",
-      address:"310 Orchard Ridge Rd, Oak Hollow, PA 00000",
-      township:"Franklin", price:795000,
-      beds:5, baths:3, sqft:3600, acres:22,
-      image:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=900&q=70",
-      grad:"linear-gradient(135deg,#0c0c0c,#27272a)",
-      desc:"Coursed limestone homestead, first offering in 40 years. Original summer kitchen, spring house, 3-bay bank barn. Wide-plank floors, walk-in hearth, 2 fireplaces. Modern HVAC overlay. National Register research available.",
-      lat:78, lng:44
-    },
-    {
-      id:8, type:"land", typeLabel:"Land / Acreage", status:"active",
-      title:"Hill View Building Lot — 5.5 Acres",
-      address:"0 Hill View Rd, Oak Hollow, PA 00000",
-      township:"Franklin", price:129000,
-      beds:0, baths:0, sqft:0, acres:5.5,
-      image:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=70",
-      grad:"linear-gradient(135deg,#1f6b4a,#9fd5bb)",
-      desc:"960-ft elevation, long-range ridge views, mature hardwoods. Perc-approved, electric at road, deeded right-of-way. Survey and soil test on file. No HOA. Paved road frontage.",
-      lat:86, lng:56
-    },
-    {
-      id:9, type:"home", typeLabel:"Home", status:"active",
-      title:"Meadow View Ranch — Updated & Move-In Ready",
-      address:"2280 Meadow View Drive, Oak Hollow, PA 00000",
-      township:"Franklin", price:419000,
-      beds:3, baths:2, sqft:1920, acres:1.2,
-      image:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=70",
-      grad:"linear-gradient(135deg,#1f6b4a,#3d9970)",
-      desc:"2023 full renovation: quartz, LVP floors, new roof, new HVAC. Attached 2-car garage with EV charging. Full-width rear deck looks out over open farmland. Smart thermostat, video doorbell, smart locks. Public utilities.",
-      lat:62, lng:48
-    },
-    {
-      id:10, type:"farm", typeLabel:"Working Farm", status:"active",
-      title:"Mill Creek Road Farmette — 6 Acres",
-      address:"771 Mill Creek Road, Mill Creek, PA 00000",
-      township:"Straban", price:387500,
-      beds:3, baths:1.5, sqft:1760, acres:6,
-      image:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=70",
-      grad:"linear-gradient(135deg,#7c3aed,#5b21b6)",
-      desc:"1935 farmhouse updated with modern kitchen, new bath, metal roof. 3-stall horse barn with water & electric. 4 fenced acres currently leased. Equipment bays, chicken coop. Under $400K — rare in this township.",
-      lat:44, lng:68
-    },
-    {
-      id:11, type:"home", typeLabel:"Home", status:"sold",
-      title:"Spring Valley Colonial — In-Town 4BR",
-      address:"445 Spring Valley Road, North Ridge, PA 00000",
-      township:"Cumberland", price:465000,
-      beds:4, baths:2.5, sqft:2280, acres:0.35,
-      image:"https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=900&q=70",
-      grad:"linear-gradient(135deg,#1e3a5f,#3b82f6)",
-      desc:"Sold in 8 days at full price. 2004 colonial in Spring Valley neighborhood. 4BR, 2.5 bath, 2-car garage, finished basement. Shows the strength of the North Ridge residential market.",
-      lat:30, lng:52
-    }
+    {"id": 1, "type": "home", "typeLabel": "Home", "status": "active", "title": "Porch Colonial on a Tree-Lined Street", "address": "214 Linden Avenue, North Ridge, PA 00000", "township": "Cumberland", "price": 489000, "beds": 4, "baths": 2.5, "sqft": 2650, "acres": 0.45, "image": "", "grad": "linear-gradient(135deg,#155539,#1f6b4a)", "desc": "A classic 1920s colonial with a deep wraparound porch, original oak floors, and a kitchen opened up to the family room in 2022. Four bedrooms upstairs, a first-floor office, and a finished lower level with a half bath.", "lat": 28, "lng": 22},
+    {"id": 2, "type": "home", "typeLabel": "Home", "status": "active", "title": "Linden Cottage — First Home, Fenced Yard", "address": "38 Cottage Lane, North Ridge, PA 00000", "township": "Cumberland", "price": 289900, "beds": 3, "baths": 1.5, "sqft": 1450, "acres": 0.2, "image": "", "grad": "linear-gradient(135deg,#3f3f46,#71717a)", "desc": "A tidy Cape Cod cottage with a white picket fence, a new roof (2024), and refinished hardwood floors. Two bedrooms on the main floor and a third under the dormers.", "lat": 34, "lng": 18},
+    {"id": 3, "type": "home", "typeLabel": "Home", "status": "active", "title": "Maple Street Craftsman Bungalow", "address": "907 Maple Street, Oak Hollow, PA 00000", "township": "Franklin", "price": 334500, "beds": 3, "baths": 2, "sqft": 1680, "acres": 0.25, "image": "", "grad": "linear-gradient(135deg,#d97706,#f59e0b)", "desc": "A 1926 bungalow with its front porch, built-in bookcases, and original trim intact. The main-floor bedroom suite was added in 2019 with a tiled walk-in shower.", "lat": 70, "lng": 30},
+    {"id": 4, "type": "home", "typeLabel": "Home", "status": "active", "title": "Mill Creek End-Unit Townhome", "address": "12 Brookside Court, Mill Creek, PA 00000", "township": "Straban", "price": 315000, "beds": 3, "baths": 2.5, "sqft": 1820, "acres": 0.06, "image": "", "grad": "linear-gradient(135deg,#059669,#34d399)", "desc": "An end-unit townhome with extra side windows, an open main floor, and a quartz kitchen island. Three bedrooms up, including a primary suite with a double vanity.", "lat": 52, "lng": 62},
+    {"id": 5, "type": "home", "typeLabel": "Home", "status": "active", "title": "Oak Hollow Two-Story with a Finished Basement", "address": "56 Fieldstone Drive, Oak Hollow, PA 00000", "township": "Franklin", "price": 459000, "beds": 4, "baths": 3, "sqft": 2900, "acres": 0.3, "image": "", "grad": "linear-gradient(135deg,#0c0c0c,#27272a)", "desc": "A brick-front two-story in a cul-de-sac neighborhood. The main floor has a formal dining room, a family room with a gas fireplace, and a kitchen with granite counters and a pantry.", "lat": 78, "lng": 44},
+    {"id": 6, "type": "home", "typeLabel": "Home", "status": "pending", "title": "Ridge View Craftsman on a Wooded Acre", "address": "1480 Ridge View Road, North Ridge, PA 00000", "township": "Cumberland", "price": 412000, "beds": 3, "baths": 2, "sqft": 2200, "acres": 1.1, "image": "", "grad": "linear-gradient(135deg,#1f6b4a,#155539)", "desc": "A craftsman-style home on a wooded acre with vaulted ceilings, a stone fireplace, and a wall of windows facing the trees. The primary suite is on the main floor.", "lat": 20, "lng": 38},
+    {"id": 7, "type": "home", "typeLabel": "Home", "status": "active", "title": "Hilltop Modern with Big Windows", "address": "3 Summit Way, Mill Creek, PA 00000", "township": "Straban", "price": 639000, "beds": 4, "baths": 3.5, "sqft": 3100, "acres": 0.8, "image": "", "grad": "linear-gradient(135deg,#047857,#059669)", "desc": "A newer modern home with floor-to-ceiling glass, white oak floors, and an open kitchen built for cooking with friends. The primary suite has a walk-in closet and a soaking tub.", "lat": 58, "lng": 74},
+    {"id": 8, "type": "home", "typeLabel": "Home", "status": "active", "title": "Downtown Loft Condo by the Square", "address": "101 Market Street, Unit 3B, North Ridge, PA 00000", "township": "Cumberland", "price": 249900, "beds": 2, "baths": 2, "sqft": 1180, "acres": 0, "image": "", "grad": "linear-gradient(135deg,#1e3a5f,#3b82f6)", "desc": "A bright third-floor condo in a converted building on the square. The kitchen has stainless appliances and a breakfast bar.", "lat": 30, "lng": 26},
+    {"id": 9, "type": "multi", "typeLabel": "Multi-family", "status": "active", "title": "Side-by-Side Duplex Near the Park", "address": "420 Park Avenue, Oak Hollow, PA 00000", "township": "Franklin", "price": 369000, "beds": 4, "baths": 2, "sqft": 2100, "acres": 0.18, "image": "", "grad": "linear-gradient(135deg,#7c3aed,#5b21b6)", "desc": "Two mirror-image units, each with two bedrooms, one bath, and its own entrance, furnace, and meter. Live in one side and rent the other, or keep both rented.", "lat": 62, "lng": 48},
+    {"id": 10, "type": "land", "typeLabel": "Land / Acreage", "status": "active", "title": "Hill View Building Lot — 5.5 Acres", "address": "Hill View Road, Oak Hollow, PA 00000", "township": "Franklin", "price": 129000, "beds": 0, "baths": 0, "sqft": 0, "acres": 5.5, "image": "", "grad": "linear-gradient(135deg,#1f6b4a,#9fd5bb)", "desc": "A wooded 5.5-acre building lot with a long view to the west. The sample perc test passed and electric runs along the road.", "lat": 86, "lng": 56},
+    {"id": 11, "type": "home", "typeLabel": "Home", "status": "sold", "title": "Spring Valley Contemporary", "address": "77 Spring Valley Lane, North Ridge, PA 00000", "township": "Cumberland", "price": 465000, "beds": 4, "baths": 2.5, "sqft": 2400, "acres": 0.35, "image": "", "grad": "linear-gradient(135deg,#1e3a5f,#3b82f6)", "desc": "A white contemporary with an open plan, a two-story foyer, and a finished lower level. Sold; shown as a recent sale.", "lat": 30, "lng": 52}
   ];
 
   function applyAcrelineListings(){

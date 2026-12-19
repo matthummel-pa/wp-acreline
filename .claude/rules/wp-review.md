@@ -1,11 +1,6 @@
----
-description: Peer senior-dev workflow and WordPress Handbook review rules shared by Cursor and Claude (from wp-dev-kit)
-alwaysApply: true
----
+# Peer review workflow
 
-# Peer review workflow (wp-dev-kit)
-
-Matt works with Cursor, Claude, Grok, and ChatGPT on this repo. All agents follow the same rules.
+Matt works with Claude on this repo. Every session follows these rules.
 
 ## Before you change code
 

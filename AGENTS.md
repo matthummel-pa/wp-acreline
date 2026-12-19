@@ -2,26 +2,29 @@
 
 A [Roots Sage 11](https://roots.io/sage/) theme (Blade + Tailwind CSS v4 + Vite 8, powered by Acorn) for **real estate agents** — solo agents and small teams, not luxury listing portals. GitHub repo: [`matthummel-pa/wp-acreline`](https://github.com/matthummel-pa/wp-acreline). The visual design is ported from the static concept in [`matthummel-pa/realtor-keystone-homes-and-land-theme`](https://github.com/matthummel-pa/realtor-keystone-homes-and-land-theme).
 
-## Project rules (Cursor Agent)
+## Project rules (Claude Code)
 
-Local WordPress bootstrap skill: [`.cursor/skills/wordpress-studio-setup/SKILL.md`](.cursor/skills/wordpress-studio-setup/SKILL.md) (Mac: WordPress Studio; Linux/Cloud: `bin/setup-wp.sh`). Do not run `studio site delete`.
+Claude Code is the only agent setup for this repo. Rules and skills live in `.claude/` and nowhere else.
 
-Versioned Cursor rules live in [`.cursor/rules/`](.cursor/rules/) as `.mdc` files:
+Always-on and path-scoped rules in [`.claude/rules/`](.claude/rules/):
 
-- `keystone-project.mdc` — always on (fiction-only, theme vs live content)
-- `theme-sage.mdc` — PHP / Blade (CPTs, PageCopy, query pitfalls)
-- `frontend.mdc` — CSS / JS / views (tokens, Vite, homepage search)
-- `ui-aesthetics.mdc` — wrap, cards, type, hero contrast (no slate/dark skin)
-- `accessibility.mdc` — WCAG 2.2 AA (contrast, focus, 44px, semantics, reduced motion)
-- `conversion-ux.mdc` — labels, autocomplete, button states, `aria-live`
-- `seo-native.mdc` — native title / description / OG / Twitter; no SEO plugins
-- `marketplace.mdc` — ThemeForest / WP.org (plugin territory, WPCS, demo zip, no admin upsells)
-- `theme-shop-readme.mdc` — seller README / `readme.txt` / ThemeForest docs (Sage 11 + Vite zip layout)
-- `live-wordpress.mdc` — when editing the live WP site via WPVibe
+- `keystone-project.md` — always on (fiction-only, theme vs live content)
+- `wp-review.md` — always on (plan, run wp-review / Pint / build, review standard)
+- `wordpress.md` — WordPress coding standards, theme.json, before-a-PR checks
+- `theme-sage.md` — PHP / Blade (CPTs, PageCopy, query pitfalls)
+- `frontend.md` — CSS / JS / views (tokens, Vite, homepage search)
+- `ui-aesthetics.md` — wrap, cards, type, hero contrast (no slate/dark skin)
+- `accessibility.md` — WCAG 2.2 AA (contrast, focus, 44px, semantics, reduced motion)
+- `conversion-ux.md` — labels, autocomplete, button states, `aria-live`
+- `seo-native.md` — native title / description / OG / Twitter; no SEO plugins
+- `marketplace.md` — Freemius free + Pro, ThemeForest / WP.org (plugin territory, WPCS, demo zip, no admin upsells)
+- `theme-shop-readme.md` — seller README / `readme.txt` / ThemeForest docs (Sage 11 + Vite zip layout)
 
-Edit those files when an agent repeats a mistake. Use `.mdc` only (plain `.md` in that folder is ignored).
+Skills in [`.claude/skills/`](.claude/skills/): `wordpress-studio-setup` (Mac: WordPress Studio; Linux/Cloud: `bin/setup-wp.sh`; never run `studio site delete`) and `live-wordpress` (editing the live WP site via WPVibe).
 
-## Cursor Cloud specific instructions
+Edit those files directly when an agent repeats a mistake.
+
+## Cloud and Linux setup
 
 ### What this repo is
 This repository is only the **theme** (`wp-content/themes/acreline`). WordPress core is not part of the repo — a throwaway local WordPress install is created outside the repo to run/test the theme.
@@ -54,15 +57,20 @@ Then browse `http://localhost:8080/` (homepage), `/listings`, `/areas`, `/guide`
 - **Do not symlink `vendor/` to another git worktree.** Composer maps `App\\` to that tree's `app/`. Blade is loaded from this theme folder. A mismatch 500s the homepage (`Undefined array key "intent_eyebrow"`). Run `composer install` in the theme directory you symlink into `~/wp`.
 - **Blade template changes are cached by Acorn.** After editing `.blade.php` files, if you don't see changes, clear the cache: `wp acorn view:clear --path="$HOME/wp" --allow-root` (or `wp acorn optimize:clear`).
 - **Vite `base` path is hard-coded** in `vite.config.js` to `/wp-content/themes/acreline/public/build/`. If the theme is installed under a different folder name, update it or built asset URLs will 404.
-- Every marketing page has a named Blade template (`Template Name`) plus slug fallback. `App\Support\DemoContent` creates the pages, assigns `_wp_page_template`, and seeds listings / agents / bookings / blog posts. `bin/setup-wp.sh` and `wp ks seed` both call that. The first public request on a fresh install also auto-seeds once (`ks_demo_content_v1`).
+- Every marketing page has a named Blade template (`Template Name`) plus slug fallback. `App\Support\DemoContent` creates the pages, assigns `_wp_page_template`, and seeds listings / agents / bookings / blog posts. `bin/setup-wp.sh` and `wp ks seed` both call that. Only the concept demo (`acreline_is_concept_demo()`: the demo-bar plugin or the acreline.matthummel.com host) auto-seeds on its first request; buyer sites seed from Tools → Seed Acreline demo or the setup wizard (`ks_demo_content_v1`). Demo chrome, the credit line and the style switcher default to on only on the concept demo.
 - The block editor and patterns are disabled. Edit pages, listings, agents, bookings, and posts through custom-field metaboxes only.
 - Showing requests POST to `keystone/v1/bookings` and create Booking posts. Advance status from WP Admin → Bookings.
 - Listing inventory is the `listing` CPT (JS reads `window.ACRELINE.listings`). Fallback sample data remains in `resources/js/listings.js`.
 - Shared chrome lives in `resources/views/sections/` and `partials/chat.blade.php`.
 
+### Free and Pro (Freemius)
+- Acreline is freemium. This repo is the **Pro** build. Pro-only code lives in `app/pro__premium_only/`; Freemius strips it to generate the free version. `acreline_is_pro()` in `functions.php` is the only gate. Details: `docs/FREEMIUS.md`.
+- Never put Pro code outside `app/pro__premium_only/`, and never call a Pro function from free code without `acreline_is_pro()` or `function_exists()`. Add Pro choices through filters (`acreline/color_schemes`, `acreline/fonts`).
+
 ### Packaging & deploying the theme
 - This is a WordPress theme — it ships as an installable theme package to a WordPress host.
-- Theme zip (regular Appearance → Upload Theme): `bin/build-theme-zip.sh` → `dist-theme/acreline.zip`. Ships compiled `public/build` and production `vendor/` so the host needs no composer/npm.
+- Theme zips (regular Appearance → Upload Theme): `bin/build-theme-zip.sh` → `dist-theme/acreline.zip` (Pro, uploaded to Freemius) and `dist-theme/acreline-free.zip` (free, no `__premium_only` paths). Ships compiled `public/build` and production `vendor/` so the host needs no composer/npm.
 - Seller pack (ThemeForest / Gumroad / own site): `bin/build-install-pack.sh` → `dist-install/acreline-*.zip`. Buyers extract it, then upload the inner `acreline.zip`. Includes child theme, Acreline Core, and `Documentation/requirements.html` (host needs + listing fields). Do not upload the outer zip into WordPress.
-- Hosts can also update in place from **Appearance → Update Theme**. `.github/workflows/deploy.yml` publishes both zips on the `theme-latest` GitHub release. Token: Customizer → GitHub, the updater screen, or `KS_GITHUB_TOKEN`.
-- `bin/build-marketplace-pack.sh` copies the install pack to `dist-marketplace/` and adds `SELLING.md` for Matt only. WordPress.org is a later lite path — Sage + Acorn will not sail through first review. See `docs/marketplace/SELLING.md` and `.cursor/rules/marketplace.mdc`.
+- **Releases:** bump `Version` in `style.css` (and `CHANGELOG.md` / `readme.txt`) in the PR. When it merges, `deploy.yml` publishes a numbered release `vX.Y.Z` (marked Latest, notes from the matching CHANGELOG section) and refreshes `theme-latest`. Sites updating from GitHub see `vX.Y.Z` in Dashboard → Updates (`pre_set_site_transient_update_themes` in `app/theme-updater.php`, cached 6 h). No Version bump means no update notice. Freemius buyers update only after the zip is uploaded as a Freemius deployment.
+- Hosts can also update in place from **Appearance → Update Theme**. `.github/workflows/deploy.yml` publishes `acreline.zip`, `acreline-free.zip` and the install pack on the `theme-latest` GitHub release (the shop's "Download free" button links to `acreline-free.zip`). Token: Customizer → GitHub, the updater screen, or `KS_GITHUB_TOKEN`.
+- `bin/build-marketplace-pack.sh` copies the install pack to `dist-marketplace/` and adds `SELLING.md` for Matt only. WordPress.org is a later lite path — Sage + Acorn will not sail through first review. See `docs/marketplace/SELLING.md` and `.claude/rules/marketplace.md`.

@@ -109,20 +109,8 @@ parameters:
 			path: app/admin.php
 
 		-
-			message: '#^Comparison operation "\<" between 1 and 1 is always false\.$#'
-			identifier: smaller.alwaysFalse
-			count: 1
-			path: app/blocks.php
-
-		-
 			message: '#^Comparison operation "\>" between \*NEVER\* and 0 results in an error\.$#'
 			identifier: greater.invalid
-			count: 1
-			path: app/blocks.php
-
-		-
-			message: '#^Comparison operation "\>" between 1 and 0 is always true\.$#'
-			identifier: greater.alwaysTrue
 			count: 1
 			path: app/blocks.php
 
@@ -193,12 +181,6 @@ parameters:
 			path: app/blocks.php
 
 		-
-			message: '#^Result of && is always false\.$#'
-			identifier: booleanAnd.alwaysFalse
-			count: 1
-			path: app/blocks.php
-
-		-
 			message: '#^Parameter \#2 \$args of method WP_Customize_Manager\:\:add_setting\(\) expects array\{type\?\: string, capability\?\: string, theme_supports\?\: array\<string\>\|string, default\?\: string, transport\?\: string, validate_callback\?\: callable\(\)\: mixed, sanitize_callback\?\: callable\(\)\: mixed, sanitize_js_callback\?\: callable\(\)\: mixed, \.\.\.\}, array\{default\: 16, sanitize_callback\: Closure\(mixed\)\: int\<14, 20\>, transport\: ''postMessage''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -237,7 +219,7 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$args of method WP_Customize_Manager\:\:add_setting\(\) expects array\{type\?\: string, capability\?\: string, theme_supports\?\: array\<string\>\|string, default\?\: string, transport\?\: string, validate_callback\?\: callable\(\)\: mixed, sanitize_callback\?\: callable\(\)\: mixed, sanitize_js_callback\?\: callable\(\)\: mixed, \.\.\.\}, array\{default\: true, sanitize_callback\: ''App\\\\sanitize…''\} given\.$#'
 			identifier: argument.type
-			count: 4
+			count: 2
 			path: app/customizer.php
 
 		-

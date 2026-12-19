@@ -35,10 +35,10 @@ Latin and Latin Extended `.woff2` files ship in `public/build/assets/`, built fr
 - Fictional partner lockups — original, GPLv2 or later
   - Theme: `public/images/partners/*.svg` (Sample Credit Union, County Title Co., North Ridge Inspect, Mill Creek Lending, Oak Hollow Photo, Borough Insurance). Not real MLS or brokerage marks.
 - Header / footer house mark — original SVG language, GPLv2 or later
-- `screenshot.png` — capture of the concept homepage (1200×900); Unsplash photo is hotlinked on the live demo, not copied into `public/`
-- Homepage / listing default still — `HeroImage::DEFAULT` (`images.unsplash.com/photo-1570129477492-45c003edd2be`). Hotlinked at render and seed time; **do not** copy the binary into `public/`
+- `screenshot.png` — capture of the concept homepage (1200×900)
+- Homepage default still — `HeroImage::DEFAULT` (`images.unsplash.com/photo-1570129477492-45c003edd2be`, Unsplash License). Used at seed time only: the demo importer downloads it into the Media Library as "Hero · home". Pages never hotlink it; **do not** copy the binary into `public/`
 - Documentation screenshots (`docs/marketplace/screenshots/`) — captures of the seeded concept site for ThemeForest extra item images
-- Listing / blog Unsplash URLs — preview only. **Do not** bundle those binaries in `acreline.zip`
+- Listing / agent / blog Unsplash photos (Unsplash License) — downloaded into the Media Library by the demo importer (since 1.6.0), never hotlinked and never bundled in `acreline.zip`
 
 ## Companion plugin
 

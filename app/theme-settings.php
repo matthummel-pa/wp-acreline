@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Acreline Theme Settings — Appearance → Acreline Settings.
+ * Acreline Theme Settings — Appearance → Theme Settings.
  *
  * Polished tabbed admin page for customising display options, labels, and
  * feature toggles. All values are stored as a single serialised option
@@ -74,10 +74,10 @@ function ks_default_settings(): array
         // ── General ──────────────────────────────────────────────────────────
         'show_mortgage_calc' => '1',
         'mortgage_rate_default' => '7.0',
-        'show_concept_banner' => '1',
+        'show_concept_banner' => acreline_is_concept_demo() ? '1' : '0',
         'ks_hero_ken_burns' => '1',
         'ks_hero_search_tilt' => '1',
-        'ks_show_style_switcher' => '1',
+        'ks_show_style_switcher' => acreline_is_concept_demo() ? '1' : '0',
         'ks_color_scheme' => ColorSchemes::defaultKey(),
         'ks_accent' => '#1f6b4a',
         'ks_paper' => '#f5f4f1',
@@ -179,7 +179,7 @@ function ks_public_settings(): array
 }
 
 /**
- * Optional showing-form fields gated by Acreline Settings → Bookings.
+ * Optional showing-form fields gated by Theme Settings → Bookings.
  *
  * @param  string  $idPrefix  Element id prefix (`show` on the Blade form, `sf` on the block form).
  */
@@ -249,7 +249,7 @@ function ks_booking_extra_fields_html(string $idPrefix = 'show'): string
 }
 
 /**
- * Keys rendered (and therefore posted) on each Acreline Settings tab.
+ * Keys rendered (and therefore posted) on each Theme Settings tab.
  *
  * @return array<string, list<string>>
  */
@@ -390,7 +390,7 @@ function ks_sync_color_theme_mods(array $settings): void
     set_theme_mod('ks_accent', sanitize_hex_color((string) ($settings['ks_accent'] ?? '')) ?: $scheme['accent']);
     set_theme_mod('ks_paper', sanitize_hex_color((string) ($settings['ks_paper'] ?? '')) ?: $scheme['paper']);
     set_theme_mod('ks_ink', sanitize_hex_color((string) ($settings['ks_ink'] ?? '')) ?: $scheme['ink']);
-    set_theme_mod('ks_show_style_switcher', (string) ($settings['ks_show_style_switcher'] ?? '1') !== '0');
+    set_theme_mod('ks_show_style_switcher', (string) ($settings['ks_show_style_switcher'] ?? (acreline_is_concept_demo() ? '1' : '0')) !== '0');
 }
 
 function ks_sync_hero_settings_from_theme_mods(): void
@@ -401,7 +401,7 @@ function ks_sync_hero_settings_from_theme_mods(): void
     }
     $all['ks_hero_ken_burns'] = ks_hero_value_on(get_theme_mod('ks_hero_ken_burns', true)) ? '1' : '0';
     $all['ks_hero_search_tilt'] = ks_hero_value_on(get_theme_mod('ks_hero_search_tilt', true)) ? '1' : '0';
-    $all['ks_show_style_switcher'] = ks_hero_value_on(get_theme_mod('ks_show_style_switcher', true)) ? '1' : '0';
+    $all['ks_show_style_switcher'] = ks_hero_value_on(get_theme_mod('ks_show_style_switcher', acreline_is_concept_demo())) ? '1' : '0';
     $all['ks_color_scheme'] = ColorSchemes::currentKey();
     $all['ks_accent'] = Identity::accent();
     $all['ks_paper'] = Identity::paper();
@@ -737,7 +737,7 @@ function render_settings_page(): void
           <?php ks_render_setup_wizard(true); ?>
         </section>
       <?php } elseif ($activeTab === 'ticket') { ?>
-        <?php ks_render_support_ticket(); ?>
+        <?php ks_tickets_enabled() ? ks_render_support_ticket() : ks_render_tickets_pro_note(); ?>
       <?php } elseif ($activeTab === 'support') { ?>
         <?php ks_render_support_tab($topic); ?>
       <?php } else { ?>

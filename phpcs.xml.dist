@@ -51,6 +51,14 @@
 			<!-- Theme helpers that already return escaped / kses'd markup. -->
 			<property name="customAutoEscapedFunctions" type="array">
 				<element value="ks_booking_extra_fields_html"/>
+				<element value="ks_section_id_attr"/>
+				<element value="ks_render_consent_field"/>
+				<element value="ks_render_office_info"/>
+				<element value="ks_guide_tools_html"/>
+				<element value="ks_how_we_work_steps_html"/>
+			</property>
+			<property name="customEscapingFunctions" type="array">
+				<element value="ks_kses_svg"/>
 			</property>
 		</properties>
 	</rule>

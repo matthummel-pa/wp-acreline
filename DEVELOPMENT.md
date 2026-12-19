@@ -73,7 +73,7 @@ wp acorn view:clear --path="$HOME/wp" --allow-root
 | `resources/js/app.js` | Frontend JS entry |
 | `resources/js/blocks/index.js` | Gutenberg block registrations (separate Vite entry) |
 | `app/blocks.php` | Block `register_block_type()` + all PHP render callbacks |
-| `app/block-generator.php` | Tools → Block Generator admin page |
+| `app/pro__premium_only/` | Acreline Pro only: `pro.php` (extra color styles and fonts), `block-generator.php` (Tools → Block Generator), `support-tickets.php` (Theme Desk). Stripped from the free version. |
 | `app/Support/BlockMigration.php` | Migrate `ks_*` meta → block markup |
 | `app/Support/PageCopy.php` | Legacy schema (kept for SEO fallbacks and migration) |
 | `app/Support/DemoContent.php` | Demo seed — pages, listings, agents, posts |
@@ -246,7 +246,7 @@ Versions that disagree across these files will confuse the WP.org parser and the
 wp-acreline (git)
 ├── app/
 │   ├── blocks.php          ← block registration + render callbacks
-│   ├── block-generator.php ← Tools → Block Generator admin page
+│   ├── pro__premium_only/ ← Acreline Pro (Block Generator, tickets, extra styles and fonts)
 │   ├── admin.php           ← CPT metaboxes (listing / agent / booking)
 │   ├── setup.php           ← theme setup, Gutenberg enable, editor CSS
 │   ├── customizer.php      ← Customizer sections + controls

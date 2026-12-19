@@ -8,7 +8,7 @@ add_action('rest_api_init', static function (): void {
     register_rest_route('keystone/v1', '/bookings', [
         'methods' => 'POST',
         'permission_callback' => '__return_true',
-        'callback' => 'keystone_core_create_booking_request',
+        'callback' => 'acreline_core_create_booking_request',
         'args' => [
             'listing_id' => ['required' => true],
             'date' => ['required' => true],
@@ -23,9 +23,9 @@ add_action('rest_api_init', static function (): void {
 /**
  * @return WP_REST_Response|WP_Error
  */
-function keystone_core_create_booking_request(WP_REST_Request $request)
+function acreline_core_create_booking_request(WP_REST_Request $request)
 {
-    $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : 'unknown';
     $key = 'ks_book_'.md5((string) $ip);
     $hits = (int) get_transient($key);
     if ($hits >= 8) {

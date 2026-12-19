@@ -101,15 +101,24 @@
   border-color:var(--accent);
 }
 
-/* Keep alert-band fields on the dark sell panel readable. */
+/* Keep alert-band fields on the dark sell panel readable. The field lock above
+   sets charcoal text with !important, so these need it too, or typed text is
+   #141210 on #243028 (1.36:1, axe color-contrast). */
 .alert-panel .field label{color:rgba(255,255,255,.82);}
 .alert-panel .field input,
 .alert-panel .field select{
-  color:#fff;
-  -webkit-text-fill-color:#fff;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
   background-color:#243028;
   border-color:#c8c2b6;
   color-scheme:dark;
+}
+.alert-panel .field input:focus,
+.alert-panel .field select:focus{
+  /* keystone.css turns focused alert fields white; keep them dark so the
+     white text above stays readable while typing. */
+  background-color:#243028;
+  border-color:#fff;
 }
 .alert-panel .field input::placeholder{color:rgba(255,255,255,.72);}
 .alert-panel .field select option{
