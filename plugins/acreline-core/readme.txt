@@ -1,7 +1,7 @@
 === Acreline Core ===
 Contributors: matthummel
 Requires at least: 6.6
-Tested up to: 7.0.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 1.0.1
 License: GPLv2 or later
