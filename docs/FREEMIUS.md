@@ -74,8 +74,8 @@ When both values are set, Freemius adds the account page under **Appearance** (`
 
 | Install | What updates the theme |
 | --- | --- |
-| Product id and public key empty (this repo, concept demo, local) | **Appearance → Update Theme** — GitHub Release `theme-latest`. Token in Customizer → GitHub or `KS_GITHUB_TOKEN`. |
-| Freemius configured (free or Pro zip after you paste the id) | Freemius. Free installs get free updates; Pro installs get Pro updates with an active license. The GitHub screen and the Customizer GitHub section hide so buyers are not asked for a token. |
+| Freemius id overridden to empty (concept demo via the demo-bar plugin, or `define('ACRELINE_FREEMIUS_ID', '');` in a local or author site's `wp-config.php`) | **Appearance → Update Theme** — GitHub Release `theme-latest`. Token in Customizer → GitHub or `KS_GITHUB_TOKEN`. |
+| Freemius configured (the default since 1.6.1: product `48939` is in `functions.php`) | Freemius. Free installs get free updates; Pro installs get Pro updates with an active license. The GitHub screen and the Customizer GitHub section hide so buyers are not asked for a token. |
 | Your own site, Freemius on, you still want the GitHub screen | `add_filter('acreline/show_github_updater', '__return_true');` |
 
 `deploy.yml` keeps publishing `theme-latest` for those author installs. Buyers see a new version only after you set the Freemius deployment to **Released**.
@@ -122,7 +122,7 @@ This repo cannot create the product. In the Freemius dashboard:
 ## Releasing a version
 
 1. Bump `Version:` in `style.css` and `Stable tag` in `readme.txt` together. Add a short note to `CHANGELOG.md`.
-2. Merge to `main`, then tag: `git tag v1.6.0 && git push origin v1.6.0` (the tag must match `style.css`).
+2. Merge to `main`, then tag: `git tag vX.Y.Z && git push origin vX.Y.Z`, for example `v1.6.1` (the tag must match `style.css`).
 3. `.github/workflows/release-freemius.yml` builds `dist-theme/acreline.zip` (Pro) and `dist-theme/acreline-free.zip` and, on a tag, attaches both to the GitHub Release and uploads the Pro zip to Freemius as **pending**. Freemius generates its own free version from that upload. Actions → Release (GitHub + Freemius) → Run workflow is a dry run: it builds and checks the zip and does not publish.
 4. In Freemius → **Deployment**, download both the free and Pro versions Freemius generated, install each on a staging site, check the free one has no Block Generator and only three color styles, then set the release mode to **Released** (or **Beta**).
 
