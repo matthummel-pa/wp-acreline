@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/matthummel-pa/wp-acreline/releases/latest"><img alt="Version 1.6.1" src="https://img.shields.io/badge/version-1.6.1-155539?style=flat-square"></a>
+  <a href="https://github.com/matthummel-pa/wp-acreline/releases/latest"><img alt="Version 1.6.2" src="https://img.shields.io/badge/version-1.6.2-155539?style=flat-square"></a>
   <img alt="WordPress 6.6+" src="https://img.shields.io/badge/WordPress-6.6%2B-21759B?style=flat-square&logo=wordpress&logoColor=white">
   <img alt="PHP 8.3+" src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php&logoColor=white">
   <img alt="Sage 11" src="https://img.shields.io/badge/Sage-11-525DDC?style=flat-square">
