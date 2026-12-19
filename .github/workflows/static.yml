@@ -42,6 +42,12 @@ jobs:
             mkdir -p _site/public/images
             cp -r public/images/brand _site/public/images/
           fi
+          # Pages-only assets: resized WebP screenshots, social card, sitemap, 404 page.
+          # Kept out of docs/marketplace so the install pack does not grow.
+          mkdir -p _site/docs/site
+          cp -r docs/site/img _site/docs/site/
+          cp docs/site/sitemap.xml _site/sitemap.xml
+          cp docs/site/404.html _site/404.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
