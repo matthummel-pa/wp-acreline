@@ -228,7 +228,7 @@ class DemoContent
     public static function cpts(): void
     {
         $themeDir = get_template_directory();
-        $agents = json_decode((string) file_get_contents($themeDir.'/resources/seed/agents.json'), true) ?: [];
+        $agents = json_decode((string) file_get_contents($themeDir.'/resources/seed/agents.json'), true) ?: []; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file, not a URL.
         $agentIds = [];
         foreach ($agents as $agent) {
             if (! is_array($agent)) {
@@ -245,7 +245,7 @@ class DemoContent
             );
         }
 
-        $listings = json_decode((string) file_get_contents($themeDir.'/resources/seed/listings.json'), true) ?: [];
+        $listings = json_decode((string) file_get_contents($themeDir.'/resources/seed/listings.json'), true) ?: []; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file, not a URL.
         foreach ($listings as $item) {
             if (! is_array($item)) {
                 continue;
@@ -653,7 +653,7 @@ class DemoContent
         if (! is_readable($file)) {
             return '';
         }
-        $html = (string) file_get_contents($file);
+        $html = (string) file_get_contents($file); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file, not a URL.
         if (preg_match('#<div class="post-body">(.*?)</div>#s', $html, $match)) {
             return trim($match[1]);
         }

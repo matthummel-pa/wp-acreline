@@ -9,5 +9,5 @@ if (post_password_required()) {
 }
 
 if (function_exists('view')) {
-    echo view('partials.comments')->render();
+    echo view('partials.comments')->render(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Blade escapes inside the view ({{ }}).
 }

@@ -31,7 +31,7 @@ function ks_block_generator_page(): void
     $errors = [];
 
     // Handle form submission
-    if ('POST' === ($_SERVER['REQUEST_METHOD'] ?? '') && isset($_POST['ks_block_gen_nonce'])) {
+    if ('post' === (isset($_SERVER['REQUEST_METHOD']) ? sanitize_key(wp_unslash($_SERVER['REQUEST_METHOD'])) : '') && isset($_POST['ks_block_gen_nonce'])) {
         if (! wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['ks_block_gen_nonce'])), 'ks_block_gen')) {
             wp_die(esc_html__('Security check failed.', 'acreline'));
         }
@@ -145,7 +145,7 @@ function ks_block_generator_page(): void
                   <input type="text" id="ks_block_id" name="ks_block_id" class="regular-text" required
                          pattern="[a-z][a-z0-9_]*"
                          placeholder="my_block"
-                         value="<?php echo esc_attr((string) wp_unslash($_POST['ks_block_id'] ?? '')); ?>">
+                         value="<?php echo esc_attr(sanitize_text_field(wp_unslash($_POST['ks_block_id'] ?? ''))); ?>">
                   <p class="description"><?php esc_html_e('Lowercase letters, numbers, underscores. Example: testimonial_grid', 'acreline'); ?></p>
                 </td>
               </tr>
@@ -153,12 +153,12 @@ function ks_block_generator_page(): void
                 <th><label for="ks_block_title"><?php esc_html_e('Block title', 'acreline'); ?> <span class="required">*</span></label></th>
                 <td><input type="text" id="ks_block_title" name="ks_block_title" class="regular-text" required
                            placeholder="<?php esc_attr_e('Testimonial Grid', 'acreline'); ?>"
-                           value="<?php echo esc_attr((string) wp_unslash($_POST['ks_block_title'] ?? '')); ?>"></td>
+                           value="<?php echo esc_attr(sanitize_text_field(wp_unslash($_POST['ks_block_title'] ?? ''))); ?>"></td>
               </tr>
               <tr>
                 <th><label for="ks_block_description"><?php esc_html_e('Description', 'acreline'); ?></label></th>
                 <td><input type="text" id="ks_block_description" name="ks_block_description" class="large-text"
-                           value="<?php echo esc_attr((string) wp_unslash($_POST['ks_block_description'] ?? '')); ?>"></td>
+                           value="<?php echo esc_attr(sanitize_text_field(wp_unslash($_POST['ks_block_description'] ?? ''))); ?>"></td>
               </tr>
               <tr>
                 <th><label for="ks_block_icon"><?php esc_html_e('Icon', 'acreline'); ?></label></th>

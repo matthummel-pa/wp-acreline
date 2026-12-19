@@ -32,7 +32,7 @@ function ks_wizard_is_complete(): bool
 
 function ks_wizard_current_step(): string
 {
-    $requested = isset($_GET['step']) ? sanitize_key((string) $_GET['step']) : '';
+    $requested = isset($_GET['step']) ? sanitize_key(wp_unslash($_GET['step'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only step navigation, checked against a fixed list.
     if (in_array($requested, ks_wizard_steps(), true)) {
         return $requested;
     }

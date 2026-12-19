@@ -25,7 +25,7 @@ add_action('rest_api_init', static function (): void {
  */
 function keystone_core_create_booking_request(WP_REST_Request $request)
 {
-    $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : 'unknown';
     $key = 'ks_book_'.md5((string) $ip);
     $hits = (int) get_transient($key);
     if ($hits >= 8) {

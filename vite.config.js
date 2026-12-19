@@ -21,6 +21,7 @@ export default defineConfig({
         'resources/css/editor.css',
         'resources/js/editor.js',
         'resources/js/blocks/index.js',
+        'resources/css/theme-json.css',
       ],
       refresh: true,
       assets: ['resources/images/**', 'resources/fonts/**'],
@@ -31,6 +32,8 @@ export default defineConfig({
     // Generate the theme.json file in the public/build/assets directory
     // based on the Tailwind config and the theme.json file from base theme folder
     wordpressThemeJson({
+      // Read the full static theme from theme-json.css, not the trimmed app.css.
+      cssFile: 'theme-json.css',
       // Tailwind v4 defaults are oklch(); Gutenberg's color picker cannot
       // apply those swatches. Acreline hex colors live in theme.json instead.
       disableTailwindColors: true,

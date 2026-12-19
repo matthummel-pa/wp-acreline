@@ -709,7 +709,7 @@ class Catalog
         if (! is_readable($path)) {
             return [];
         }
-        $data = json_decode((string) file_get_contents($path), true);
+        $data = json_decode((string) file_get_contents($path), true); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file, not a URL.
 
         return is_array($data) ? $data : [];
     }

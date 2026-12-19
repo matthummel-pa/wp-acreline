@@ -625,7 +625,8 @@ function ks_register_compliance_customizer(WP_Customize_Manager $wp_customize): 
 }
 
 add_action('wp_head', function () {
-    echo '<style id="keystone-typography">'.Typography::cssVariables().'</style>'."\n";
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- font stacks come from a fixed list and sizes are ints; tags are stripped.
+    echo '<style id="keystone-typography">'.wp_strip_all_tags(Typography::cssVariables()).'</style>'."\n";
 }, 20);
 
 add_action('customize_controls_enqueue_scripts', function () {

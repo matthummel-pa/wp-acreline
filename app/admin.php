@@ -465,13 +465,15 @@ function render_media_field(string $name, string $url, int $attachmentId, string
 
 function save_image_field(int $postId, string $field, bool $syncThumbnail = true): void
 {
+    // phpcs:disable WordPress.Security.NonceVerification.Missing -- every caller verifies its metabox nonce first.
     if (! isset($_POST['ks_'.$field]) && ! isset($_POST['ks_'.$field.'_id'])) {
         return;
     }
     $url = isset($_POST['ks_'.$field])
-        ? esc_url_raw(trim((string) wp_unslash($_POST['ks_'.$field])))
+        ? esc_url_raw(trim(sanitize_text_field(wp_unslash($_POST['ks_'.$field]))))
         : '';
-    $id = isset($_POST['ks_'.$field.'_id']) ? (int) $_POST['ks_'.$field.'_id'] : 0;
+    $id = isset($_POST['ks_'.$field.'_id']) ? absint($_POST['ks_'.$field.'_id']) : 0;
+    // phpcs:enable WordPress.Security.NonceVerification.Missing
     Catalog::updateMeta($postId, $field, $url);
     if (! $syncThumbnail) {
         return;
@@ -565,7 +567,7 @@ function save_listing_metabox(int $postId): void
         if (! isset($_POST['ks_'.$field])) {
             continue;
         }
-        $raw = wp_unslash($_POST['ks_'.$field]);
+        $raw = wp_unslash($_POST['ks_'.$field]); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per field type on the next lines.
         if (isset($urls[$field])) {
             $value = esc_url_raw((string) $raw);
         } elseif (isset($textareas[$field])) {
@@ -582,8 +584,10 @@ function save_listing_metabox(int $postId): void
  */
 function save_floor_plan_field(int $postId): void
 {
-    $url = isset($_POST['ks_floor_plan']) ? esc_url_raw(trim((string) wp_unslash($_POST['ks_floor_plan']))) : '';
-    $id = isset($_POST['ks_floor_plan_id']) ? (int) $_POST['ks_floor_plan_id'] : 0;
+    // phpcs:disable WordPress.Security.NonceVerification.Missing -- save_listing_metabox() verifies the nonce first.
+    $url = isset($_POST['ks_floor_plan']) ? esc_url_raw(trim(sanitize_text_field(wp_unslash($_POST['ks_floor_plan'])))) : '';
+    $id = isset($_POST['ks_floor_plan_id']) ? absint($_POST['ks_floor_plan_id']) : 0;
+    // phpcs:enable WordPress.Security.NonceVerification.Missing
     if ($id > 0 && get_post_type($id) === 'attachment') {
         $full = wp_get_attachment_image_url($id, 'full');
         Catalog::updateMeta($postId, 'floor_plan', is_string($full) ? $full : $url);
@@ -623,7 +627,7 @@ function save_agent_metabox(int $postId): void
         if (! isset($_POST['ks_'.$field])) {
             continue;
         }
-        $raw = wp_unslash($_POST['ks_'.$field]);
+        $raw = wp_unslash($_POST['ks_'.$field]); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per field type on the next lines.
         if (isset($urls[$field])) {
             $value = esc_url_raw((string) $raw);
         } elseif (isset($textareas[$field])) {
@@ -654,7 +658,7 @@ function save_booking_metabox(int $postId): void
         if (! isset($_POST['ks_'.$field])) {
             continue;
         }
-        $raw = wp_unslash($_POST['ks_'.$field]);
+        $raw = wp_unslash($_POST['ks_'.$field]); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per field type on the next lines.
         $value = isset($textareas[$field])
             ? sanitize_textarea_field((string) $raw)
             : sanitize_text_field((string) $raw);
@@ -753,7 +757,7 @@ add_filter('post_row_actions', function (array $actions, \WP_Post $post) {
 }, 10, 2);
 
 add_action('admin_post_keystone_advance_booking', function () {
-    $postId = (int) ($_GET['post'] ?? 0);
+    $postId = isset($_GET['post']) ? absint(wp_unslash($_GET['post'])) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- check_admin_referer() runs below, once the post ID is known.
     if (! $postId || ! current_user_can('edit_post', $postId)) {
         wp_die(esc_html__('You cannot advance this booking.', 'acreline'));
     }
@@ -776,7 +780,7 @@ add_action('admin_notices', function () {
     if (! $screen || $screen->post_type !== Catalog::BOOKING) {
         return;
     }
-    if (isset($_GET['ks_advanced'])) {
+    if (isset($_GET['ks_advanced'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only flag from our own redirect.
         echo '<div class="notice notice-success is-dismissible"><p>'.esc_html__('Booking advanced to the next status.', 'acreline').'</p></div>';
     }
 });
@@ -845,7 +849,7 @@ function save_page_metabox(int $postId): void
         if (! isset($_POST['ks_'.$field])) {
             continue;
         }
-        $raw = wp_unslash($_POST['ks_'.$field]);
+        $raw = wp_unslash($_POST['ks_'.$field]); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per field type on the next lines.
         $type = $def['type'] ?? 'text';
         $value = $type === 'textarea'
             ? wp_kses_post((string) $raw)

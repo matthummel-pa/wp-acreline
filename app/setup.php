@@ -55,6 +55,7 @@ add_action('admin_head', function () {
             }
         }
     }
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Acorn builds these tags from the Vite manifest.
     echo Vite::withEntryPoints([
         'resources/js/editor.js',
     ])->toHtml();
