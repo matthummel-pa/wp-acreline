@@ -86,7 +86,7 @@
         <tr><th>GitHub</th><td>Author and concept-demo installs only. Fine-grained PAT for <strong>Appearance → Update Theme</strong>. Contents: Read. Add Actions: Read and write only to trigger rebuilds. Repo: <code>matthummel-pa/wp-acreline</code>. Shop buyers with a Freemius license do not need this.</td></tr>
       </tbody>
     </table>
-    <p>Uncheck <em>Show concept demo banner</em> and <em>Show removable author credit</em> before a client preview. Footer copyright is always the site name and year (WordPress.org rule). The floating <strong>Colors</strong> control on the concept preview is demo chrome only — buyers set a style in Customize → Colors.</p>
+    <p>On your own site the concept banner, the author credit and the color switcher start off (since 1.6.0). They start on only on the Acreline concept demo. Turn them on or off in Customize → Identity (<em>Show concept demo banner</em>, <em>Show removable author credit</em>). Footer copyright is always the site name and year (WordPress.org rule). The floating <strong>Colors</strong> control on the concept preview is demo chrome only — buyers set a style in Customize → Colors.</p>
     <p>Logos and fair-housing notes: <a href="branding.html">branding.html</a>. Brokerage ID, IDX slots, and form consent: <a href="compliance.html">compliance.html</a>.</p>
 
     <h3 id="top-bar">Top bar</h3>
@@ -105,7 +105,7 @@
 
     <h2 id="fields">5. Custom fields — do not edit the design</h2>
     <p>The block editor is off. Templates are Blade. Day-to-day copy is metaboxes on the post or page. Keys are stored as <code>ks_{field}</code> — do not rename them or live posts go blank. Allowed HTML in page copy: <code>em</code>, <code>strong</code>, <code>br</code>, <code>a</code>.</p>
-    <p>Photo fields use the media library (upload or pick). A URL is kept for existing Unsplash / hotlinked photos. Uploads also set the featured image.</p>
+    <p>Photo fields use the media library (upload or pick). A URL field is kept for older sites that still point at a remote photo. Uploads also set the featured image.</p>
 
     <h3>Pages (Page fields)</h3>
     <p>Each marketing template has hero brand, eyebrow, title, lead, hero image, plus page-specific section copy and a bottom CTA. Empty fields fall back to theme defaults — you can clear a field to restore the sample sentence.</p>
@@ -185,7 +185,7 @@
     <h2 id="chrome">8. Front-end chrome (demo only)</h2>
     <table>
       <tbody>
-        <tr><th>Concept banner</th><td>Top bar “fiction only.” Turn off: Customize → Identity.</td></tr>
+        <tr><th>Concept banner</th><td>Top bar “fiction only.” Off by default on your site. Toggle: Customize → Identity.</td></tr>
         <tr><th>Colors switcher</th><td>Floating control on the preview. Not a buyer setting — use Customize → Colors.</td></tr>
         <tr><th>Chat bubble</th><td>Concept assistant in the corner. Sample answers only.</td></tr>
         <tr><th>Author badge</th><td>“Concept by Matt Hummel.” Removable; link is <code>rel="nofollow noopener"</code>.</td></tr>
@@ -195,7 +195,7 @@
     <h2 id="demo">9. Demo content</h2>
     <p>Preferred: <strong>Tools → Seed Acreline demo</strong> or <code>wp ks seed</code>. Safe to run again — slugs update, they do not duplicate. Creates Home, Listings, Areas, Guide, Agents, Contact, Book a showing, Blog, eight listings, three agents, menus, and sample posts.</p>
     <p>Manual WXR: see <code>Demos/README.txt</code> in this pack. Tools → Import → WordPress (install the official importer if asked). Do not put XML inside the theme folder for a WordPress.org upload.</p>
-    <p>Concept photos are Unsplash <em>hotlinks</em>, not files in the zip. Replace them from the media library on a client site.</p>
+    <p>Sample photos are Unsplash images. They are not in the zip: Tools → Seed Acreline demo downloads them into your Media Library. Replace them with your own photos on a client site.</p>
     <p>Sample townships in filters: North Ridge, Mill Creek, Oak Hollow (stored keys Cumberland, Straban, Franklin — labels are what buyers see).</p>
 
     <h2 id="child">10. Child theme</h2>

@@ -167,6 +167,13 @@ Upload your office logo under Customize → Site Identity. Colors: Forest sample
 * Fix: the free download no longer includes the Pro folder (Freemius needs it listed in style.css).
 * Fix: home page structured data uses your own name, phone, email, and address instead of the demo office.
 * Fix: Block Generator titles and labels with an apostrophe no longer get a backslash.
+* Your own site starts with the concept banner, author credit, and color switcher off. Sample content no longer imports itself; use Tools → Seed Acreline demo or the setup wizard.
+* Sample listings are everyday homes (colonial, cottage, bungalow, townhome, condo, duplex, and more) instead of farms and acreage. Reseeding replaces only the untouched old samples.
+* Sample photos are saved in your Media Library instead of loaded from Unsplash. Older demo sites move their photos over automatically.
+* The sticky header is solid when you scroll, so text no longer shows through it.
+* The main stylesheet is about 7% smaller.
+* Code cleanup: the full theme passes the WordPress Coding Standards check with no errors.
+* Acreline Core 1.0.2: functions use the acreline_core_ prefix (old names still work). Core, the demo bar, and the child theme are tested up to WordPress 7.2.
 * Tested up to WordPress 7.2.
 
 = 1.5.15 =
@@ -392,4 +399,4 @@ GitHub: README.md, SUPPORT.md, docs/marketplace/. Product landing: https://matth
 * Freemius WordPress SDK, GPL-3.0-only, https://github.com/Freemius/wordpress-sdk — licensing and updates; inert until the product id and public key are set. No secret key is bundled.
 * Acreline house mark and lockup SVG, Matt Hummel, GPLv2 or later
 * Theme placeholders and SVG marks, Matt Hummel, GPLv2 or later
-* Unsplash photographs used as hotlinked concept images only — not bundled in the theme zip
+* Unsplash photographs (Unsplash License) for the sample listings, agents and posts — not bundled in the theme zip; the demo importer downloads them into the Media Library

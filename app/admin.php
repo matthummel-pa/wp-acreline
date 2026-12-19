@@ -459,7 +459,7 @@ function render_media_field(string $name, string $url, int $attachmentId, string
     echo '<button type="button" class="button ks-media-select" data-title="'.esc_attr($buttonLabel).'" data-button="'.esc_attr__('Use image', 'acreline').'">'.esc_html($buttonLabel).'</button> ';
     echo '<button type="button" class="button-link ks-media-remove"'.($has ? '' : ' hidden').'>'.esc_html__('Remove', 'acreline').'</button>';
     echo '</p>';
-    echo '<p class="description">'.esc_html__('Upload or pick from the media library. A URL is kept for existing Unsplash / hotlinked photos.', 'acreline').'</p>';
+    echo '<p class="description">'.esc_html__('Upload or pick from the media library. A URL field is kept for older sites that still point at a remote photo.', 'acreline').'</p>';
     echo '</div></div>';
 }
 

@@ -56,8 +56,10 @@ jobs:
 
             Regular WordPress install: download `acreline-*.zip`, extract it, then Appearance → Themes → Upload Theme and choose the inner `acreline.zip`.
             Host update: Appearance → Update Theme (theme zip only).
+            Free edition: `acreline-free.zip` (no Pro code). The shop's "Download free" button links here.
           files: |
             dist-theme/acreline.zip
+            dist-theme/acreline-free.zip
             dist-install/acreline-*.zip
           fail_on_unmatched_files: true
           make_latest: true

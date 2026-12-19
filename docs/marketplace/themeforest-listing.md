@@ -186,7 +186,7 @@ WordPress.org-style tags (theme header): `blog, custom-colors, custom-logo, cust
 </ul>
 
 <h3>Credits</h3>
-<p>Fonts from Google Fonts (SIL OFL). Sage / Acorn MIT. Theme code GPLv2 or later. Unsplash demo photos are hotlinks — not bundled in the zip.</p>
+<p>Fonts from Google Fonts (SIL OFL). Sage / Acorn MIT. Theme code GPLv2 or later. Unsplash demo photos are downloaded by the demo importer — not bundled in the zip.</p>
 ```
 
 ---
