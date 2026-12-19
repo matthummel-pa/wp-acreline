@@ -3,7 +3,7 @@ Contributors: matthummel
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,11 @@ POST `keystone/v1/bookings` creates a Booking post in Requested status. Nothing 
 Use `?listing_id=123` (listing post ID). Do not use `?listing=123` as a public query.
 
 == Changelog ==
+
+= 1.0.2 =
+* Functions now use the plugin's own prefix: acreline_core_register_post_types() and acreline_core_create_booking_request(). The old keystone_core_ names still work and log a deprecation notice.
+* The showing rate limit unslashes and sanitizes the visitor IP before hashing it.
+* Tested up to WordPress 7.2.
 
 = 1.0.1 =
 * Bookings are no longer listed in the REST API (/wp-json/wp/v2/booking). They are edited in wp-admin only.

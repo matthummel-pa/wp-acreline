@@ -2,7 +2,7 @@
 
 defined('ABSPATH') || exit;
 
-function keystone_core_register_post_types(): void
+function acreline_core_register_post_types(): void
 {
     register_post_type('listing', [
         'labels' => [
@@ -69,7 +69,7 @@ function keystone_core_register_post_types(): void
     ]);
 }
 
-add_action('init', 'keystone_core_register_post_types');
+add_action('init', 'acreline_core_register_post_types');
 
 add_filter('request', static function (array $vars): array {
     foreach (['listing', 'agent'] as $var) {
