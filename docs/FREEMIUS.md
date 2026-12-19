@@ -122,7 +122,7 @@ This repo cannot create the product. In the Freemius dashboard:
 ## Releasing a version
 
 1. Bump `Version:` in `style.css` and `Stable tag` in `readme.txt` together. Add a short note to `CHANGELOG.md`.
-2. Merge to `main`, then tag: `git tag v1.5.14 && git push origin v1.5.14` (the tag must match `style.css`).
+2. Merge to `main`, then tag: `git tag v1.6.0 && git push origin v1.6.0` (the tag must match `style.css`).
 3. `.github/workflows/release-freemius.yml` builds `dist-theme/acreline.zip` (Pro) and `dist-theme/acreline-free.zip` and, on a tag, attaches both to the GitHub Release and uploads the Pro zip to Freemius as **pending**. Freemius generates its own free version from that upload. Actions → Release (GitHub + Freemius) → Run workflow is a dry run: it builds and checks the zip and does not publish.
 4. In Freemius → **Deployment**, download both the free and Pro versions Freemius generated, install each on a staging site, check the free one has no Block Generator and only three color styles, then set the release mode to **Released** (or **Beta**).
 

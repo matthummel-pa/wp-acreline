@@ -3,7 +3,7 @@ Contributors: matthummel
 Requires at least: 6.6
 Tested up to: 7.0.1
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,9 @@ POST `keystone/v1/bookings` creates a Booking post in Requested status. Nothing 
 Use `?listing_id=123` (listing post ID). Do not use `?listing=123` as a public query.
 
 == Changelog ==
+
+= 1.0.1 =
+* Bookings are no longer listed in the REST API (/wp-json/wp/v2/booking). They are edited in wp-admin only.
 
 = 1.0.0 =
 * First public companion plugin for marketplace packs.
