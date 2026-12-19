@@ -82,6 +82,7 @@
 				<element value="acreline"/>
 				<element value="acreline-core"/>
 				<element value="acreline-demo-bar"/>
+				<element value="acreline-installer"/>
 				<element value="theme-desk"/>
 			</property>
 		</properties>

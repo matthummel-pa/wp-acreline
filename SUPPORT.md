@@ -26,6 +26,15 @@ Open **`Documentation/index.html`** in the seller pack first. That hub is what T
 
 **Free and Pro.** Every install gets the guides, the system report, and the changelog under **Appearance → Theme Settings → Support**. Free-version questions and bug reports go to [GitHub issues](https://github.com/matthummel-pa/wp-acreline/issues). **Acreline Pro** adds **Theme Settings → Support → Create a ticket** ([Theme Desk](https://github.com/matthummel-pa/wp-theme-desk)): tickets are emailed to the support address on your receipt and saved on the site with a reference. In the free version that screen shows a short note instead of the form. An expired Pro license keeps the Pro features but ends updates and ticket support. There is no live chat. Envato item support still follows that marketplace’s channel. Demo phones are `555` numbers (office `(555) 010-0455`). Demo emails use `@acreline-concept.test` and do not reach a real inbox.
 
+## Upload rejected as too large
+
+The theme zip is about 14 MB because it carries its compiled assets and framework (no Composer or npm on your host). Hosts that cap uploads at 2 or 8 MB reject it with "The uploaded file exceeds the upload_max_filesize directive" or a 413 error. Two ways around it:
+
+1. **Acreline Installer (easiest).** Download [`acreline-installer.zip`](https://github.com/matthummel-pa/wp-acreline/releases/latest/download/acreline-installer.zip) (8 KB). Plugins → Add New → Upload Plugin, activate it, then **Appearance → Install Acreline** → Install Acreline. WordPress downloads the free theme from GitHub on the server, so the upload limit does not apply. Delete the plugin afterwards. Pro buyers: install free this way, then enter your license under Appearance → Account.
+2. **File Manager or SFTP.** Extract `acreline.zip` on your computer and upload the `acreline` folder into `wp-content/themes/`, or upload the zip with your host's File Manager and extract it there.
+
+Asking your host to raise `upload_max_filesize` and `post_max_size` above 20M also works.
+
 ## Almost no plugins
 
 The theme zip is enough. Optional **Acreline Core** (listings survive a theme switch) and **Acreline Child** (CSS survives parent updates). Native SEO tags yield to Yoast / Rank Math / SEOPress / AIOSEO. Do not install ACF or Elementor to make fields appear — they are already metaboxes.

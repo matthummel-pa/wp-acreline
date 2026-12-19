@@ -21,6 +21,7 @@ SLUG="acreline"
 OUT_DIR="${OUT:-$THEME_DIR/dist-theme}"
 STAGE_PARENT="$(mktemp -d)"
 STAGE="$STAGE_PARENT/$SLUG"
+trap 'rm -rf "$STAGE_PARENT"' EXIT
 
 echo "==> Building theme assets (npm run build)"
 ( cd "$THEME_DIR" && npm run build )
@@ -43,11 +44,31 @@ done
 echo "==> Installing production Composer dependencies (--no-dev)"
 ( cd "$STAGE" && composer install --no-dev --optimize-autoloader --no-interaction --no-progress )
 
+# Keep the zip small enough for common host upload limits. Third-party test suites,
+# fixtures, docs and CI config never run on a WordPress site; licenses stay.
+echo "==> Pruning vendor/ files that never run on a site"
+find "$STAGE/vendor" -mindepth 3 \( -type d -o -type f \) \
+  \( -name tests -o -name Tests -o -name test -o -name __fixtures__ -o -name docs -o -name .git -o -name .github -o -name examples \) \
+  -prune -exec rm -rf {} +
+find "$STAGE/vendor" -type f \
+  \( \( -iname '*.md' ! -iname 'licen[cs]e*' \) -o -name 'phpunit.xml*' -o -name 'phpstan*.neon*' -o -name 'psalm*.xml' \
+     -o -name '.gitattributes' -o -name '.gitignore' -o -name '.editorconfig' \) -delete
+# Fail the build if pruning removed a file Composer loads (classmap or always-loaded files).
+php -r '
+  $missing = [];
+  foreach (["autoload_classmap.php", "autoload_files.php"] as $name) {
+    $path = $argv[1]."/".$name;
+    if (! is_file($path)) continue;
+    $missing = array_merge($missing, array_filter(require $path, fn ($file) => ! is_file($file)));
+  }
+  if ($missing) { fwrite(STDERR, "ERROR: pruned autoloaded files:\n".implode("\n", array_slice($missing, 0, 10))."\n"); exit(1); }
+' "$STAGE/vendor/composer"
+
 echo "==> Creating Pro zip"
 mkdir -p "$OUT_DIR"
 ZIP="$OUT_DIR/$SLUG.zip"
 rm -f "$ZIP"
-( cd "$STAGE_PARENT" && zip -rqX "$ZIP" "$SLUG" -x '*.DS_Store' )
+( cd "$STAGE_PARENT" && zip -rq9X "$ZIP" "$SLUG" -x '*.DS_Store' )
 
 echo "==> Creating free zip (no __premium_only paths)"
 FREE_ZIP="$OUT_DIR/$SLUG-free.zip"
@@ -58,7 +79,7 @@ if find "$STAGE" -path "$STAGE/vendor" -prune -o -name '*__premium_only*' -print
   echo "ERROR: __premium_only paths outside app/ or resources/ are not stripped by this script." >&2
   exit 1
 fi
-( cd "$STAGE_PARENT" && zip -rqX "$FREE_ZIP" "$SLUG" -x '*.DS_Store' )
+( cd "$STAGE_PARENT" && zip -rq9X "$FREE_ZIP" "$SLUG" -x '*.DS_Store' )
 rm -rf "$STAGE_PARENT"
 
 echo "==> Created $ZIP ($(du -h "$ZIP" | cut -f1))"

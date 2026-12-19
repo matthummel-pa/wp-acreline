@@ -3,7 +3,7 @@ Contributors: matthummel
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, custom-colors, custom-logo, custom-menu, featured-images, footer-widgets, sticky-post, theme-options, threaded-comments, translation-ready
@@ -75,6 +75,8 @@ This theme ships compiled Vite assets and an Acorn/Sage vendor tree. The directo
 4. Go to Appearance → Theme Settings → Office setup and walk through identity, colors, and the optional demo.
 5. Appearance → Customize → Identity and Site Identity (logo) for anything you skipped. No page builder.
 6. Tools → Seed Acreline demo remains available if you prefer to load inventory outside the wizard.
+
+Upload rejected as too large? The theme zip is about 14 MB and some hosts cap uploads at 2 or 8 MB. Install the small Acreline Installer plugin instead (`acreline-installer.zip` on the GitHub release): activate it, then press Install Acreline under Appearance. It downloads the free theme on the server, so the upload limit does not apply. Or extract the zip into `wp-content/themes/` with your host's File Manager or SFTP.
 
 Store zips already include `public/build` and `vendor`. After a git clone run `npm run build` and `composer install --no-dev`. Full ThemeForest documentation: Documentation/index.html in the seller pack.
 
@@ -161,6 +163,10 @@ Original house mark and horizontal lockup (not NAR / HUD / MLS artwork):
 Upload your office logo under Customize → Site Identity. Colors: Forest sample ink #141210, paper #f5f4f1, accent #1f6b4a. Footer “Equal Housing Opportunity (concept)” is sample copy — use official artwork on a licensed office. See docs/marketplace/branding.html (Documentation/branding.html in the seller pack).
 
 == Changelog ==
+
+= 1.6.3 =
+* New: Acreline Installer, a small plugin for hosts that reject the theme upload as too large. It downloads the free theme from GitHub on the server, so no upload limit applies.
+* The theme zip is smaller (about 14 MB instead of 16 MB): framework test files and docs are left out, and the theme screenshot is lighter.
 
 = 1.6.2 =
 * Fixes the Freemius upload: the license snippet now has the product id and public key written out, so Freemius accepts the zip.
