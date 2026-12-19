@@ -48,17 +48,17 @@ require $composer;
 */
 
 if (! defined('ACRELINE_FREEMIUS_ID')) {
-    define('ACRELINE_FREEMIUS_ID', '');
+    define('ACRELINE_FREEMIUS_ID', '48939');
 }
 
 if (! defined('ACRELINE_FREEMIUS_PUBLIC_KEY')) {
-    define('ACRELINE_FREEMIUS_PUBLIC_KEY', '');
+    define('ACRELINE_FREEMIUS_PUBLIC_KEY', 'pk_bb4503a204f93db9c1c17e3198051');
 }
 
 // Checkout plan. Cobble's shop overlay opens one plan and picks the price by license count.
-// Paste the numeric id from Freemius → Plans. Leave empty until the product exists.
+// Pro plan id from Freemius → Plans (the Free plan is 86432).
 if (! defined('ACRELINE_FREEMIUS_PLAN_ID')) {
-    define('ACRELINE_FREEMIUS_PLAN_ID', '');
+    define('ACRELINE_FREEMIUS_PLAN_ID', '86437');
 }
 
 // If Freemius gives each license tier its own plan id, paste those here.
