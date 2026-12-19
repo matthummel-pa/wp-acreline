@@ -1019,6 +1019,8 @@ add_action('enqueue_block_editor_assets', function (): void {
         'themeUri' => get_template_directory_uri(),
         'partnerDefaults' => PartnerLogos::themeFilePartners(),
         'customBlocks' => ks_get_custom_block_definitions(),
+        // The Custom Block only shows in the inserter with Acreline Pro (Block Generator).
+        'isPro' => acreline_is_pro(),
         'restUrl' => rest_url('acreline/v1/'),
         'nonce' => wp_create_nonce('wp_rest'),
     ]);

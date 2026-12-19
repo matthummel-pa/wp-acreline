@@ -2421,7 +2421,8 @@ registerBlockType('acreline/custom', {
     description: __('A block created via Tools → Block Generator.', 'acreline'),
     category: 'acreline',
     icon: 'lightbulb',
-    supports: acreSupports,
+    // Free version: saved custom blocks still render and edit, but the block is not offered in the inserter.
+    supports: { ...acreSupports, inserter: Boolean((window.ACRELINE_BLOCKS || {}).isPro) },
     attributes: {
         blockId: { type: 'string', default: '' },
         fields:  { type: 'object', default: {} },
