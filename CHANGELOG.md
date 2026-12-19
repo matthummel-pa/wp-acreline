@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1
+
+- **Freemius connected** — `functions.php` now carries the Acreline product id (`48939`), its public key, and the Pro plan id (`86437`). In 1.6.0 these were empty, so `acreline_fs()` stayed off and a zip delivered by Freemius had no license screen and no Freemius updates. The concept demo stays unlicensed because the demo-bar plugin defines an empty id first. The secret key is not in the repo.
+
 ## 1.6.0
 
 - **Free and Pro** — Acreline ships in two versions through Freemius. The free version has every template, all 32 blocks, listings, agents, showing requests, the setup wizard, and three color styles (Forest, Navy, Charcoal) with custom accent, paper, and ink. **Acreline Pro** adds five more color styles, seven more fonts, Tools → Block Generator, and support tickets on Theme Settings. Pro code lives in `app/pro__premium_only/`; Freemius strips it to make the free version, and `bin/build-theme-zip.sh` now also writes `dist-theme/acreline-free.zip`. A Pro site that drops back to free keeps its pages; Pro colors and fonts fall back to Forest and Inter. See `docs/FREEMIUS.md`.
