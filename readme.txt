@@ -3,7 +3,7 @@ Contributors: matthummel
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, custom-colors, custom-logo, custom-menu, featured-images, footer-widgets, sticky-post, theme-options, threaded-comments, translation-ready
@@ -164,9 +164,12 @@ Upload your office logo under Customize → Site Identity. Colors: Forest sample
 
 == Changelog ==
 
-= 1.6.2 =
+= 1.6.3 =
 * New: Acreline Installer, a small plugin for hosts that reject the theme upload as too large. It downloads the free theme from GitHub on the server, so no upload limit applies.
 * The theme zip is smaller (about 14 MB instead of 16 MB): framework test files and docs are left out, and the theme screenshot is lighter.
+
+= 1.6.2 =
+* Fixes the Freemius upload: the license snippet now has the product id and public key written out, so Freemius accepts the zip.
 
 = 1.6.1 =
 * Connects the theme to the Acreline product on Freemius, so license activation and Freemius updates work in the zips Freemius delivers.

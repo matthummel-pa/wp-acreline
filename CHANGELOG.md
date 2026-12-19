@@ -1,9 +1,13 @@
 # Changelog
 
-## 1.6.2
+## 1.6.3
 
 - **Acreline Installer** — Some hosts cap uploads at 2 or 8 MB, so Appearance → Themes → Upload Theme rejected the 16 MB theme zip. The new `plugins/acreline-installer` plugin (8 KB zip, `acreline-installer.zip` on each release) adds **Appearance → Install Acreline**: one button downloads `acreline-free.zip` from the latest GitHub release with WordPress's own `Theme_Upgrader`, server to server, so no upload limit applies. It checks for PHP 8.3+ and WordPress 6.6+ first, asks for FTP details on hosts without direct file access, and links to Activate when done. `bin/pack-installer.sh` builds it and `deploy.yml` attaches it to the numbered release and `theme-latest`.
 - **Smaller theme zip** — `bin/build-theme-zip.sh` drops third-party test suites, fixtures, docs, `.git` folders and CI config from `vendor/` (licenses stay), checks that every file in the Composer classmap is still there, and zips at maximum compression. `screenshot.png` is a 256-colour PNG (1.06 MB → 365 kB, still 1200 × 900). The free zip goes from 16.2 MB to about 14 MB.
+
+## 1.6.2
+
+- **Freemius upload** — Freemius rejected the 1.6.1 zip ("The SDK integration snippet must be included in the functions.php file"). Its deployment scanner reads the `fs_dynamic_init()` array straight from `functions.php` and cannot resolve the `ACRELINE_FREEMIUS_ID` / `ACRELINE_FREEMIUS_PUBLIC_KEY` constants there, so the array now has the product id and public key written out. The constants still decide whether Freemius starts, so the concept demo stays unlicensed.
 
 ## 1.6.1
 
