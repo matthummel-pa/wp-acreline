@@ -129,18 +129,18 @@ CI (`.github/workflows/deploy.yml`) runs these scripts and publishes `acreline.z
 
 `README.md` is dual-audience: **zip buyers first**, Sage developers second. Do not turn it into a Keystone Homes / yarn / Bud template. Do not make `composer install` / `npm run build` the first install path.
 
-Keep this outline (see the file):
+Matt (19 Dec 2026): README.md follows the **same section structure as `wp-cobbleandcandle`'s README**, with Acreline's own content. Keep this outline:
 
-1. One-line product (search → listings → agent → showing), then Sage in one line
-2. Table: demo, support, author, **`acreline`** folder, GitHub `matthummel-pa/wp-acreline`
-3. Fiction-only callout (555 phones, `@acreline-concept.test`)
-4. **Install from a marketplace zip** — extract outer pack, upload inner `acreline.zip`, Identity, optional child + Core. Host: WordPress 6.6+, PHP 8.3+, no Composer/npm
-5. Who it is for / what you get
-6. **Local development (this git repo)** — `bin/setup-wp.sh`, then `npm run build`
-7. Package scripts (`bin/build-theme-zip.sh`, `bin/build-install-pack.sh`) — versioned zip as `acreline-<version>.zip`, not a stale `1.2.0`
-8. Updates — Freemius for shop buyers once `docs/FREEMIUS.md` constants are filled in; GitHub `theme-latest` for author and concept-demo installs (empty product id)
-9. Template map
-10. License GPLv2+
+1. Banner, then a badge row (version, WordPress, PHP, Sage, Tailwind, Vite, CI workflow badges, license)
+2. `# Acreline`, a bold one-line pitch, what changed in the latest release, and the series / three-readers paragraph
+3. Screenshot table (2 × 2, more screens in a `<details>`), then a `>` note with the capture date
+4. `## At a glance` table · `## Contents`
+5. `## Why I built it` · `## Features` (`<details>` groups) · `## Custom Gutenberg blocks` (+ `### How they are built`)
+6. `## Architecture` (diagram, request path, theme ↔ plugin table, extension points) · `## How it was built` · `## Engineering practices` · `## What I learned`
+7. `## Local development` · `## Deploy` (release flow, updates, Freemius, first buyer install: outer pack → inner `acreline.zip`, no Composer/npm on the host)
+8. `## Repo map` · `## Related repos` · `## Credits and license` (GPLv2+, links to CREDITS, SUPPORT, FREEMIUS, buyer docs)
+
+When the README layout changes, copy the old file to `docs/archive/README-<date>-v<version>.md`.
 
 Also:
 
