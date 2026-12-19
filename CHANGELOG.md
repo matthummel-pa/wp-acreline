@@ -3,6 +3,13 @@
 ## 1.6.0
 
 - **Free and Pro** — Acreline ships in two versions through Freemius. The free version has every template, all 32 blocks, listings, agents, showing requests, the setup wizard, and three color styles (Forest, Navy, Charcoal) with custom accent, paper, and ink. **Acreline Pro** adds five more color styles, seven more fonts, Tools → Block Generator, and support tickets on Theme Settings. Pro code lives in `app/pro__premium_only/`; Freemius strips it to make the free version, and `bin/build-theme-zip.sh` now also writes `dist-theme/acreline-free.zip`. A Pro site that drops back to free keeps its pages; Pro colors and fonts fall back to Forest and Inter. See `docs/FREEMIUS.md`.
+- **Free build** — Freemius only strips *files* whose names end in `__premium_only`; a folder with that suffix is not enough. `style.css` now lists `@fs_premium_only /app/pro__premium_only/`, so the Block Generator and ticket code are left out of the free zip Freemius builds. See [Freemius: software licensing](https://freemius.com/help/documentation/wordpress-sdk/integration/software-licensing/).
+- **Home schema** — The home page printed `RealEstateAgent` JSON-LD with the concept demo's fixed 555 phone and Concept Way address on every site, and used `esc_js()` inside JSON (invalid `\'`). It now uses the brand, tagline, phone, email, and address from Customize → Identity, and adds the "(Concept Demo)" name only while demo chrome is on. All JSON-LD uses `wp_json_encode()` with `JSON_HEX_TAG`.
+- **Block Generator** — Block titles and field labels with an apostrophe were saved with a backslash (`O\'Neil`). `$_POST` is now unslashed before sanitizing.
+- **Code standards** — Request input is unslashed and sanitized in the setup wizard, listing links, demo pages, and showing rate limits. Temporary image files are removed with `wp_delete_file()`. Translator comments on strings with placeholders. The agent star row has `role="img"` so its label is read. `wp-review` reports 0 errors on the changed lines; Pint and PHPStan level 5 pass.
+- **WordPress 7.2** — Tested up to 7.2 (released 8 Dec 2026) on PHP 8.3 with `WP_DEBUG` on, in Free and Pro mode. `readme.txt` tags now match `style.css`.
+- **Admin copy** — Remaining "Acreline Settings" and "Acreline Support" labels (Customizer, setup wizard, docs, demo guide) now say Appearance → Theme Settings.
+- **Docs** — README, `SUPPORT.md`, buyer docs, and the support/changelog pages updated for Free and Pro. README and shop screenshots recaptured from the live demo (`docs/marketplace/screenshots/live/` and `shop/`).
 - **Tooling** — Claude Code is the only agent setup. `.cursor/` is gone and `.claude/` is the one place for rules and skills.
 
 ## 1.5.15

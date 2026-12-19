@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Acreline Theme Settings — Appearance → Acreline Settings.
+ * Acreline Theme Settings — Appearance → Theme Settings.
  *
  * Polished tabbed admin page for customising display options, labels, and
  * feature toggles. All values are stored as a single serialised option
@@ -179,7 +179,7 @@ function ks_public_settings(): array
 }
 
 /**
- * Optional showing-form fields gated by Acreline Settings → Bookings.
+ * Optional showing-form fields gated by Theme Settings → Bookings.
  *
  * @param  string  $idPrefix  Element id prefix (`show` on the Blade form, `sf` on the block form).
  */
@@ -249,7 +249,7 @@ function ks_booking_extra_fields_html(string $idPrefix = 'show'): string
 }
 
 /**
- * Keys rendered (and therefore posted) on each Acreline Settings tab.
+ * Keys rendered (and therefore posted) on each Theme Settings tab.
  *
  * @return array<string, list<string>>
  */

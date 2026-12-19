@@ -24,7 +24,7 @@ Open **`Documentation/index.html`** in the seller pack first. That hub is what T
 | Author | [matthummel.com](https://matthummel.com/) |
 | Concept office form (demo only) | [Contact on the demo](https://acreline.matthummel.com/contact/) |
 
-Installed sites can file a ticket from **Appearance → Theme Settings → Create a ticket**. That screen is [Theme Desk](https://github.com/matthummel-pa/wp-theme-desk). Tickets are emailed to matt@matthummel.com and saved on the site with a reference. The same screen shows the latest changelog and the support note. There is no live chat. Envato item support still follows that marketplace’s channel. Demo phones are `555` numbers (office `(555) 010-0455`). Demo emails use `@acreline-concept.test` and do not reach a real inbox.
+**Free and Pro.** Every install gets the guides, the system report, and the changelog under **Appearance → Theme Settings → Support**. Free-version questions and bug reports go to [GitHub issues](https://github.com/matthummel-pa/wp-acreline/issues). **Acreline Pro** adds **Theme Settings → Support → Create a ticket** ([Theme Desk](https://github.com/matthummel-pa/wp-theme-desk)): tickets are emailed to the support address on your receipt and saved on the site with a reference. In the free version that screen shows a short note instead of the form. An expired Pro license keeps the Pro features but ends updates and ticket support. There is no live chat. Envato item support still follows that marketplace’s channel. Demo phones are `555` numbers (office `(555) 010-0455`). Demo emails use `@acreline-concept.test` and do not reach a real inbox.
 
 ## Almost no plugins
 
@@ -32,14 +32,14 @@ The theme zip is enough. Optional **Acreline Core** (listings survive a theme sw
 
 ## Custom fields and the block editor
 
-Identity, colors, header, typography, and logo: **Appearance → Customize**. Compliance tools (brokerage legal name, Fair Housing, IDX slots, form consent) are under Customize → Compliance or **Appearance → Acreline Settings → Compliance** — not legal advice; see `docs/marketplace/compliance.html`. Homepage Ken Burns photo animation and mobile listing-search tilt are under Customize → Header and **Appearance → Acreline Settings → General** (`ks_hero_ken_burns` on, `ks_hero_search_tilt` on) — both screens share the saved values. Marketing pages and posts use the **Gutenberg block editor** (32 custom blocks). Listing, agent, and booking CPTs use classic metaboxes. Editing theme files does not change live posts.
+Identity, colors, header, typography, and logo: **Appearance → Customize**. Compliance tools (brokerage legal name, Fair Housing, IDX slots, form consent) are under Customize → Compliance or **Appearance → Theme Settings → Compliance** — not legal advice; see `docs/marketplace/compliance.html`. Homepage Ken Burns photo animation and mobile listing-search tilt are under Customize → Header and **Appearance → Theme Settings → General** (`ks_hero_ken_burns` on, `ks_hero_search_tilt` on) — both screens share the saved values. Marketing pages and posts use the **Gutenberg block editor** (32 custom blocks, plus your own from the Pro Block Generator). Listing, agent, and booking CPTs use classic metaboxes. Editing theme files does not change live posts.
 
 ## Before you file an issue
 
 1. Confirm the theme folder is still `acreline` and you ran `npm run build` (or installed a zip that already includes `public/build`).
 2. After Blade edits, clear Acorn views: `wp acorn view:clear --allow-root`.
 3. Identity, colors, and the header live under **Appearance → Customize**.
-4. Include WordPress version, PHP version, theme version, and whether Acreline Core is active.
+4. Include WordPress version, PHP version, theme version, Free or Pro, and whether Acreline Core is active. **Theme Settings → Support** has a system report you can copy.
 5. For block editor issues (blank canvas, SSR preview errors), confirm Acorn booted: `wp acorn key:generate` if needed.
 
 ## What this theme does not do
@@ -52,7 +52,7 @@ Identity, colors, header, typography, and logo: **Appearance → Customize**. Co
 
 ## Marketplace buyers
 
-If you bought a pack (theme + child + Acreline Core), start with **Documentation/index.html**. ThemeForest questions go through that marketplace’s channel. Own-site purchases use Freemius: the license and account screen is under **Appearance** once the product is configured (`docs/FREEMIUS.md`). GitHub issues are still welcome for reproducible theme bugs.
+If you bought a pack (theme + child + Acreline Core), start with **Documentation/index.html**. ThemeForest questions go through that marketplace’s channel. Own-site downloads and Pro purchases use Freemius: the license and account screen is under **Appearance** once the product is configured (`docs/FREEMIUS.md`). The free download is the same theme without `app/pro__premium_only/`; activating a Pro license installs the Pro build over it and keeps your content and settings. GitHub issues are still welcome for reproducible theme bugs.
 
 Shop links stay [matthummel.com/shop](https://matthummel.com/shop/) and [matthummel.com/product/acreline](https://matthummel.com/product/acreline/).
 

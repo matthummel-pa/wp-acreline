@@ -98,11 +98,11 @@ Customize → Identity → uncheck “Show concept demo banner and author badge.
 
 = How do I turn off the homepage hero animation? =
 
-Appearance → Acreline Settings → General, or Customize → Header → uncheck “Animate homepage hero image.” The photo stays; it no longer pans. Reduced-motion visitors already see a still cover. Both screens store the same value.
+Appearance → Theme Settings → General, or Customize → Header → uncheck “Animate homepage hero image.” The photo stays; it no longer pans. Reduced-motion visitors already see a still cover. Both screens store the same value.
 
 = How do I turn off listing-search tilt on phones? =
 
-Appearance → Acreline Settings → General, or Customize → Header → uncheck “Tilt listing search on mobile.” On by default. The homepage search panel gently follows device tilt. It does nothing on desktop, without sensors, if permission is denied, or if the visitor prefers reduced motion. iPhone may ask for motion access.
+Appearance → Theme Settings → General, or Customize → Header → uncheck “Tilt listing search on mobile.” On by default. The homepage search panel gently follows device tilt. It does nothing on desktop, without sensors, if permission is denied, or if the visitor prefers reduced motion. iPhone may ask for motion access.
 
 = Where do listings live? =
 
@@ -164,6 +164,10 @@ Upload your office logo under Customize → Site Identity. Colors: Forest sample
 
 = 1.6.0 =
 * Acreline now comes in two versions on Freemius: a free download and Acreline Pro. Free has every template, all 32 blocks, listings, agents, showings, and three color styles. Pro adds five more color styles, seven more fonts, the Block Generator, and support tickets.
+* Fix: the free download no longer includes the Pro folder (Freemius needs it listed in style.css).
+* Fix: home page structured data uses your own name, phone, email, and address instead of the demo office.
+* Fix: Block Generator titles and labels with an apostrophe no longer get a backslash.
+* Tested up to WordPress 7.2.
 
 = 1.5.15 =
 * Fix: the email and select fields on the dark "get new listings" panel showed dark text on a dark field (1.36:1). They are white on dark again.

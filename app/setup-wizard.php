@@ -427,7 +427,7 @@ function ks_wizard_step_compliance(): void
     echo esc_html__('Require consent checkbox on showing and contact forms', 'acreline').'</label></p>';
     echo '<p><label><input type="checkbox" name="ks_show_license_footer" value="1" '.checked(Compliance::flag('ks_show_license_footer'), true, false).'> ';
     echo esc_html__('Show brokerage ID in the footer when fields are filled', 'acreline').'</label></p>';
-    echo '<p class="ks-wizard__note">'.esc_html__('MLS/IDX disclaimer, custom Fair Housing copy, and SMS language live under Customize → Compliance or Appearance → Acreline Settings → Compliance. REALTOR® is a trademark — use it only if you are a member.', 'acreline').'</p>';
+    echo '<p class="ks-wizard__note">'.esc_html__('MLS/IDX disclaimer, custom Fair Housing copy, and SMS language live under Customize → Compliance or Appearance → Theme Settings → Compliance. REALTOR® is a trademark — use it only if you are a member.', 'acreline').'</p>';
 }
 
 function ks_wizard_step_colors(): void

@@ -271,7 +271,7 @@ class Compliance
     }
 
     /**
-     * Save theme_mods from the Acreline Settings Compliance tab or the setup wizard.
+     * Save theme_mods from the Theme Settings Compliance tab or the setup wizard.
      *
      * @param  array<string, mixed>  $raw
      * @param  list<string>|null  $only  Limit to these keys (wizard). Null = all defaults.

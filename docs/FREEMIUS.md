@@ -13,7 +13,7 @@ An expired Pro license stops updates and support. Pro features keep working as l
 
 This repo is the Pro build. You upload only the Pro zip. Freemius generates the free zip from it.
 
-- Pro-only code lives in `app/pro__premium_only/`. Freemius removes every file or folder whose name ends in `__premium_only` from the free version. Keep Pro code in that folder; do not sprinkle `is__premium_only()` blocks through Blade.
+- Pro-only code lives in `app/pro__premium_only/`. Freemius's deployment removes every *file* whose name ends in `__premium_only` (before the extension) from the free version. A folder name with that suffix is not documented as enough, so `style.css` also lists the folder with `@fs_premium_only /app/pro__premium_only/` ([software licensing docs](https://freemius.com/help/documentation/wordpress-sdk/integration/software-licensing/)). Add any new Pro folder to that line. Keep Pro code in that folder; do not sprinkle `is__premium_only()` blocks through Blade.
 - `functions.php` loads `app/pro__premium_only/pro.php` only when `acreline_is_pro()` is true. That is the one gate: Pro folder present, and (when Freemius is configured) `can_use_premium_code()` true. With Freemius off (dev checkout, concept demo) the Pro folder alone turns Pro on.
 - Freemius changes `'is_premium' => true` to `false` in the free version it generates.
 - Pro adds choices through filters (`acreline/color_schemes`, `acreline/fonts`). Free code never calls a Pro function directly; it checks `acreline_is_pro()` or `function_exists()`.

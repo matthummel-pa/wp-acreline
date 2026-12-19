@@ -146,7 +146,7 @@ add_action('customize_register', function (WP_Customize_Manager $wp_customize) {
     ]);
     $wp_customize->add_control('ks_show_style_switcher', [
         'label' => __('Show front-end color style switcher', 'acreline'),
-        'description' => __('The floating “Colors” chip on the public site. On by default for the concept demo. Turn off for a buyer site. Same control as Appearance → Acreline Settings → General.', 'acreline'),
+        'description' => __('The floating “Colors” chip on the public site. On by default for the concept demo. Turn off for a buyer site. Same control as Appearance → Theme Settings → General.', 'acreline'),
         'section' => 'ks_colors',
         'type' => 'checkbox',
     ]);
