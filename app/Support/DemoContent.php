@@ -15,15 +15,24 @@ class DemoContent
     {
         return self::findId('page', 'home') > 0
             && self::findId('page', 'listings') > 0
-            && self::findId(Catalog::LISTING, 'wheatland-farmhouse') > 0;
+            && self::findId(Catalog::LISTING, 'north-ridge-porch-colonial') > 0;
     }
 
     public static function maybeSeed(): void
     {
-        if (self::isComplete()) {
-            if (! get_option(self::OPTION)) {
-                update_option(self::OPTION, '1');
+        // Seeded once already: an owner who deletes a sample listing or page should not
+        // see it come back on the next request.
+        if (get_option(self::OPTION)) {
+            if (! get_option('ks_demo_heroes_v1') || ! get_option('ks_demo_heroes_v2')) {
+                self::attachHeroImages();
+                update_option('ks_demo_heroes_v1', '1');
+                update_option('ks_demo_heroes_v2', '1');
             }
+
+            return;
+        }
+        if (self::isComplete()) {
+            update_option(self::OPTION, '1');
             if (! get_option('ks_demo_heroes_v1') || ! get_option('ks_demo_heroes_v2')) {
                 self::attachHeroImages();
                 update_option('ks_demo_heroes_v1', '1');
@@ -58,6 +67,7 @@ class DemoContent
         self::permalinks();
         self::pages();
         self::posts();
+        self::retireOldSamples();
         self::cpts();
         self::menus();
         self::attachHeroImages();
@@ -274,6 +284,34 @@ class DemoContent
         }
     }
 
+    /**
+     * Sample listings from before 1.6.0 (farm and land heavy). Moved to the trash, not
+     * deleted, and only when the post still carries its seeded sample MLS number, so a
+     * listing an owner reused for real inventory is left alone.
+     */
+    public static function retireOldSamples(): void
+    {
+        $retired = [
+            'baltimore-pike-brick-farmhouse' => 'SC-1001',
+            'marsh-creek-land-parcel' => 'SC-1002',
+            'wheatland-farmhouse' => 'SC-1003',
+            'seminary-ridge-cottage' => 'SC-1004',
+            'rock-creek-grazing-land' => 'SC-1005',
+            'oak-ridge-orchard-farm' => 'SC-1006',
+            'herr-homestead' => 'SC-1007',
+            'table-rock-view-lot' => 'SC-1008',
+            'meadowview-ranch-home' => 'SC-1009',
+            'mill-creek-country-store-parcel' => 'SC-1010',
+            'spring-valley-colonial' => 'SC-1011',
+        ];
+        foreach ($retired as $slug => $mls) {
+            $id = self::findId(Catalog::LISTING, $slug);
+            if ($id > 0 && (string) Catalog::getMeta($id, 'mls_number', '') === $mls) {
+                wp_trash_post($id);
+            }
+        }
+    }
+
     public static function attachHeroImages(): void
     {
         $pages = [
@@ -354,7 +392,7 @@ class DemoContent
             }
         }
         if ($path === '') {
-            return 0;
+            return $key === 'home' ? self::sideloadRemote(HeroImage::DEFAULT, $title, $parentId, HeroImage::bundledAlt('home')) : 0;
         }
 
         if (! function_exists('media_handle_sideload')) {
@@ -391,6 +429,127 @@ class DemoContent
         return (int) $id;
     }
 
+    /**
+     * Sample photos in the seed files are Unsplash URLs. They are not shipped in the zip;
+     * loading sample content copies each one into this site's media library once, so
+     * visitors never request images from a third party.
+     */
+    public static function isRemoteSample(string $url): bool
+    {
+        return str_starts_with($url, 'https://images.unsplash.com/');
+    }
+
+    /**
+     * Download a sample photo into the media library. Returns the attachment ID, or 0.
+     * Reuses an earlier copy (matched by title) so re-seeding does not duplicate files.
+     */
+    public static function sideloadRemote(string $url, string $title, int $parentId = 0, string $alt = ''): int
+    {
+        if (! self::isRemoteSample($url)) {
+            return 0;
+        }
+
+        $existing = get_posts([
+            'post_type' => 'attachment',
+            'title' => $title,
+            'posts_per_page' => 1,
+            'post_status' => 'inherit',
+            'fields' => 'ids',
+        ]);
+        if ($existing) {
+            return (int) $existing[0];
+        }
+
+        if (! function_exists('media_handle_sideload')) {
+            require_once ABSPATH.'wp-admin/includes/file.php';
+            require_once ABSPATH.'wp-admin/includes/media.php';
+            require_once ABSPATH.'wp-admin/includes/image.php';
+        }
+
+        $base = (string) (preg_replace('/\?.*$/', '', $url) ?: $url);
+        $tmp = download_url($base.'?auto=format&fit=crop&w=1600&q=75&fm=jpg', 20);
+        if (is_wp_error($tmp)) {
+            return 0;
+        }
+
+        $file = [
+            'name' => sanitize_file_name(sanitize_title($title).'.jpg'),
+            'tmp_name' => $tmp,
+        ];
+        $id = media_handle_sideload($file, $parentId, $title);
+        if (is_wp_error($id)) {
+            wp_delete_file($tmp);
+
+            return 0;
+        }
+
+        wp_update_post(['ID' => (int) $id, 'post_title' => $title]);
+        update_post_meta((int) $id, '_wp_attachment_image_alt', $alt !== '' ? $alt : $title);
+
+        return (int) $id;
+    }
+
+    /**
+     * One batch of the 1.6.0 clean-up: listing and agent photos, and page hero
+     * fields, that still point at Unsplash become local attachments. Returns how many
+     * remote URLs are left.
+     */
+    public static function localizeRemoteImages(int $limit = 3): int
+    {
+        $rows = get_posts([
+            'post_type' => [Catalog::LISTING, Catalog::AGENT, 'page'],
+            'post_status' => 'any',
+            'posts_per_page' => $limit + 1,
+            'fields' => 'ids',
+            // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- one-time admin batch, a few rows per run.
+            'meta_query' => [
+                'relation' => 'OR',
+                ['key' => 'ks_image', 'value' => 'https://images.unsplash.com/', 'compare' => 'LIKE'],
+                ['key' => 'ks_hero_image', 'value' => 'https://images.unsplash.com/', 'compare' => 'LIKE'],
+            ],
+        ]);
+
+        foreach (array_slice($rows, 0, $limit) as $postId) {
+            foreach (['image', 'hero_image'] as $key) {
+                $url = (string) Catalog::getMeta((int) $postId, $key, '');
+                if (! self::isRemoteSample($url)) {
+                    continue;
+                }
+                $title = $key === 'hero_image' ? 'Hero · '.get_post_field('post_name', (int) $postId) : get_the_title((int) $postId).' · photo';
+                $local = self::sideloadRemote($url, $title, (int) $postId);
+                // A failed download clears the field so the page falls back to a local image.
+                Catalog::updateMeta((int) $postId, $key, $local > 0 ? (string) $local : '');
+            }
+        }
+
+        $pages = get_posts([
+            'post_type' => 'page',
+            'post_status' => 'any',
+            'posts_per_page' => $limit,
+            's' => 'images.unsplash.com',
+            'search_columns' => ['post_content'],
+        ]);
+        foreach ($pages as $page) {
+            $content = (string) preg_replace_callback(
+                '#"imageUrl":"(https:(?:\\\\)?/(?:\\\\)?/images\.unsplash\.com/[^"]*)"#',
+                function (array $m) use ($page): string {
+                    $url = str_replace('\\/', '/', $m[1]);
+                    $id = self::sideloadRemote($url, 'Hero · '.$page->post_name, $page->ID);
+                    $local = $id > 0 ? (string) wp_get_attachment_image_url($id, 'full') : '';
+
+                    return '"imageUrl":"'.esc_url_raw($local).'"';
+                },
+                $page->post_content
+            );
+            if ($content !== $page->post_content) {
+                wp_update_post(wp_slash(['ID' => $page->ID, 'post_content' => $content]));
+            }
+        }
+
+        // A full page batch may mean more pages are waiting; check again next time.
+        return max(0, count($rows) - $limit) + (count($pages) >= $limit ? 1 : 0);
+    }
+
     public static function cleanupDefaults(): void
     {
         foreach (['hello-world' => 'post', 'sample-page' => 'page'] as $slug => $type) {
@@ -411,6 +570,16 @@ class DemoContent
         if (array_key_exists('featured', $meta)) {
             $featured = Catalog::isFeaturedFlag($meta['featured']);
             unset($meta['featured']);
+        }
+        if (isset($meta['image']) && is_string($meta['image']) && self::isRemoteSample($meta['image'])) {
+            $existing = (string) Catalog::getMeta($id, 'image', '');
+            $local = ctype_digit($existing) ? (int) $existing : self::sideloadRemote($meta['image'], $title.' · photo', $id);
+            if ($local > 0) {
+                $meta['image'] = (string) $local;
+            } else {
+                // Keep the card on its gradient rather than hotlinking the sample photo.
+                unset($meta['image']);
+            }
         }
         foreach ($meta as $key => $value) {
             Catalog::updateMeta($id, (string) $key, $value);

@@ -105,21 +105,21 @@ class Identity
 
     public static function showDemoChrome(): bool
     {
-        return \App\ks_hero_value_on(get_theme_mod('ks_show_demo_chrome', true));
+        return \App\ks_hero_value_on(get_theme_mod('ks_show_demo_chrome', acreline_is_concept_demo()));
     }
 
     public static function showCredit(): bool
     {
-        return (bool) get_theme_mod('ks_show_credit', true);
+        return (bool) get_theme_mod('ks_show_credit', acreline_is_concept_demo());
     }
 
     /**
-     * Floating front-end color style switcher. On by default (concept demo).
+     * Floating front-end color style switcher. On by default only on the concept demo.
      */
     public static function showStyleSwitcher(): bool
     {
         if (is_customize_preview()) {
-            return \App\ks_hero_value_on(get_theme_mod('ks_show_style_switcher', true));
+            return \App\ks_hero_value_on(get_theme_mod('ks_show_style_switcher', acreline_is_concept_demo()));
         }
 
         return (string) \App\ks_setting('ks_show_style_switcher') !== '0';
@@ -351,7 +351,8 @@ class Identity
         $headerB = min(255, $p[2] + 6);
         $headerSolid = sprintf('#%02x%02x%02x', $headerR, $headerG, $headerB);
         $headerBg = sprintf('rgba(%d,%d,%d,.88)', $headerR, $headerG, $headerB);
-        $headerBgScrolled = sprintf('rgba(%d,%d,%d,.96)', $headerR, $headerG, $headerB);
+        // Solid once the page scrolls, so content never shows through the sticky header.
+        $headerBgScrolled = $headerSolid;
         $inkWash = sprintf('rgba(%d,%d,%d,.04)', $i[0], $i[1], $i[2]);
 
         $palette = ['accent' => $accent, 'paper' => $paper, 'ink' => $ink];

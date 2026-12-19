@@ -237,7 +237,7 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$args of method WP_Customize_Manager\:\:add_setting\(\) expects array\{type\?\: string, capability\?\: string, theme_supports\?\: array\<string\>\|string, default\?\: string, transport\?\: string, validate_callback\?\: callable\(\)\: mixed, sanitize_callback\?\: callable\(\)\: mixed, sanitize_js_callback\?\: callable\(\)\: mixed, \.\.\.\}, array\{default\: true, sanitize_callback\: ''App\\\\sanitize…''\} given\.$#'
 			identifier: argument.type
-			count: 4
+			count: 2
 			path: app/customizer.php
 
 		-

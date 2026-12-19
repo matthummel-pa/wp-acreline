@@ -7,6 +7,10 @@ namespace App\Support;
  */
 class HeroImage
 {
+    /**
+     * Sample home hero. Only DemoContent reads it, to copy the photo into the media
+     * library once when sample content is loaded; nothing renders this URL directly.
+     */
     public const DEFAULT = 'https://images.unsplash.com/photo-1570129477492-45c003edd2be';
 
     public const ALT = 'Sample featured property';
@@ -61,7 +65,7 @@ class HeroImage
             }
         }
 
-        $url = $raw !== '' ? $raw : self::DEFAULT;
+        $url = $raw !== '' ? $raw : self::fallbackUrl();
         $attachmentId = $raw !== '' ? (int) attachment_url_to_postid($url) : 0;
         if ($attachmentId > 0) {
             $srcset = wp_get_attachment_image_srcset($attachmentId, 'full');
@@ -102,6 +106,29 @@ class HeroImage
             .$base.'?auto=format&fit=crop&w=1200&h=2133&q=70 1200w';
     }
 
+    /**
+     * Local photo when nothing else is set: the seeded home hero if the sample content
+     * was loaded, otherwise a bundled page hero. Never a remote URL.
+     */
+    public static function fallbackUrl(): string
+    {
+        $ids = get_posts([
+            'post_type' => 'attachment',
+            'title' => 'Hero · home',
+            'posts_per_page' => 1,
+            'post_status' => 'inherit',
+            'fields' => 'ids',
+        ]);
+        if ($ids) {
+            $url = wp_get_attachment_image_url((int) $ids[0], 'full');
+            if (is_string($url) && $url !== '') {
+                return $url;
+            }
+        }
+
+        return self::bundledUrl('listings');
+    }
+
     public static function postBundledKey(string $slug): string
     {
         return match ($slug) {
@@ -140,7 +167,7 @@ class HeroImage
         $key = self::postBundledKey($slug);
         $bundled = self::bundledUrl($key !== '' ? $key : 'blog');
 
-        return $bundled !== '' ? $bundled : self::DEFAULT.'?auto=format&fit=crop&w=900&q=70';
+        return $bundled !== '' ? $bundled : self::fallbackUrl();
     }
 
     public static function cardAlt(int $postId): string

@@ -191,6 +191,35 @@ if (! function_exists('acreline_is_pro')) {
     }
 }
 
+if (! function_exists('acreline_is_concept_demo')) {
+    /**
+     * Whether this install is the author's concept demo (acreline.matthummel.com).
+     *
+     * Demo-only behavior keys off this: the fiction banner, the author credit, the
+     * front-end color switcher, and seeding sample content on the first request.
+     * Buyer sites get none of that by default; they can turn each one on in the
+     * Customizer, and load sample content from the setup wizard or Tools.
+     * True when the Acreline demo-bar plugin is active or the site runs on the demo
+     * host. Filter: acreline/is_concept_demo.
+     */
+    function acreline_is_concept_demo(): bool
+    {
+        static $isDemo = null;
+
+        if ($isDemo !== null) {
+            return $isDemo;
+        }
+
+        $host = (string) wp_parse_url(home_url(), PHP_URL_HOST);
+        $isDemo = (bool) apply_filters(
+            'acreline/is_concept_demo',
+            defined('ACDB_VERSION') || $host === 'acreline.matthummel.com'
+        );
+
+        return $isDemo;
+    }
+}
+
 if (! function_exists('acreline_upgrade_url')) {
     /**
      * Where "Get Acreline Pro" links point: Freemius pricing when configured, the shop page otherwise.

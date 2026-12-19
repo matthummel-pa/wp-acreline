@@ -750,7 +750,9 @@ class Catalog
             'lat' => (float) ($item['lat'] ?? 40),
             'lng' => (float) ($item['lng'] ?? 40),
             'grad' => (string) ($item['photo_grad'] ?? 'linear-gradient(135deg,#155539,#1f6b4a)'),
-            'image' => (string) ($item['image'] ?? ''),
+            // Seed rows are a fallback when no Listing posts exist; their sample photos are
+            // remote, so cards use the gradient instead of loading a third-party image.
+            'image' => '',
             'virtual_tour' => (string) ($item['virtual_tour'] ?? ''),
             'video_tour' => (string) ($item['video_tour'] ?? ''),
             'floor_plan' => (string) ($item['floor_plan'] ?? ''),
@@ -843,7 +845,7 @@ class Catalog
             'featured_badge' => (string) ($item['featured_badge'] ?? ''),
             'initials' => (string) ($item['initials'] ?? self::initials($name)),
             'avatar_color' => (string) ($item['avatar_color'] ?? 'var(--accent)'),
-            'photo' => (string) ($item['image'] ?? ''),
+            'photo' => '',
             'rating' => (string) ($item['rating'] ?? ''),
             'review_snippet' => (string) ($item['review_snippet'] ?? ''),
             'review_author' => (string) ($item['review_author'] ?? ''),

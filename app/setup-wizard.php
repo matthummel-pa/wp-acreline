@@ -433,8 +433,8 @@ function ks_wizard_step_compliance(): void
 function ks_wizard_step_colors(): void
 {
     $current = ColorSchemes::currentKey();
-    $demoOn = \App\ks_hero_value_on(get_theme_mod('ks_show_demo_chrome', true));
-    $creditOn = (bool) get_theme_mod('ks_show_credit', true);
+    $demoOn = \App\ks_hero_value_on(get_theme_mod('ks_show_demo_chrome', acreline_is_concept_demo()));
+    $creditOn = (bool) get_theme_mod('ks_show_credit', acreline_is_concept_demo());
 
     echo '<h2>'.esc_html__('Color style', 'acreline').'</h2>';
     echo '<p>'.esc_html__('Pick a named style. Accent, paper, and ink update together. Fine-tune later in Customize → Colors.', 'acreline').'</p>';

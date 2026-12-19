@@ -85,7 +85,7 @@ function ks_register_blocks(): void
                 'eyebrow' => ['type' => 'string', 'default' => 'Homes, neighborhoods, and local agents'],
                 'title' => ['type' => 'string', 'default' => 'Homes worth <em>walking through.</em>'],
                 'text' => ['type' => 'string', 'default' => 'Sample houses, condos, and commercial listings across three demo neighborhoods. Filter by type and area, then book a showing.'],
-                'imageUrl' => ['type' => 'string', 'default' => HeroImage::DEFAULT],
+                'imageUrl' => ['type' => 'string', 'default' => ''],
                 'primaryLabel' => ['type' => 'string', 'default' => 'Show matches'],
                 'secondaryLabel' => ['type' => 'string', 'default' => 'Browse all listings'],
             ]),
