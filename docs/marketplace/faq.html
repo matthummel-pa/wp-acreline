@@ -32,25 +32,25 @@
       <h3>Where do I change the phone number?</h3>
       <p>Appearance → Customize → Identity.</p>
       <h3>How do I hide the concept demo banner?</h3>
-      <p>Customize → Identity → uncheck “Show concept demo banner and author badge.” Uncheck the credit box to drop the footer author line. WordPress.org expects the buyer’s copyright only.</p>
+      <p>Customize → Identity → uncheck “Show concept demo banner and author badge.” Uncheck the credit box to drop the footer author line.</p>
       <h3>How do I turn off the homepage hero animation?</h3>
-      <p>Appearance → Acreline Settings → General, or Customize → Header → uncheck “Animate homepage hero image” (setting <code>ks_hero_ken_burns</code>, on by default). The photo stays; headlines and search do not move. Reduced-motion visitors already see a still cover. Both screens store the same value.</p>
+      <p>Appearance → Acreline Settings → General, or Customize → Header → uncheck “Animate homepage hero image” (on by default). The photo stays; headlines and search do not move. Reduced-motion visitors already see a still cover. Both screens store the same value.</p>
       <h3>How do I turn on listing-search tilt on phones?</h3>
-      <p>Appearance → Acreline Settings → General, or Customize → Header → uncheck “Tilt listing search on mobile” (setting <code>ks_hero_search_tilt</code>, on by default). The homepage search panel gently follows device tilt. It does nothing on desktop, without sensors, if permission is denied, or if the visitor prefers reduced motion. iPhone may ask for motion access.</p>
+      <p>Appearance → Acreline Settings → General, or Customize → Header → uncheck “Tilt listing search on mobile” (on by default). The homepage search panel gently follows device tilt. It does nothing on desktop, without sensors, if permission is denied, or if the visitor prefers reduced motion. iPhone may ask for motion access.</p>
       <h3>The theme folder was renamed and styles broke.</h3>
-      <p>Rename it back to <code>acreline</code>. Compiled CSS/JS URLs use that path. Do not install the outer pack zip as a theme.</p>
+      <p>Rename it back to <code>acreline</code>. The styles load from that folder name.</p>
       <h3>White screen after upload?</h3>
-      <p>Confirm PHP 8.3+ and that you uploaded the inner <code>acreline.zip</code> (it must contain <code>style.css</code>, <code>functions.php</code>, <code>vendor/</code>, and <code>public/build/</code>). After Blade edits on a source checkout, run <code>wp acorn view:clear</code>.</p>
+      <p>Check that your host runs PHP 8.3 or newer and that you uploaded <code>acreline.zip</code>, not the larger download that contains it.</p>
       <h2>Editor</h2>
       <h3>Where is Gutenberg / Elementor?</h3>
-      <p>Not included. Gutenberg optimized = No. Pages, listings, and agents use classic metaboxes on purpose.</p>
+      <p>Not included. Pages, listings, and agents use simple forms on purpose.</p>
       <h3>Can I use a child theme?</h3>
-      <p>Yes. The pack includes <code>acreline-child</code>. See <a href="child-theme.html">child-theme.html</a>.</p>
+      <p>Yes. A child theme, <code>acreline-child</code>, is available. See <a href="child-theme.html">child-theme.html</a>.</p>
       <h2>Inventory</h2>
       <h3>Where do listings live?</h3>
-      <p>The <code>listing</code> post type. Acreline Core owns registration on a store install. The theme still registers the types when the plugin is missing so the concept site keeps working.</p>
+      <p>Under Listings in wp-admin.</p>
       <h3>Does this sync a live MLS or IDX?</h3>
-      <p>No. MLS numbers on sample cards are display-only. There is no RETS/Web API feed and no payment processor.</p>
+      <p>No. MLS numbers on sample cards are display-only. There is no live feed and no payment processing.</p>
       <h3>Book showing 404s with <code>?listing=123</code>.</h3>
       <p>Use <code>?listing_id=123</code> (the listing post ID). See <a href="listings.html">listings.html</a>.</p>
       <h3>Do showing requests email the office?</h3>
@@ -59,7 +59,7 @@
       <h3>Can I use Yoast or Rank Math?</h3>
       <p>Yes. Native title / description / canonical / Open Graph / Twitter tags yield when those plugins are active.</p>
       <h3>Must I keep the author credit?</h3>
-      <p>No. Uncheck it under Identity. The remaining footer line is the site name and year. The optional credit uses <code>rel="nofollow"</code>.</p>
+      <p>No. Uncheck it under Identity. The remaining footer line is the site name and year.</p>
       <h2>Photos</h2>
       <h3>Why are listing photos missing offline?</h3>
       <p>Sample photos are Unsplash images. They are not in the zip; Tools → Seed Acreline demo downloads them into the Media Library. Replace them with your own on a client site.</p>

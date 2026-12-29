@@ -32,8 +32,6 @@
       <h2>Files</h2>
       <ul>
         <li><code>languages/acreline.pot</code> — template for translators.</li>
-        <li>Load: <code>load_theme_textdomain( 'acreline', get_template_directory() . '/languages' )</code>.</li>
-        <li>Sage leftovers in <code>vendor/</code> may still use the <code>sage</code> domain. That is the framework, not theme copy.</li>
       </ul>
       <h2>Create a language pack</h2>
       <ol>
@@ -43,7 +41,7 @@
       </ol>
       <p>A child theme can ship its own <code>languages/</code> folder with text domain <code>acreline-child</code> for strings you add in the child.</p>
       <h2>What is not translated by gettext</h2>
-      <p>Seeded page copy, listing descriptions, and Customizer Identity values live in the database. Edit those in wp-admin (or re-seed) for another language. Only PHP / Blade <code>__()</code> strings use the POT.</p>
+      <p>Seeded page copy, listing descriptions, and Customizer Identity values live in the database. Edit those in wp-admin (or re-seed) for another language. The language file covers only the theme’s own labels.</p>
   </main>
   <footer class="doc-foot">Fiction only · Equal Housing Opportunity (concept) · Theme license GPLv2 or later · Created by Matt Hummel</footer>
   <script src="assets/docs.js"></script>

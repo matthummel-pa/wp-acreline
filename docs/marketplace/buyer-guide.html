@@ -28,47 +28,45 @@
   </header>
   <main class="wrap">
 <h1>Install and match the demo</h1>
-    <p>Acreline is a WordPress theme for real estate agents. Marketing pages use Gutenberg; listings, agents, and bookings use classic metaboxes. Sample phones are 555 numbers. It is not a live MLS or licensed brokerage. Created by <a href="https://matthummel.com/">Matt Hummel</a>.</p>
+    <p>Acreline is a WordPress theme for real estate agents. You edit pages, listings, and agents in simple forms in wp-admin. Sample phones are 555 numbers. It is not a live MLS or licensed brokerage. Created by <a href="https://matthummel.com/">Matt Hummel</a>.</p>
 
     <div class="note">
-      <strong>Little plugin stack.</strong> The theme zip alone runs the office. You do not need Advanced Custom Fields, Elementor, or an IDX plugin. Change office chrome in Customizer, marketing copy in the block editor, and inventory in listing/agent metaboxes — not in Blade or CSS.
+      <strong>Little plugin stack.</strong> The theme zip alone runs the office. You do not need Advanced Custom Fields, Elementor, or an IDX plugin. Change office chrome in Customizer, marketing copy in the block editor, and listings and agents under their own menus. You do not need to edit code.
     </div>
 
-    <p>Jump: <a href="#install">Install</a> · <a href="#plugins">Plugins</a> · <a href="#homepage">Homepage</a> · <a href="#customizer">Customizer</a> · <a href="#top-bar">Top bar</a> · <a href="#fields">Fields</a> · <a href="#menus">Menus</a> · <a href="#templates">Templates</a> · <a href="#demo">Demo</a> · <a href="#child">Child</a> · <a href="#update">Updates</a> · <a href="#faq">FAQ</a></p>
+    <p>Jump: <a href="#install">Install</a> · <a href="#plugins">Plugins</a> · <a href="#homepage">Homepage</a> · <a href="#customizer">Customizer</a> · <a href="#top-bar">Top bar</a> · <a href="#fields">Fields</a> · <a href="#menus">Menus</a> · <a href="#demo">Demo</a> · <a href="#child">Child</a> · <a href="#update">Updates</a> · <a href="#faq">FAQ</a></p>
 
     <h2 id="install">1. Installation</h2>
     <ol>
-      <li>Host: WordPress 6.6+ and PHP 8.3+ (<a href="requirements.html">full table</a>). Composer and npm are <em>not</em> required on the host.</li>
-      <li>Extract the outer pack zip. Upload <code>acreline.zip</code> via <strong>Appearance → Themes → Add New → Upload Theme</strong>.</li>
-      <li>Activate <strong>Acreline</strong>. The folder name must stay <code>acreline</code> (Vite asset URLs).</li>
+      <li>Host: WordPress 6.6+ and PHP 8.3+. Nothing else to install on the server.</li>
+      <li>If your download holds several zips, unzip it first. Upload <code>acreline.zip</code> via <strong>Appearance → Themes → Add New → Upload Theme</strong>.</li>
+      <li>Activate <strong>Acreline</strong>. The folder name must stay <code>acreline</code>, or styles will not load.</li>
       <li>Optional: activate <code>acreline-child.zip</code>, then <code>acreline-core.zip</code>.</li>
       <li><strong>Appearance → Acreline Setup</strong> — run the setup wizard (identity, colors, optional demo).</li>
       <li><strong>Customize → Identity</strong> — brand, phone, email, address. <strong>Site Identity</strong> — logo.</li>
       <li><strong>Tools → Seed Acreline demo</strong> if you want the preview pages and sample inventory.</li>
     </ol>
-    <p>Do not upload the outer <code>acreline-*.zip</code> into WordPress. WordPress only accepts a zip whose root folder contains <code>style.css</code>.</p>
+    <p>Upload only <code>acreline.zip</code>, not the larger download that contains it. WordPress only accepts a zip whose root folder contains <code>style.css</code>.</p>
     <p>Permalinks: <strong>Settings → Permalinks → Post name</strong>. Pretty permalinks are required for <code>/listing/{slug}/</code> and <code>/agent/{slug}/</code>.</p>
 
     <h2 id="plugins">2. Plugins — none required</h2>
     <table>
       <tbody>
         <tr><th>To go live</th><td>Theme only. Listings, agents, and bookings register in the theme so the demo works.</td></tr>
-        <tr><th>Acreline Core (optional)</th><td>Keeps those post types in the database if you later switch themes. Store-correct home for CPTs. In this pack as <code>acreline-core.zip</code>.</td></tr>
+        <tr><th>Acreline Core (optional)</th><td>Keeps those post types in the database if you later switch themes. Comes as <code>acreline-core.zip</code>.</td></tr>
         <tr><th>Acreline Child (optional)</th><td>CSS that survives parent updates. <code>acreline-child.zip</code>.</td></tr>
         <tr><th>SEO (optional)</th><td>Yoast, Rank Math, SEOPress, or AIOSEO. The theme already prints title, description, canonical, Open Graph, and Twitter tags and <strong>yields</strong> when one of those is active.</td></tr>
         <tr><th>Do not install to “make fields work”</th><td>ACF, Meta Box, Elementor, WPBakery, an IDX/MLS plugin, or a second SEO panel in the theme.</td></tr>
-        <tr><th>TGMPA / plugin installer</th><td>Not used. This theme does not auto-install plugins.</td></tr>
       </tbody>
     </table>
-    <p>WordPress.org / Theme Check: a future lite zip can define <code>KS_DISABLE_THEME_CPTS</code> so the theme is presentation-only when Core is the registrar. This general pack does <em>not</em> set that, so a regular host works with the theme zip alone.</p>
 
     <h2 id="homepage">3. Homepage and reading settings</h2>
     <ol>
-      <li>Seed creates a page titled <strong>Home</strong> with template <em>Home</em> (<code>front-page.blade.php</code>).</li>
+      <li>Seed creates a page titled <strong>Home</strong> with template <em>Home</em>.</li>
       <li><strong>Settings → Reading</strong> → A static page → Homepage: <strong>Home</strong>. Posts page: <strong>Blog</strong>.</li>
       <li>If the front page looks like a post list, Reading is still set to “Your latest posts.”</li>
     </ol>
-    <p>The homepage search form (type, price, area) submits to the Listings page with query params. Inventory is the <code>listing</code> post type — JavaScript reads <code>window.ACRELINE.listings</code>.</p>
+    <p>The homepage search form (type, price, area) submits to the Listings page with query params.</p>
     <p>The hero photo slowly pans and zooms by default (Customize → Header → <em>Animate homepage hero image</em>). Headlines and the search form stay still. Phone-only tilt on the search panel is on by default (<em>Tilt listing search on mobile</em>) — it does nothing without sensors or permission.</p>
 
     <h2 id="customizer">4. Customizer (theme options)</h2>
@@ -79,16 +77,15 @@
         <tr><th>Compliance</th><td>Brokerage legal name, optional licenses, Fair Housing, MLS/IDX slots, privacy/terms URLs, form consent. Same fields in Acreline Settings. See <a href="compliance.html">Website compliance checklist</a> (not legal advice).</td></tr>
         <tr><th>Site Identity</th><td>Custom logo (replaces the house mark), site title, tagline. Logo max height 44px in the header. Recommended ~200×48 PNG or SVG.</td></tr>
         <tr><th>Colors</th><td>Eight styles: Forest, Clay, Navy, Burgundy, Harvest, Lake, Orchard, Charcoal. Then accent, paper (page background), ink (text). Forest sample: accent <code>#1f6b4a</code>, paper <code>#f5f4f1</code>, ink <code>#141210</code>. Header menu, hamburger, and mobile drawer use these tokens.</td></tr>
-        <tr><th>Header</th><td>Standard or compact; sticky on/off. Homepage hero: “Animate homepage hero image” (<code>ks_hero_ken_burns</code>, on) and “Tilt listing search on mobile” (<code>ks_hero_search_tilt</code>, on). Same toggles on Appearance → Acreline Settings → General. See <a href="customizer.html">customizer.html</a>.</td></tr>
+        <tr><th>Header</th><td>Standard or compact; sticky on/off. Homepage hero: “Animate homepage hero image” (on) and “Tilt listing search on mobile” (on). Same toggles on Appearance → Acreline Settings → General. See <a href="customizer.html">customizer.html</a>.</td></tr>
         <tr><th>Typography</th><td>Heading and body fonts (Inter default). Plus Jakarta Sans, DM Sans, Manrope, Montserrat — Google Fonts, SIL OFL. No font files in the zip.</td></tr>
         <tr><th>Social links</th><td>Facebook, Instagram, YouTube, LinkedIn, X.</td></tr>
         <tr><th>Menus</th><td>Assign <em>Primary Navigation</em> and <em>Footer Navigation</em>. Seed creates them if missing.</td></tr>
         <tr><th>Widgets</th><td><em>Footer</em> and <em>Primary</em> sidebars. Footer is the public one. Classic widgets (block widgets are off).</td></tr>
         <tr><th>Top Bar</th><td>Slim bar above the header — desktop only (hidden below 900 px). Enable toggle, color style (Dark / Accent / Light / Custom), announcement badge + message + link, CTA pill button, contact item toggles (phone / email / address / hours), social icon toggles, optional dismiss. All enabled items surface at the foot of the mobile nav drawer automatically.</td></tr>
-        <tr><th>GitHub</th><td>Author and concept-demo installs only. Fine-grained PAT for <strong>Appearance → Update Theme</strong>. Contents: Read. Add Actions: Read and write only to trigger rebuilds. Repo: <code>matthummel-pa/wp-acreline</code>. Shop buyers with a Freemius license do not need this.</td></tr>
       </tbody>
     </table>
-    <p>On your own site the concept banner, the author credit and the color switcher start off (since 1.6.0). They start on only on the Acreline concept demo. Turn them on or off in Customize → Identity (<em>Show concept demo banner</em>, <em>Show removable author credit</em>). Footer copyright is always the site name and year (WordPress.org rule). The floating <strong>Colors</strong> control on the concept preview is demo chrome only — buyers set a style in Customize → Colors.</p>
+    <p>On your own site the concept banner, the author credit and the color switcher start off (since 1.6.0). They start on only on the Acreline concept demo. Turn them on or off in Customize → Identity (<em>Show concept demo banner</em>, <em>Show removable author credit</em>). Footer copyright is always the site name and year. The floating <strong>Colors</strong> control on the concept preview is demo chrome only — buyers set a style in Customize → Colors.</p>
     <p>Logos and fair-housing notes: <a href="branding.html">branding.html</a>. Brokerage ID, IDX slots, and form consent: <a href="compliance.html">compliance.html</a>.</p>
 
     <h3 id="top-bar">Top bar</h3>
@@ -106,7 +103,7 @@
     <p><strong>Tip:</strong> Use the announcement slot for open-house dates, price drops, or seasonal hours. The bar shifts the sticky header down automatically so nothing overlaps.</p>
 
     <h2 id="fields">5. Custom fields — do not edit the design</h2>
-    <p>The block editor is off. Templates are Blade. Day-to-day copy is metaboxes on the post or page. Keys are stored as <code>ks_{field}</code> — do not rename them or live posts go blank. Allowed HTML in page copy: <code>em</code>, <code>strong</code>, <code>br</code>, <code>a</code>.</p>
+    <p>The block editor is off. You edit each page in the fields below the title.</p>
     <p>Photo fields use the media library (upload or pick). A URL field is kept for older sites that still point at a remote photo. Uploads also set the featured image.</p>
 
     <h3>Pages (Page fields)</h3>
@@ -150,104 +147,63 @@
     <p>Public URL: <code>/agent/{slug}/</code>.</p>
 
     <h3>Bookings</h3>
-    <p>The public showing form POSTs to <code>keystone/v1/bookings</code> and creates a Booking post. Pipeline: Requested → Confirmed → Completed (or Cancelled). Advance status from <strong>WP Admin → Bookings</strong> (row action or the metabox). Use <code>/book/?listing_id=123</code> to preselect a listing. Do not use <code>?listing=</code> as a public query (it 404s <code>/book/</code>).</p>
+    <p>The public showing form creates a Booking in wp-admin. Pipeline: Requested → Confirmed → Completed (or Cancelled). Advance status from <strong>WP Admin → Bookings</strong> (row action or the metabox). Use <code>/book/?listing_id=123</code> to preselect a listing.</p>
     <p>Showing types: In-person tour, Private preview, Virtual walk-through. Fields: date, time, client name / email / phone, notes, assigned agent.</p>
     <p>This is a concept pipeline — not a calendar, payment, or lockbox system.</p>
 
     <h3>Blog posts (Post fields)</h3>
     <p>Featured image + article body. The block editor is off; paste HTML in the body if you need links or lists.</p>
-    <p>Editing theme files does not change live posts. Re-seed only to reset sample inventory.</p>
+    <p>Re-seed only if you want the sample inventory reset.</p>
 
     <h2 id="menus">6. Menus, widgets, and logo</h2>
     <ol>
       <li><strong>Appearance → Menus</strong> — locations <em>Primary Navigation</em> (header) and <em>Footer Navigation</em>. Seed creates Home, Listings, Areas, Guide, Blog, Agents, Contact.</li>
-      <li>Hardcoded concept slugs are the fallback only, before a menu is assigned.</li>
+      <li>Until you assign a menu, the sample links show.</li>
       <li><strong>Appearance → Widgets</strong> — Footer (public) and Primary (sidebar). Classic widgets.</li>
       <li><strong>Customize → Site Identity → Logo</strong> — replaces the house mark. See <a href="branding.html">branding</a>.</li>
     </ol>
 
-    <h2 id="templates">7. Templates</h2>
-    <table>
-      <tbody>
-        <tr><th>Home</th><td><code>front-page.blade.php</code> (Template: Home)</td></tr>
-        <tr><th>Listings</th><td><code>page-listings.blade.php</code></td></tr>
-        <tr><th>Book a showing</th><td><code>page-book.blade.php</code></td></tr>
-        <tr><th>Areas</th><td><code>page-areas.blade.php</code></td></tr>
-        <tr><th>Guide</th><td><code>page-guide.blade.php</code></td></tr>
-        <tr><th>Agents</th><td><code>page-agents.blade.php</code></td></tr>
-        <tr><th>Contact</th><td><code>page-contact.blade.php</code></td></tr>
-        <tr><th>Blog</th><td><code>home.blade.php</code></td></tr>
-        <tr><th>Listing / agent singles</th><td><code>single-listing.blade.php</code>, <code>single-agent.blade.php</code></td></tr>
-        <tr><th>Posts</th><td><code>single.blade.php</code></td></tr>
-      </tbody>
-    </table>
-    <p>Rewrites: <code>/listing/{slug}/</code>, <code>/agent/{slug}/</code>. Bookings are not public. Assign a template under Page attributes when you create a page by hand (seed already sets <code>_wp_page_template</code>).</p>
-    <p>Contact uses office phone, email, address, and hours from Customize → Identity — not a third-party form plugin. Showing requests go to Bookings, not Contact.</p>
-
-    <h2 id="chrome">8. Front-end chrome (demo only)</h2>
+    <h2 id="chrome">7. Front-end chrome (demo only)</h2>
     <table>
       <tbody>
         <tr><th>Concept banner</th><td>Top bar “fiction only.” Off by default on your site. Toggle: Customize → Identity.</td></tr>
         <tr><th>Colors switcher</th><td>Floating control on the preview. Not a buyer setting — use Customize → Colors.</td></tr>
         <tr><th>Chat bubble</th><td>Concept assistant in the corner. Sample answers only.</td></tr>
-        <tr><th>Author badge</th><td>“Concept by Matt Hummel.” Removable; link is <code>rel="nofollow noopener"</code>.</td></tr>
+        <tr><th>Author badge</th><td>“Concept by Matt Hummel.” Removable.</td></tr>
       </tbody>
     </table>
 
-    <h2 id="demo">9. Demo content</h2>
-    <p>Preferred: <strong>Tools → Seed Acreline demo</strong> or <code>wp ks seed</code>. Safe to run again — slugs update, they do not duplicate. Creates Home, Listings, Areas, Guide, Agents, Contact, Book a showing, Blog, eight listings, three agents, menus, and sample posts.</p>
-    <p>Manual WXR: see <code>Demos/README.txt</code> in this pack. Tools → Import → WordPress (install the official importer if asked). Do not put XML inside the theme folder for a WordPress.org upload.</p>
+    <h2 id="demo">8. Demo content</h2>
+    <p>Preferred: <strong>Tools → Seed Acreline demo</strong>. Safe to run again — slugs update, they do not duplicate. Creates Home, Listings, Areas, Guide, Agents, Contact, Book a showing, Blog, eight listings, three agents, menus, and sample posts.</p>
+    <p>To import by hand, see <code>Demos/README.txt</code> in your download, if included. Tools → Import → WordPress (install the official importer if asked).</p>
     <p>Sample photos are Unsplash images. They are not in the zip: Tools → Seed Acreline demo downloads them into your Media Library. Replace them with your own photos on a client site.</p>
-    <p>Sample townships in filters: North Ridge, Mill Creek, Oak Hollow (stored keys Cumberland, Straban, Franklin — labels are what buyers see).</p>
+    <p>Sample townships in filters: North Ridge, Mill Creek, Oak Hollow.</p>
 
-    <h2 id="child">10. Child theme</h2>
-    <p>Upload <code>acreline-child.zip</code>. Template: <code>acreline</code>. Text domain: <code>acreline-child</code>. Put CSS in the child <code>style.css</code>. Do not edit parent Blade or PHP if you want clean updates from the <code>theme-latest</code> zip.</p>
+    <h2 id="child">9. Child theme</h2>
+    <p>Upload <code>acreline-child.zip</code>. Template: <code>acreline</code>. Text domain: <code>acreline-child</code>. Put CSS in the child <code>style.css</code>. Do not edit the parent theme’s files, or updates will overwrite your changes.</p>
     <p class="copy">/* Example — child style.css */
 .site-header { /* header tweaks */ }
 </p>
-    <p>Keep a child theme for CSS. After a parent update, Customizer and <code>ks_*</code> meta are unchanged.</p>
+    <p>Keep a child theme for CSS. After a parent update, Customizer and your content are unchanged.</p>
 
-    <h2 id="update">11. Updating the theme</h2>
-    <p>Shop buyers with a Freemius license update from wp-admin (Dashboard → Updates, or the account screen under Appearance). No GitHub token. An expired license stops updates and support. The theme keeps working. The license screen appears only after the product id and public key are set.</p>
-    <p>Author and concept-demo installs, before that id is set, use the GitHub zip:</p>
-    <ol>
-      <li>Appearance → Update Theme (or upload a newer <code>acreline.zip</code>).</li>
-      <li>GitHub zip: release tag <code>theme-latest</code> on <code>matthummel-pa/wp-acreline</code>.</li>
-      <li>PAT: <strong>Contents: Read</strong>. Add <strong>Actions: Read and write</strong> only for Rebuild zip on GitHub.</li>
-      <li>Theme files only — pages, listings, and uploads stay put.</li>
-    </ol>
-    <p>If Update Theme 404s, the running PHP still has an old repo slug — upload inner <code>acreline.zip</code> once, then the updater works. Do not rename the install folder, <code>ks_*</code> meta, or the <code>keystone/v1</code> REST namespace. Where the Freemius values go: the theme’s <code>docs/FREEMIUS.md</code> (not copied into every buyer HTML page).</p>
+    <h2 id="update">10. Updating the theme</h2>
+    <p>With a license from matthummel.com, updates arrive in wp-admin (Dashboard → Updates). If a license expires, updates and support stop. The theme keeps working.</p>
+    <p>You can also upload a newer <code>acreline.zip</code> under Appearance → Themes. Your pages, listings, and uploads stay put.</p>
 
-    <h2 id="i18n">12. Translation</h2>
-    <p>Text domain <code>acreline</code>. Domain path <code>/languages</code>. A <code>.pot</code> ships with the theme. Loco Translate or Poedit work. Gettext calls use the literal string <code>'acreline'</code> (Theme Check).</p>
+    <h2 id="i18n">11. Translation</h2>
+    <p>Text domain <code>acreline</code>. Domain path <code>/languages</code>. A translation template ships with the theme. Loco Translate or Poedit work.</p>
     <p>RTL: not supported. WPML / Polylang: not bundled and not tested. WooCommerce: not used.</p>
 
-    <h2 id="seo">13. SEO, analytics, and privacy</h2>
-    <p>Native title, description, canonical, Open Graph, Twitter, BreadcrumbList JSON-LD. Yields to Yoast / Rank Math / SEOPress / AIOSEO. Do not put Google Analytics IDs in the theme Customizer. There is no theme SEO metabox (plugin territory).</p>
+    <h2 id="seo">12. SEO, analytics, and privacy</h2>
+    <p>Native title, description, canonical, Open Graph, Twitter, BreadcrumbList JSON-LD. Yields to Yoast / Rank Math / SEOPress / AIOSEO. Do not put Google Analytics IDs in the theme Customizer. For per-page SEO fields, use an SEO plugin.</p>
     <p>The theme does not set marketing cookies. The concept chat is on-page JavaScript only. Seed may create a Privacy Policy page stub — replace it with your office policy before a client site goes public.</p>
 
-    <h2 id="a11y">14. Browsers, accessibility, performance</h2>
+    <h2 id="a11y">13. Browsers, accessibility, performance</h2>
     <p>Chrome, Firefox, Safari, Edge (current two versions). Responsive. High-resolution / retina: SVG house mark; raster logo from Site Identity.</p>
     <p>WCAG 2.2 AA intent: 4.5:1 body contrast, 44px targets, <code>:focus-visible</code> rings, reduced motion. Skip link to <code>#main</code>.</p>
-    <p>Host: PHP 8.3+, 128&nbsp;MB memory (256&nbsp;MB recommended), HTTPS, <code>mod_rewrite</code> or nginx equivalents. Compiled CSS/JS live in <code>public/build/</code> — do not delete that folder.</p>
+    <p>Host: PHP 8.3+, 128&nbsp;MB memory (256&nbsp;MB recommended), HTTPS, <code>mod_rewrite</code> or nginx equivalents.</p>
 
-    <h2 id="files">15. File structure (theme zip)</h2>
-    <p class="copy">acreline/
-  style.css          Theme header (name, version, license)
-  screenshot.png     Appearance → Themes thumbnail (1200×900)
-  readme.txt         Store parser
-  functions.php      Sage bootstrap
-  app/               PHP (Customizer, metaboxes, CPT fallback, updater)
-  resources/views/   Blade templates
-  resources/css/     Tokens in keystone.css; card-lock.css is last
-  public/build/      Compiled Vite CSS/JS (required)
-  public/images/     Brand SVG
-  vendor/            Production Composer (Acorn)
-  languages/         acreline.pot</p>
-    <p>Git source does not commit <code>vendor/</code> or <code>public/build/</code>. Store zips already include both. After a git clone: <code>npm run build</code> and <code>composer install --no-dev</code>.</p>
-    <p>Outer pack also has <code>acreline-child.zip</code>, <code>acreline-core.zip</code>, <code>Documentation/</code>, <code>Demos/</code>, <code>Licensing/</code>.</p>
-
-    <h2 id="faq">16. FAQ</h2>
+    <h2 id="faq">14. FAQ</h2>
     <h3>Where do I change the phone number?</h3>
     <p>Customize → Identity.</p>
     <h3>How do I hide the concept banner?</h3>
@@ -260,22 +216,20 @@
     <p>Not supported. Fields are classic metaboxes on purpose. Gutenberg optimized: No.</p>
     <h3>Does this connect to my MLS?</h3>
     <p>No. Sample inventory only. MLS number on a listing is a text field for demo/layout.</p>
-    <h3>White screen: Vite manifest not found</h3>
-    <p>The zip is missing <code>public/build</code>. Re-download the store zip, or from source run <code>npm run build</code>. Folder must be named <code>acreline</code>.</p>
-    <h3>Blade edits do not show</h3>
-    <p><code>wp acorn view:clear</code>.</p>
+    <h3>I see a white screen after uploading</h3>
+    <p>Check that your host runs PHP 8.3 or newer, then upload a fresh <code>acreline.zip</code>. The theme folder must be named <code>acreline</code>.</p>
     <h3>Do I need ACF?</h3>
     <p>No. Metaboxes are in the theme.</p>
     <h3>How do I add a listing?</h3>
     <p>Listings → Add New. Fill Listing details. Publish. It appears in search and on <code>/listings/</code>.</p>
     <h3>Showing form does nothing</h3>
-    <p>Confirm permalinks are Post name. Check that <code>keystone/v1/bookings</code> is reachable (Acreline Core or the theme fallback). Look under Bookings in wp-admin.</p>
+    <p>Set permalinks to Post name, then look under Bookings in wp-admin.</p>
     <h3>Can I rename the theme folder?</h3>
-    <p>No. Compiled asset URLs use <code>/wp-content/themes/acreline/public/build/</code>.</p>
+    <p>No. The styles and scripts load from that folder name.</p>
     <h3>WooCommerce / WPML / RTL?</h3>
     <p>No / not tested / no.</p>
     <h3>Where is the license key?</h3>
-    <p>There isn’t one. GPLv2 or later. No Freemius or Envato purchase-code nag.</p>
+    <p>A license from matthummel.com gives you updates and support. The theme itself is GPLv2 or later.</p>
   </main>
   <footer class="doc-foot">Fiction only · Equal Housing Opportunity (concept) · Theme license GPLv2 or later · Created by Matt Hummel</footer>
   <script src="assets/docs.js"></script>
