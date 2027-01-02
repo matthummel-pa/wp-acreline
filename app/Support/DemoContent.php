@@ -555,9 +555,14 @@ class DemoContent
     {
         foreach (['hello-world' => 'post', 'sample-page' => 'page'] as $slug => $type) {
             $id = self::findId($type, $slug);
-            if ($id > 0 && get_post_field('post_modified_gmt', $id) === get_post_field('post_date_gmt', $id)) {
-                wp_trash_post($id);
+            if ($id <= 0 || get_post_field('post_modified_gmt', $id) !== get_post_field('post_date_gmt', $id)) {
+                continue;
             }
+            // An edit in the same second as the install leaves equal dates, but still saves a revision or an editor.
+            if (get_post_meta($id, '_edit_last', true) || wp_get_post_revisions($id, ['fields' => 'ids'])) {
+                continue;
+            }
+            wp_trash_post($id);
         }
     }
 

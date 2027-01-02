@@ -9,7 +9,7 @@
     @include('partials.breadcrumbs')
     {{-- The hero blocks print the h1. A page without one shows its own title. --}}
     @php($body = view('partials.page-body')->render())
-    @unless(str_contains($body, '<h1'))
+    @unless(App\has_h1($body))
       @include('partials.page-header')
     @endunless
     {!! $body !!}

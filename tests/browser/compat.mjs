@@ -2,6 +2,7 @@
  * Browser checks for a throwaway site running Acreline with the demo content.
  *
  *   npm i --no-save playwright axe-core
+ *   npx playwright install chromium
  *   BASE_URL=http://localhost:8080 node tests/browser/compat.mjs
  *
  * Needs the demo content, a published page "sample-page" made of core blocks, and

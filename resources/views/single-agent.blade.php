@@ -554,7 +554,7 @@
       @foreach ($listings as $listing)
         <a class="listing-mini" href="{{ $listing['permalink'] }}">
           @if ($listing['image'])
-            <img src="{{ $listing['image'] }}" width="800" height="500" alt="{{ esc_attr($listing['title']) }}" loading="lazy">
+            <img src="{{ $listing['image'] }}" width="800" height="500" alt="" loading="lazy">
           @else
             <div class="listing-mini-photo" role="img" aria-hidden="true" style="background:{{ $listing['grad'] }};height:150px"></div>
           @endif
