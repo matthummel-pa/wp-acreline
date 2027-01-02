@@ -17,7 +17,7 @@
 
 ## Method
 
-1. Install the Free zip, activate it, and load the demo content with `wp ks seed`.
+1. Install the Free zip, activate it, and load the demo content with `wp ks seed`. That trashes the untouched Sample Page, so publish a page with the slug `sample-page` made of core blocks (paragraph, heading, list, quote, table).
 2. Run `tests/browser/compat.mjs`. It opens 17 pages at 320, 768 and 1280px, runs axe-core with the WCAG 2.2 A and AA rules, inserts the blocks and patterns in the editor, opens the Media Library from an Image block, and opens the admin screens.
 3. Install the Pro zip with Freemius switched off and Acreline Core active, and run the same test.
 4. Do the steps below by script, and read the debug log.

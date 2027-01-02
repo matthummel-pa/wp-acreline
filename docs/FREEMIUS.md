@@ -38,7 +38,7 @@ Checkout itself is the Freemius overlay on that shop page (Cobble’s `freemius`
 | Pro code | `app/pro__premium_only/` | Stripped from the free version. |
 | Purchase bar | `plugins/acreline-demo-bar` | Demo site only (`https://acreline.matthummel.com/`). Not in the buyer zip and not uploaded to Freemius. |
 | Tagged release | `.github/workflows/release-freemius.yml` | Builds `acreline.zip` (Pro) and `acreline-free.zip`, attaches the free zip and the demo-bar zip to the GitHub Release, uploads only the Pro zip to Freemius as **pending** when the API token is set. |
-| `theme-latest` | `.github/workflows/deploy.yml` | Free zip and installer only. |
+| `theme-latest` | `.github/workflows/deploy.yml` | Uploads the free zip and installer only. Older files on that release stay until someone deletes them. |
 
 The SDK is GPL-3.0-only. The theme is GPL-2.0-or-later. It is listed in `CREDITS.md`. Many GPL-2.0-or-later products bundle it; keep it on the lawyer pass.
 

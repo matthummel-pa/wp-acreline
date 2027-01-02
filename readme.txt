@@ -126,7 +126,7 @@ No. Sample inventory is concept data. There is no IDX/RETS feed.
 
 Free and Pro installs update from wp-admin (Dashboard → Updates). Pro updates need an active license, entered on the account screen under Appearance. You do not need a GitHub token. An expired license stops updates and support. The theme and its Pro features keep working.
 
-Author and concept-demo installs, before a product id is set, use Appearance → Update Theme. Fine-grained PAT: Contents: Read. Add Actions: Read and write only to trigger rebuilds. Repo: matthummel-pa/wp-acreline. See docs/FREEMIUS.md.
+Free installs with Freemius switched off use Appearance → Update Theme. Pro installs with Freemius switched off, such as the concept demo, need the Pro zip uploaded under Appearance → Themes. Fine-grained PAT: Contents: Read. Add Actions: Read and write only to trigger rebuilds. Repo: matthummel-pa/wp-acreline. See docs/FREEMIUS.md.
 
 = Where is the license screen? =
 
