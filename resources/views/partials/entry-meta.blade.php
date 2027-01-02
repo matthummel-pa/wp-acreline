@@ -2,9 +2,11 @@
   {{ get_the_date() }}
 </time>
 
-<p>
-  <span>{{ __('By', 'acreline') }}</span>
-  <a href="{{ get_author_posts_url(get_the_author_meta('ID')) }}" class="p-author h-card">
-    {{ get_the_author() }}
-  </a>
-</p>
+@if (get_the_author())
+  <p>
+    <span>{{ __('By', 'acreline') }}</span>
+    <a href="{{ get_author_posts_url(get_the_author_meta('ID')) }}" class="p-author h-card">
+      {{ get_the_author() }}
+    </a>
+  </p>
+@endif

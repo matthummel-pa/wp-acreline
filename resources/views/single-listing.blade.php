@@ -94,7 +94,7 @@
 ])
 
 {{-- Sticky CTA bar (visible after scrolling past hero) --}}
-<div id="listingStickyCta" class="listing-sticky-cta" aria-hidden="true" aria-live="off">
+<div id="listingStickyCta" class="listing-sticky-cta" inert>
   <div class="sticky-cta-inner wrap">
     <div class="sticky-cta-info">
       <span class="sticky-cta-price">{{ \App\Support\Catalog::formatMoney((int) $listing['price']) }}</span>
@@ -388,7 +388,7 @@
     <div class="listing-grid listing-grid--nearby">
       @foreach ($nearbyListings as $nearby)
         <article class="card">
-          <a href="{{ $nearby['permalink'] }}" class="card-link-wrap" aria-label="{{ esc_attr($nearby['title']) }}">
+          <a href="{{ $nearby['permalink'] }}" class="card-link-wrap">
             <div class="card-photo" style="@if ($nearby['image']) background-image:url({{ $nearby['image'] }});background-size:cover;background-position:center;@else background:{{ $nearby['grad'] ?? 'var(--forest)' }};@endif">
               <span class="status-tag status-{{ $nearby['status'] }}">{{ ucfirst($nearby['status']) }}</span>
               <span class="card-tag">{{ $nearby['typeLabel'] }}</span>

@@ -147,8 +147,11 @@ if (! function_exists('acreline_fs')) {
                 'has_addons' => false,
                 'has_paid_plans' => true,
                 'is_org_compliant' => false,
+                // Our own screen, not 'themes.php': until the site opts in, Freemius replaces
+                // this menu item, and that removed every screen under Appearance.
                 'menu' => [
-                    'slug' => 'themes.php',
+                    'slug' => 'acreline-settings',
+                    'parent' => ['slug' => 'themes.php'],
                     'account' => true,
                     'support' => false,
                 ],

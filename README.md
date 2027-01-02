@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/matthummel-pa/wp-acreline/releases/latest"><img alt="Version 1.6.3" src="https://img.shields.io/badge/version-1.6.3-155539?style=flat-square"></a>
+  <a href="https://github.com/matthummel-pa/wp-acreline/releases/latest"><img alt="Version 1.6.4" src="https://img.shields.io/badge/version-1.6.4-155539?style=flat-square"></a>
   <img alt="WordPress 6.6+" src="https://img.shields.io/badge/WordPress-6.6%2B-21759B?style=flat-square&logo=wordpress&logoColor=white">
   <img alt="PHP 8.3+" src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php&logoColor=white">
   <img alt="Sage 11" src="https://img.shields.io/badge/Sage-11-525DDC?style=flat-square">
@@ -181,6 +181,7 @@ Design tokens: Forest ink `#141210`, paper `#f5f4f1`, accent `#1f6b4a` (hover `#
 | 1.4.x | Listing data model (utilities, HOA, open house, tours, land fields), agent stats and designations, booking pipeline, compare / saved / recently viewed / nearby |
 | 1.5.0 – 1.5.9 | Eight color styles, top bar, typography controls, compliance section, hero motion with reduced-motion support, Theme Settings tabs, Support page |
 | 1.5.10 – 1.5.15 | Self-hosted fonts (no Google requests), sharp portrait hero crop on phones, footer widget contrast, booking REST hardening |
+| 1.6.4 | Media Library and Appearance menu fixes, block API version 3, recorded WordPress 7.2 test |
 | 1.6.3 | Acreline Installer plugin for hosts with small upload limits; theme zip trimmed from 16 to 14 MB |
 | 1.6.0 | Free + Pro on Freemius: Pro color styles, fonts, Block Generator and Theme Desk tickets behind one `acreline_is_pro()` gate; honest home schema; WordPress 7.2 |
 

@@ -7,7 +7,7 @@
     'heroBrand' => $identity['brand'] ?? 'Acreline',
     'heroEyebrow' => '404',
     'heroTitle' => __('That page isn’t here.', 'acreline'),
-    'heroText' => __('The link may be old, or this demo page hasn’t been created yet. Use the paths below — they match the concept site.', 'acreline'),
+    'heroText' => __('The link may be old, or the page may have moved. Try one of these instead.', 'acreline'),
     'headingId' => 'error-hero-heading',
     'heroActions' => [
       ['href' => home_url('/'), 'label' => __('Back home', 'acreline'), 'class' => 'btn btn-primary'],
@@ -20,17 +20,17 @@
       <div class="intent-grid dest-grid">
         <a class="intent-card" href="{{ home_url('/') }}">
           <strong>{{ __('Home', 'acreline') }}</strong>
-          <span>{{ __('Search samples, price a demo home, or book a showing.', 'acreline') }}</span>
+          <span>{{ __('Search homes, run the numbers, or book a showing.', 'acreline') }}</span>
           <em>{{ __('Go to homepage', 'acreline') }} →</em>
         </a>
         <a class="intent-card" href="{{ home_url('/listings') }}">
           <strong>{{ __('Listings', 'acreline') }}</strong>
-          <span>{{ __('Eight fictional homes and neighborhoods.', 'acreline') }}</span>
+          <span>{{ __('Homes for sale, with filters for price and area.', 'acreline') }}</span>
           <em>{{ __('Browse inventory', 'acreline') }} →</em>
         </a>
         <a class="intent-card" href="{{ home_url('/book/') }}">
           <strong>{{ __('Book', 'acreline') }}</strong>
-          <span>{{ __('Pick a sample address, date, and time slot.', 'acreline') }}</span>
+          <span>{{ __('Pick a home, a date and a time.', 'acreline') }}</span>
           <em>{{ __('Request a showing', 'acreline') }} →</em>
         </a>
         <a class="intent-card" href="{{ home_url('/guide') }}">
@@ -40,12 +40,12 @@
         </a>
         <a class="intent-card" href="{{ home_url('/areas') }}">
           <strong>{{ __('Areas', 'acreline') }}</strong>
-          <span>{{ __('Sample neighborhoods you can rename for your market.', 'acreline') }}</span>
+          <span>{{ __('The neighborhoods we cover.', 'acreline') }}</span>
           <em>{{ __('Scan areas', 'acreline') }} →</em>
         </a>
         <a class="intent-card" href="{{ home_url('/contact') }}">
           <strong>{{ __('Contact', 'acreline') }}</strong>
-          <span>{{ __('100 Concept Way · (555) 010-0455 · sample form.', 'acreline') }}</span>
+          <span>{{ __('Call, email, or send us a message.', 'acreline') }}</span>
           <em>{{ __('Reach the office', 'acreline') }} →</em>
         </a>
       </div>

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.6.4
+
+Found by running 1.6.3 on a clean WordPress 7.2. Results: `docs/qa/wordpress-7.2.md`.
+
+- **Media Library in the editor** — The block script loads as a classic script, so its minified top-level names were global. One of them, `_`, replaced Underscore, and the Media Library did not open from an Image block. The build now wraps that file in its own function.
+- **Appearance menu** — Freemius takes over the menu item it is given until the site opts in, skips, or activates a license. That was `themes.php`, so Menus, Widgets, Customize and Theme Settings disappeared and their links returned 404. It now uses Theme Settings only.
+- **Free zip** — `acreline-free.zip` from GitHub still said `is_premium`, so a free install opened on "enter your license key". The build script now switches it off, as Freemius does in its own free version.
+- **Demo content** — Seeding permanently deleted the pages with the slugs `hello-world` and `sample-page`, even after they had been edited. It now leaves edited ones alone and moves untouched ones to the Trash.
+- **Blocks** — Registered with block API version 3. WordPress logs a deprecation notice for version 2.
+- **Plain pages and search** — A page without a hero block shows its title. Plain pages and search results keep a side margin. The listing page no longer runs off a 320px screen.
+- **Accessibility** — Contrast of step numbers, agent stats and the Featured badge. Link names match their visible text. The hidden listing bar can't take keyboard focus. The area comparison table scrolls by keyboard. Posts without an author no longer print an empty link.
+- **404 page** — The copy no longer mentions demo content.
+- **Tests** — `tests/browser/compat.mjs` checks the editor, the menu, layout and contrast on a throwaway site.
+
 ## 1.6.3
 
 - **Acreline Installer** — Some hosts cap uploads at 2 or 8 MB, so Appearance → Themes → Upload Theme rejected the 16 MB theme zip. The new `plugins/acreline-installer` plugin (8 KB zip, `acreline-installer.zip` on each release) adds **Appearance → Install Acreline**: one button downloads `acreline-free.zip` from the latest GitHub release with WordPress's own `Theme_Upgrader`, server to server, so no upload limit applies. It checks for PHP 8.3+ and WordPress 6.6+ first, asks for FTP details on hosts without direct file access, and links to Activate when done. `bin/pack-installer.sh` builds it and `deploy.yml` attaches it to the numbered release and `theme-latest`.

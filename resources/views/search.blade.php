@@ -3,9 +3,10 @@
 @section('content')
   @include('partials.page-header')
 
+  <div class="wrap search-results">
   @if (! have_posts())
     <x-alert type="warning">
-      {!! __('Sorry, no results were found.', 'acreline') !!}
+      {{ __('Sorry, no results were found.', 'acreline') }}
     </x-alert>
 
     {!! get_search_form(false) !!}
@@ -16,4 +17,5 @@
   @endwhile
 
   {!! get_the_posts_navigation() !!}
+  </div>
 @endsection

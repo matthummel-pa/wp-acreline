@@ -29,6 +29,15 @@ export default defineConfig({
 
     wordpressPlugin(),
 
+    // WordPress loads this entry as a classic script, where top-level names are global.
+    // A minified `_` replaced Underscore and broke the media library in the editor.
+    {
+      name: 'acreline-scope-block-script',
+      renderChunk(code, chunk) {
+        if (chunk.facadeModuleId?.endsWith('resources/js/blocks/index.js')) return { code: `(function(){${code}\n})();`, map: null };
+      },
+    },
+
     // Generate the theme.json file in the public/build/assets directory
     // based on the Tailwind config and the theme.json file from base theme folder
     wordpressThemeJson({

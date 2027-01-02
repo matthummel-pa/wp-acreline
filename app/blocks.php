@@ -738,6 +738,7 @@ function ks_register_blocks(): void
             'anchor' => ['type' => 'string', 'default' => ''],
             'className' => ['type' => 'string', 'default' => ''],
         ], $args['attributes'] ?? []);
+        $args['api_version'] = '3';
         register_block_type($name, $args);
     }
 }
@@ -3193,7 +3194,7 @@ function ks_render_compare_table(array $attrs): string
           <?php if ($title !== '') { ?><<?php echo tag_escape($hTag); ?> id="<?php echo esc_attr($hid); ?>"><?php echo wp_kses_post($title); ?></<?php echo tag_escape($hTag); ?>><?php } ?>
           <?php if ($text !== '') { ?><p><?php echo wp_kses_post($text); ?></p><?php } ?>
         </header>
-        <div class="areas-compare-wrap reveal" role="region" aria-label="<?php esc_attr_e('Area comparison table', 'acreline'); ?>">
+        <div class="areas-compare-wrap reveal" role="region" tabindex="0" aria-label="<?php esc_attr_e('Area comparison table', 'acreline'); ?>">
           <table class="areas-compare-table" aria-describedby="<?php echo esc_attr($hid); ?>">
             <thead>
               <tr>

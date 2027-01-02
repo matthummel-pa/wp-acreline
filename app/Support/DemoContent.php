@@ -550,12 +550,13 @@ class DemoContent
         return max(0, count($rows) - $limit) + (count($pages) >= $limit ? 1 : 0);
     }
 
+    /** Trash WordPress's own "Hello world!" and "Sample Page", unless someone has edited them. */
     public static function cleanupDefaults(): void
     {
         foreach (['hello-world' => 'post', 'sample-page' => 'page'] as $slug => $type) {
             $id = self::findId($type, $slug);
-            if ($id > 0) {
-                wp_delete_post($id, true);
+            if ($id > 0 && get_post_field('post_modified_gmt', $id) === get_post_field('post_date_gmt', $id)) {
+                wp_trash_post($id);
             }
         }
     }

@@ -79,6 +79,10 @@ if find "$STAGE" -path "$STAGE/vendor" -prune -o -name '*__premium_only*' -print
   echo "ERROR: __premium_only paths outside app/ or resources/ are not stripped by this script." >&2
   exit 1
 fi
+# Freemius makes the same change in the free version it generates. Without it, a free
+# install opens on "enter your license key".
+sed -i.bak "s/'is_premium' => true,/'is_premium' => false,/" "$STAGE/functions.php" && rm "$STAGE/functions.php.bak"
+grep -q "'is_premium' => false," "$STAGE/functions.php" || { echo "ERROR: is_premium not switched off in the free zip" >&2; exit 1; }
 ( cd "$STAGE_PARENT" && zip -rq9X "$FREE_ZIP" "$SLUG" -x '*.DS_Store' )
 rm -rf "$STAGE_PARENT"
 
