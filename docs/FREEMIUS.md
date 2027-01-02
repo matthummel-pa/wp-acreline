@@ -37,8 +37,8 @@ Checkout itself is the Freemius overlay on that shop page (Cobble’s `freemius`
 | Pro gate | `acreline_is_pro()` in `functions.php` | Pro folder present and, with Freemius on, a license or trial that allows premium code. |
 | Pro code | `app/pro__premium_only/` | Stripped from the free version. |
 | Purchase bar | `plugins/acreline-demo-bar` | Demo site only (`https://acreline.matthummel.com/`). Not in the buyer zip and not uploaded to Freemius. |
-| Tagged release | `.github/workflows/release-freemius.yml` | Builds `acreline.zip` (Pro) and `acreline-free.zip`, attaches both and the demo-bar zip to the GitHub Release, uploads only the Pro zip to Freemius as **pending** when the API token is set. |
-| `theme-latest` | `.github/workflows/deploy.yml` | Unchanged. Author and concept-demo installs. |
+| Tagged release | `.github/workflows/release-freemius.yml` | Builds `acreline.zip` (Pro) and `acreline-free.zip`, attaches the free zip and the demo-bar zip to the GitHub Release, uploads only the Pro zip to Freemius as **pending** when the API token is set. |
+| `theme-latest` | `.github/workflows/deploy.yml` | Uploads the free zip and installer only. Older files on that release stay until someone deletes them. |
 
 The SDK is GPL-3.0-only. The theme is GPL-2.0-or-later. It is listed in `CREDITS.md`. Many GPL-2.0-or-later products bundle it; keep it on the lawyer pass.
 
@@ -74,11 +74,11 @@ When both values are set, Freemius adds the account page under **Appearance** (`
 
 | Install | What updates the theme |
 | --- | --- |
-| Freemius id overridden to empty (concept demo via the demo-bar plugin, or `define('ACRELINE_FREEMIUS_ID', '');` in a local or author site's `wp-config.php`) | **Appearance → Update Theme** — GitHub Release `theme-latest`. Token in Customizer → GitHub or `KS_GITHUB_TOKEN`. |
+| Freemius id overridden to empty (concept demo via the demo-bar plugin, or `define('ACRELINE_FREEMIUS_ID', '');` in a local or author site's `wp-config.php`) | Free edition: **Appearance → Update Theme**, from GitHub Release `theme-latest`. Token in Customizer → GitHub or `KS_GITHUB_TOKEN`. Pro, such as the concept demo: upload the Pro zip under **Appearance → Themes**. |
 | Freemius configured (the default since 1.6.1: product `48939` is in `functions.php`) | Freemius. Free installs get free updates; Pro installs get Pro updates with an active license. The GitHub screen and the Customizer GitHub section hide so buyers are not asked for a token. |
 | Your own site, Freemius on, you still want the GitHub screen | `add_filter('acreline/show_github_updater', '__return_true');` |
 
-`deploy.yml` keeps publishing `theme-latest` for those author installs. Buyers see a new version only after you set the Freemius deployment to **Released**.
+`deploy.yml` publishes only the free zip and the installer, because the repository is public. Buyers see a new version only after you set the Freemius deployment to **Released**.
 
 ## Plans
 
@@ -123,8 +123,10 @@ This repo cannot create the product. In the Freemius dashboard:
 
 1. Bump `Version:` in `style.css` and `Stable tag` in `readme.txt` together. Add a short note to `CHANGELOG.md`.
 2. Merge to `main`, then tag: `git tag vX.Y.Z && git push origin vX.Y.Z`, for example `v1.6.1` (the tag must match `style.css`).
-3. `.github/workflows/release-freemius.yml` builds `dist-theme/acreline.zip` (Pro) and `dist-theme/acreline-free.zip` and, on a tag, attaches both to the GitHub Release and uploads the Pro zip to Freemius as **pending**. Freemius generates its own free version from that upload. Actions → Release (GitHub + Freemius) → Run workflow is a dry run: it builds and checks the zip and does not publish.
+3. `.github/workflows/release-freemius.yml` builds `dist-theme/acreline.zip` (Pro) and `dist-theme/acreline-free.zip` and, on a tag, attaches the free one to the GitHub Release and uploads the Pro zip to Freemius as **pending**. Freemius generates its own free version from that upload. Actions → Release (GitHub + Freemius) → Run workflow is a dry run: it builds and checks the zip and does not publish.
 4. In Freemius → **Deployment**, download both the free and Pro versions Freemius generated, install each on a staging site, check the free one has no Block Generator and only three color styles, then set the release mode to **Released** (or **Beta**).
+
+GitHub releases are tagged `free-vX.Y.Z`, not `vX.Y.Z`. The updater in 1.6.0 to 1.6.3 offers any `vX.Y.Z` release marked Latest, so a free zip there would replace Pro. For the same reason, keep the old `acreline.zip` on `theme-latest` while any Pro copy of 1.6.3 or older is in use: without it, **Update Theme** in those versions installs the free zip.
 
 `release.yml` (manual version bump) is separate. Prefer the tag above once `style.css` and `readme.txt` already match.
 

@@ -27,7 +27,7 @@ Git is the Sage **source**. Market buyers get a **built zip**. Do not tell a The
 | `acreline.zip` (`bin/build-theme-zip.sh`) | Runtime only: compiled `public/build`, production `vendor/` (`composer install --no-dev`), `style.css`, `readme.txt`, `screenshot.png` |
 | Outer `acreline-*.zip` (`bin/build-install-pack.sh`) | Inner theme zip + child + Acreline Core + Documentation. Buyers extract this; they upload **inner** `acreline.zip` in wp-admin |
 
-CI (`.github/workflows/deploy.yml`) publishes those zips on the `theme-latest` GitHub release. Do not commit compiled assets to git “so the zip has them.”
+CI (`.github/workflows/deploy.yml`) publishes only the free zip and the installer on GitHub releases, never these two. Do not commit compiled assets to git “so the zip has them.”
 
 ### `.gitignore` (keep this split)
 
@@ -123,7 +123,7 @@ Map from a typical Sage-seller paste → this repo:
 | Zip to `./keystone-homes.zip` in the repo root | `dist-theme/acreline.zip` (`dist-*` is gitignored) |
 | Exclude agent config | Claude rules and skills live in `.claude/` — never copy `.claude/` into a buyer zip |
 
-CI (`.github/workflows/deploy.yml`) runs these scripts and publishes `acreline.zip` plus the versioned seller pack on the `theme-latest` release. Do not add a second packager that writes `build/keystone-homes`.
+CI (`.github/workflows/deploy.yml`) publishes only `acreline-free.zip` and `acreline-installer.zip`. The Pro zip and the seller pack stay off GitHub. Do not add a second packager that writes `build/keystone-homes`.
 
 ## 4. README.md (GitHub + shops)
 

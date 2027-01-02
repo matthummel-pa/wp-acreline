@@ -20,7 +20,7 @@
         @endif
       </div>
     @else
-      <a href="{{ home_url('/') }}" class="brand" aria-label="{{ esc_attr($brand) }}">
+      <a href="{{ home_url('/') }}" class="brand">
         <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
           <rect width="48" height="48" rx="12" fill="var(--ink)"/>
           <path d="M24 10 L40 22 V38 H8 V22 Z" fill="var(--accent)"/>

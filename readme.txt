@@ -3,7 +3,7 @@ Contributors: matthummel
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.6.3
+Stable tag: 1.6.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, custom-colors, custom-logo, custom-menu, featured-images, footer-widgets, sticky-post, theme-options, threaded-comments, translation-ready
@@ -126,7 +126,7 @@ No. Sample inventory is concept data. There is no IDX/RETS feed.
 
 Free and Pro installs update from wp-admin (Dashboard → Updates). Pro updates need an active license, entered on the account screen under Appearance. You do not need a GitHub token. An expired license stops updates and support. The theme and its Pro features keep working.
 
-Author and concept-demo installs, before a product id is set, use Appearance → Update Theme. Fine-grained PAT: Contents: Read. Add Actions: Read and write only to trigger rebuilds. Repo: matthummel-pa/wp-acreline. See docs/FREEMIUS.md.
+Free installs with Freemius switched off use Appearance → Update Theme. Pro installs with Freemius switched off, such as the concept demo, need the Pro zip uploaded under Appearance → Themes. Fine-grained PAT: Contents: Read. Add Actions: Read and write only to trigger rebuilds. Repo: matthummel-pa/wp-acreline. See docs/FREEMIUS.md.
 
 = Where is the license screen? =
 
@@ -163,6 +163,15 @@ Original house mark and horizontal lockup (not NAR / HUD / MLS artwork):
 Upload your office logo under Customize → Site Identity. Colors: Forest sample ink #141210, paper #f5f4f1, accent #1f6b4a. Footer “Equal Housing Opportunity (concept)” is sample copy — use official artwork on a licensed office. See docs/marketplace/branding.html (Documentation/branding.html in the seller pack).
 
 == Changelog ==
+
+= 1.6.4 =
+* Fix: the Media Library opens again from image blocks in the page editor.
+* Fix: a new install keeps Menus, Widgets, Customize and Theme Settings under Appearance before you opt in or activate a license.
+* Fix: the free download no longer opens on a license key screen.
+* Fix: loading the demo content no longer deletes a "Sample Page" or "Hello world!" you have edited. Untouched ones go to the Trash.
+* Plain pages show their title, and plain pages and search results keep a side margin.
+* Readable contrast on step numbers, agent stats and Featured badges.
+* Blocks use block API version 3.
 
 = 1.6.3 =
 * New: Acreline Installer, a small plugin for hosts that reject the theme upload as too large. It downloads the free theme from GitHub on the server, so no upload limit applies.

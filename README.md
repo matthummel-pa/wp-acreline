@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/matthummel-pa/wp-acreline/releases/latest"><img alt="Version 1.6.3" src="https://img.shields.io/badge/version-1.6.3-155539?style=flat-square"></a>
+  <a href="https://github.com/matthummel-pa/wp-acreline/releases/latest"><img alt="Version 1.6.4" src="https://img.shields.io/badge/version-1.6.4-155539?style=flat-square"></a>
   <img alt="WordPress 6.6+" src="https://img.shields.io/badge/WordPress-6.6%2B-21759B?style=flat-square&logo=wordpress&logoColor=white">
   <img alt="PHP 8.3+" src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php&logoColor=white">
   <img alt="Sage 11" src="https://img.shields.io/badge/Sage-11-525DDC?style=flat-square">
@@ -57,7 +57,7 @@ Acreline is the first product theme in my Sage series, followed by [Walkridge](h
 | **Custom Gutenberg** | 32 server-rendered blocks (see [the block list](#custom-gutenberg-blocks)) · Block Generator (Pro) · Migrate to Blocks |
 | **Content model** | 3 post types (listing, agent, booking), mirrored in Acreline Core so content survives a theme switch |
 | **Quality gates** | Pint · WordPress Coding Standards (`wp-review` on changed lines, 0 errors on a full `phpcs` run) · PHPStan level 5 · Vite build on Node 20/22 · Pint on PHP 8.3/8.4/8.5 · `theme.json` validation |
-| **Ship** | Merge to `main` → GitHub Actions builds `acreline.zip`, `acreline-free.zip` and the install pack, publishes a numbered release `vX.Y.Z` and refreshes `theme-latest` |
+| **Ship** | Merge to `main` → GitHub Actions publishes a numbered release `free-vX.Y.Z` with `acreline-free.zip` and the installer, and refreshes `theme-latest`. Pro ships through Freemius |
 | **Ships as** | `acreline.zip` (compiled assets + production vendor), `acreline-free.zip`, optional `acreline-child.zip` and `acreline-core.zip`, HTML buyer docs |
 | **Built** | Ported to Sage 11 on 28 August 2026; 234 commits on 22 working days and 37 releases (1.0.0 → 1.6.0) by December 2026 |
 | **License** | [GPLv2 or later](LICENSE.md) · Sage and Acorn remain MIT |
@@ -153,7 +153,7 @@ Acreline has 32 server-rendered blocks: Home Hero (Ken Burns photo, mobile tilt)
 
 **Buyer tools.** Calculators, compare, saved listings, and the market snapshot are small JS modules and shortcodes — no external APIs, no accounts. SEO tags are native and defer to a plugin when one is active.
 
-**Ship.** Pull requests run Pint, `wp-review` (WordPress Coding Standards on changed lines), the Vite build on Node 20 and 22, Pint on PHP 8.3–8.5, and `theme.json` validation. Merging to `main` builds `acreline.zip`, `acreline-free.zip` and the install pack, publishes a numbered release for each new `Version`, and refreshes `theme-latest`. Buyer sites update from wp-admin.
+**Ship.** Pull requests run Pint, `wp-review` (WordPress Coding Standards on changed lines), the Vite build on Node 20 and 22, Pint on PHP 8.3–8.5, and `theme.json` validation. Merging to `main` publishes a numbered release for each new `Version` with `acreline-free.zip` and the installer, and refreshes `theme-latest`. Pro ships through Freemius. Buyer sites update from wp-admin.
 
 **Theme ↔ plugin split.** The plugin owns data that must outlive the theme; the theme owns pixels and settings.
 
@@ -181,6 +181,7 @@ Design tokens: Forest ink `#141210`, paper `#f5f4f1`, accent `#1f6b4a` (hover `#
 | 1.4.x | Listing data model (utilities, HOA, open house, tours, land fields), agent stats and designations, booking pipeline, compare / saved / recently viewed / nearby |
 | 1.5.0 – 1.5.9 | Eight color styles, top bar, typography controls, compliance section, hero motion with reduced-motion support, Theme Settings tabs, Support page |
 | 1.5.10 – 1.5.15 | Self-hosted fonts (no Google requests), sharp portrait hero crop on phones, footer widget contrast, booking REST hardening |
+| 1.6.4 | Media Library and Appearance menu fixes, block API version 3, recorded WordPress 7.2 test |
 | 1.6.3 | Acreline Installer plugin for hosts with small upload limits; theme zip trimmed from 16 to 14 MB |
 | 1.6.0 | Free + Pro on Freemius: Pro color styles, fonts, Block Generator and Theme Desk tickets behind one `acreline_is_pro()` gate; honest home schema; WordPress 7.2 |
 
@@ -249,8 +250,8 @@ Details: [`DEVELOPMENT.md`](DEVELOPMENT.md) (stack, file map, blocks, packaging,
 ## Deploy
 
 1. Bump `Version` in `style.css`, add the `CHANGELOG.md` and `readme.txt` entries, and merge the reviewed PR into `main`.
-2. [`deploy.yml`](.github/workflows/deploy.yml) runs Composer (no dev), `npm run build`, `bin/build-theme-zip.sh` and `bin/build-install-pack.sh`. For a new Version it publishes a numbered release [`vX.Y.Z`](https://github.com/matthummel-pa/wp-acreline/releases/latest) (marked Latest, notes from the CHANGELOG) with `acreline.zip`, `acreline-free.zip` and the install pack. Every push also refreshes [`theme-latest`](https://github.com/matthummel-pa/wp-acreline/releases/tag/theme-latest).
-3. Sites that update from GitHub see the new version under **Dashboard → Updates** (checked every six hours) and can turn on theme auto-updates. **Appearance → Update Theme** still installs `theme-latest` on demand with a read-only PAT (Customizer → GitHub or `KS_GITHUB_TOKEN`).
+2. [`deploy.yml`](.github/workflows/deploy.yml) runs Composer (no dev), `npm run build` and `bin/build-theme-zip.sh`. For a new Version it publishes a numbered release [`free-vX.Y.Z`](https://github.com/matthummel-pa/wp-acreline/releases/latest) (marked Latest, notes from the CHANGELOG) with `acreline-free.zip` and `acreline-installer.zip`, never the Pro zip. Every push also refreshes [`theme-latest`](https://github.com/matthummel-pa/wp-acreline/releases/tag/theme-latest).
+3. Sites on the free edition that update from GitHub see the new version under **Dashboard → Updates** (checked every six hours) and can turn on theme auto-updates. **Appearance → Update Theme** still installs `theme-latest` on demand with a read-only PAT (Customizer → GitHub or `KS_GITHUB_TOKEN`).
 4. Shop buyers update through Freemius once the Freemius product id is filled in; they need no GitHub token. A version reaches them after its zip is uploaded as a Freemius deployment ([`docs/FREEMIUS.md`](docs/FREEMIUS.md)).
 
 Updates never touch pages, posts, uploads, or settings.

@@ -100,34 +100,24 @@ function updater_latest_release(): ?array
 }
 
 /**
+ * The zip in a GitHub release that this site can install: the free edition.
+ *
+ * Releases carry no Pro zip since 1.6.4. A Pro install gets null, so GitHub never offers it
+ * the free edition or an older Pro build left on `theme-latest`.
+ *
  * @param  array<string, mixed>  $release
  * @return array<string, mixed>|null
  */
 function updater_release_zip_asset(array $release): ?array
 {
-    $byName = [];
+    if (is_file(get_template_directory().'/app/pro__premium_only/pro.php')) {
+        return null;
+    }
+
     foreach ($release['assets'] ?? [] as $asset) {
-        if (! is_array($asset)) {
-            continue;
+        if (is_array($asset) && strtolower((string) ($asset['name'] ?? '')) === 'acreline-free.zip') {
+            return $asset;
         }
-        $name = strtolower((string) ($asset['name'] ?? ''));
-        if (str_ends_with($name, '.zip')) {
-            $byName[$name] = $asset;
-        }
-    }
-
-    foreach (['acreline.zip', 'keystone-homes.zip'] as $prefer) {
-        if (isset($byName[$prefer])) {
-            return $byName[$prefer];
-        }
-    }
-
-    foreach ($byName as $name => $asset) {
-        if (preg_match('/^acreline-\d/', $name)) {
-            continue;
-        }
-
-        return $asset;
     }
 
     return null;
@@ -194,7 +184,7 @@ function updater_pull(): array
     $asset = updater_release_zip_asset($release);
     $apiUrl = is_array($asset) ? (string) ($asset['url'] ?? '') : '';
     if ($apiUrl === '') {
-        return [false, __('The latest release has no zip asset.', 'acreline')];
+        return [false, __('GitHub has no zip for this site. Releases carry the free edition only. Download Acreline Pro from your Freemius account and upload it under Appearance → Themes.', 'acreline')];
     }
 
     require_once ABSPATH.'wp-admin/includes/file.php';
@@ -390,6 +380,13 @@ function render_theme_updater_page(): void
         );
     }
 
+    if ($release && ! $asset) {
+        printf(
+            '<div class="notice notice-info inline"><p>%s</p></div>',
+            esc_html__('GitHub releases carry the free edition only. Download Acreline Pro from your Freemius account and upload it under Appearance → Themes.', 'acreline')
+        );
+    }
+
     if ($run) {
         if ($run['status'] !== 'completed') {
             $label = esc_html__('A GitHub build is running now…', 'acreline');
@@ -505,9 +502,12 @@ if (defined('WP_CLI') && WP_CLI) {
 }
 
 /**
- * Latest numbered release (tag v1.2.3) from GitHub, cached for six hours.
+ * Latest free release (tag free-v1.2.3) from GitHub, cached for six hours.
  *
- * deploy.yml publishes one release per theme Version (v1.6.0, v1.6.1, …) next to the rolling
+ * The prefix keeps the updater in Pro 1.6.0 to 1.6.3, which reads plain v1.2.3 tags, from
+ * replacing Pro with the free edition.
+ *
+ * deploy.yml publishes one release per theme Version next to the rolling
  * `theme-latest` build. Only numbered releases count as updates, so a rebuild with the same
  * Version never shows up as a new update.
  *
@@ -525,7 +525,7 @@ function updater_latest_version_release(bool $refresh = false): ?array
     $release = github_get('https://api.github.com/repos/'.rawurlencode($r['owner']).'/'.rawurlencode($r['repo']).'/releases/latest');
     $found = ['version' => '', 'package' => '', 'url' => ''];
     $tag = is_array($release) ? (string) ($release['tag_name'] ?? '') : '';
-    if (preg_match('/^v?(\d+\.\d+\.\d+)$/', $tag, $m) && empty($release['draft']) && empty($release['prerelease'])) {
+    if (preg_match('/^free-v(\d+\.\d+\.\d+)$/', $tag, $m) && empty($release['draft']) && empty($release['prerelease'])) {
         $asset = updater_release_zip_asset($release);
         $package = is_array($asset) ? (string) ($asset['browser_download_url'] ?? '') : '';
         if (str_starts_with($package, 'https://github.com/')) {

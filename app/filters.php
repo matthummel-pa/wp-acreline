@@ -33,3 +33,11 @@ add_filter('body_class', function (array $classes): array {
 
     return $classes;
 });
+
+/**
+ * Whether rendered HTML holds a real h1, in any letter case. Text inside comments doesn't count.
+ */
+function has_h1(string $html): bool
+{
+    return (new \WP_HTML_Tag_Processor($html))->next_tag(['tag_name' => 'H1']);
+}

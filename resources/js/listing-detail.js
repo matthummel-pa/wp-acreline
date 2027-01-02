@@ -97,7 +97,7 @@
       if(visible !== lastVisible){
         lastVisible = visible;
         stickyCta.classList.toggle("is-visible", visible);
-        stickyCta.setAttribute("aria-hidden", visible ? "false" : "true");
+        stickyCta.inert = !visible;
       }
     }
     window.addEventListener("scroll", onScroll, { passive:true });

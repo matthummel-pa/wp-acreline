@@ -134,7 +134,7 @@ Theme files and WordPress **content** are separate surfaces.
 
 | Surface | What lives there | How it updates |
 | --- | --- | --- |
-| **Theme** | Blade, PHP, CSS, JS, Gutenberg blocks | `git push main` → CI → `acreline.zip` on `theme-latest` release |
+| **Theme** | Blade, PHP, CSS, JS, Gutenberg blocks | `git push main` → CI → `acreline-free.zip` on the `theme-latest` release |
 | **Content** | Pages, block attributes, listings, agents, posts, Customizer mods | Lives in WordPress; editing theme files does **not** change live content |
 
 Pushing to `main` does **not** rewrite live pages, listings, or uploads. CI does **not** FTP to the host.
@@ -153,7 +153,7 @@ bin/build-marketplace-pack.sh   # same seller pack + SELLING.md (for Matt only)
 
 **Seller pack** (`dist-install/acreline-<version>.zip`): inner theme zip + `acreline-child/` + `acreline-core/` + `Documentation/` HTML hub. Buyers extract the outer zip; they upload only the inner `acreline.zip` in wp-admin.
 
-CI (`.github/workflows/deploy.yml`) runs these scripts and publishes both zips on the `theme-latest` release after every push to `main`.
+CI (`.github/workflows/deploy.yml`) publishes only `acreline-free.zip` and `acreline-installer.zip`. The theme zip and the seller pack hold Pro, so they never go on a GitHub release: the repository is public.
 
 ---
 
@@ -178,7 +178,7 @@ git push origin main
 # Wait for "Deploy theme zip" Actions workflow to finish
 ```
 
-Assets: `acreline.zip` and `acreline-<version>.zip` on the `theme-latest` GitHub release.
+Assets: `acreline-free.zip` and `acreline-installer.zip` on the `theme-latest` GitHub release. A host running Pro is not offered them: build `acreline.zip` or download it from Freemius, and upload it under Appearance → Themes.
 
 ### Install on the host
 
