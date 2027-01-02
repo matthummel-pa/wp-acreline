@@ -197,7 +197,7 @@ await Promise.all([fronts, editor('blocks'), editor('patterns')]);
   const page = await open(admin);
   await page.goto(`${base}/wp-admin/themes.php`);
   const links = await page.evaluate(() => [...document.querySelectorAll('#menu-appearance .wp-submenu a')].map((a) => a.getAttribute('href')));
-  check('admin: Appearance lists its screens', ['themes.php', 'nav-menus.php', 'widgets.php', 'customize.php', 'themes.php?page=acreline-settings'].every((h) => links.some((l) => l.startsWith(h))), links);
+  check('admin: Appearance lists its screens', links.includes('themes.php') && ['nav-menus.php', 'widgets.php', 'customize.php', 'themes.php?page=acreline-settings'].every((h) => links.some((l) => l.startsWith(h))), links);
   await page.close();
 }
 

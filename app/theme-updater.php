@@ -502,9 +502,12 @@ if (defined('WP_CLI') && WP_CLI) {
 }
 
 /**
- * Latest numbered release (tag v1.2.3) from GitHub, cached for six hours.
+ * Latest free release (tag free-v1.2.3) from GitHub, cached for six hours.
  *
- * deploy.yml publishes one release per theme Version (v1.6.0, v1.6.1, …) next to the rolling
+ * The prefix keeps the updater in Pro 1.6.0 to 1.6.3, which reads plain v1.2.3 tags, from
+ * replacing Pro with the free edition.
+ *
+ * deploy.yml publishes one release per theme Version next to the rolling
  * `theme-latest` build. Only numbered releases count as updates, so a rebuild with the same
  * Version never shows up as a new update.
  *
@@ -522,7 +525,7 @@ function updater_latest_version_release(bool $refresh = false): ?array
     $release = github_get('https://api.github.com/repos/'.rawurlencode($r['owner']).'/'.rawurlencode($r['repo']).'/releases/latest');
     $found = ['version' => '', 'package' => '', 'url' => ''];
     $tag = is_array($release) ? (string) ($release['tag_name'] ?? '') : '';
-    if (preg_match('/^v?(\d+\.\d+\.\d+)$/', $tag, $m) && empty($release['draft']) && empty($release['prerelease'])) {
+    if (preg_match('/^free-v(\d+\.\d+\.\d+)$/', $tag, $m) && empty($release['draft']) && empty($release['prerelease'])) {
         $asset = updater_release_zip_asset($release);
         $package = is_array($asset) ? (string) ($asset['browser_download_url'] ?? '') : '';
         if (str_starts_with($package, 'https://github.com/')) {

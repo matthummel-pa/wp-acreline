@@ -126,6 +126,8 @@ This repo cannot create the product. In the Freemius dashboard:
 3. `.github/workflows/release-freemius.yml` builds `dist-theme/acreline.zip` (Pro) and `dist-theme/acreline-free.zip` and, on a tag, attaches the free one to the GitHub Release and uploads the Pro zip to Freemius as **pending**. Freemius generates its own free version from that upload. Actions → Release (GitHub + Freemius) → Run workflow is a dry run: it builds and checks the zip and does not publish.
 4. In Freemius → **Deployment**, download both the free and Pro versions Freemius generated, install each on a staging site, check the free one has no Block Generator and only three color styles, then set the release mode to **Released** (or **Beta**).
 
+GitHub releases are tagged `free-vX.Y.Z`, not `vX.Y.Z`. The updater in 1.6.0 to 1.6.3 offers any `vX.Y.Z` release marked Latest, so a free zip there would replace Pro. For the same reason, keep the old `acreline.zip` on `theme-latest` while any Pro copy of 1.6.3 or older is in use: without it, **Update Theme** in those versions installs the free zip.
+
 `release.yml` (manual version bump) is separate. Prefer the tag above once `style.css` and `readme.txt` already match.
 
 ## Local testing

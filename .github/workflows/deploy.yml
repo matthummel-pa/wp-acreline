@@ -71,7 +71,9 @@ jobs:
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           # One numbered release per Version. A push that keeps the same Version only refreshes theme-latest.
-          if gh api "repos/${{ github.repository }}/git/ref/tags/v$VERSION" >/dev/null 2>&1; then
+          # The tag is free-vX.Y.Z, not vX.Y.Z: the updater in Pro 1.6.0 to 1.6.3 offers any vX.Y.Z release
+          # marked Latest, so it would replace Pro with the free edition. It ignores free-v tags.
+          if gh api "repos/${{ github.repository }}/git/ref/tags/free-v$VERSION" >/dev/null 2>&1; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
           else
             echo "exists=false" >> "$GITHUB_OUTPUT"
@@ -80,11 +82,11 @@ jobs:
           awk -v v="## $VERSION" '$0==v{on=1;next} /^## /{if(on)exit} on' CHANGELOG.md > release-notes.md
           [ -s release-notes.md ] || echo "Acreline $VERSION" > release-notes.md
 
-      - name: Publish numbered release (v${{ steps.version.outputs.version }})
+      - name: Publish numbered release (free-v${{ steps.version.outputs.version }})
         if: steps.version.outputs.exists == 'false'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ steps.version.outputs.version }}
+          tag_name: free-v${{ steps.version.outputs.version }}
           name: Acreline ${{ steps.version.outputs.version }}
           body_path: release-notes.md
           files: |

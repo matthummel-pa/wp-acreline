@@ -109,6 +109,11 @@ jobs:
         if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@v2
         with:
+          # Same release deploy.yml made. Never a release on the vX.Y.Z tag: the updater in
+          # Pro 1.6.0 to 1.6.3 would offer its free zip to a Pro site.
+          tag_name: free-${{ github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
           files: |
             dist-theme/acreline-free.zip
             dist-theme/acreline-demo-bar.zip
@@ -148,5 +153,5 @@ jobs:
           {
             echo "### Dry run: nothing was published"
             echo
-            echo "The Pro and free zips built and passed their checks. A tag push would attach both to a GitHub Release and upload the Pro zip to Freemius as pending."
+            echo "The Pro and free zips built and passed their checks. A tag push would attach the free zip to the GitHub Release and upload the Pro zip to Freemius as pending."
           } >> "$GITHUB_STEP_SUMMARY"
