@@ -1,4 +1,5 @@
-# Tag push: build acreline.zip (Pro) and acreline-free.zip, attach both to the GitHub Release,
+# Tag push: build acreline.zip (Pro) and acreline-free.zip, attach only the free zip to the
+# GitHub Release (the repository is public),
 # and upload the Pro zip to Freemius as a pending version. Freemius generates its own free
 # version from that upload by stripping every __premium_only path. Nobody sees the release
 # until its mode is Released (or Beta) in Developer Dashboard → Deployment.
@@ -6,7 +7,7 @@
 # The tag must match Version: in style.css (v1.5.11 for Version 1.5.11).
 #
 # Setup (docs/FREEMIUS.md): repository secret FREEMIUS_API_TOKEN and repository variable
-# FREEMIUS_PRODUCT_ID. Without them the job still attaches the zip and skips the upload.
+# FREEMIUS_PRODUCT_ID. Without them the job still attaches the free zip and skips the upload.
 #
 # Manual run (Actions → Release (GitHub + Freemius) → Run workflow) builds and checks the zip
 # and publishes nothing.
@@ -109,7 +110,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist-theme/acreline.zip
             dist-theme/acreline-free.zip
             dist-theme/acreline-demo-bar.zip
           fail_on_unmatched_files: true
@@ -122,7 +122,7 @@ jobs:
           FREEMIUS_PRODUCT_ID: ${{ vars.FREEMIUS_PRODUCT_ID }}
         run: |
           if [[ -z "$FREEMIUS_API_TOKEN" || -z "$FREEMIUS_PRODUCT_ID" ]]; then
-            echo "::warning title=Freemius upload skipped::FREEMIUS_API_TOKEN (secret) or FREEMIUS_PRODUCT_ID (variable) is not set, so this version was NOT uploaded to Freemius. The GitHub Release still has the zip."
+            echo "::warning title=Freemius upload skipped::FREEMIUS_API_TOKEN (secret) or FREEMIUS_PRODUCT_ID (variable) is not set, so this version was NOT uploaded to Freemius. The GitHub Release has only the free zip, so nobody has the Pro build yet."
             {
               echo "### Freemius upload skipped"
               echo

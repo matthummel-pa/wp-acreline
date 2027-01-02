@@ -42,13 +42,22 @@ jobs:
       - name: Pack WordPress theme zip
         run: bash bin/build-theme-zip.sh
 
-      - name: Pack general install zip (seller / regular host)
-        run: SKIP_THEME_BUILD=1 bash bin/build-install-pack.sh
-
       - name: Pack installer plugin (hosts with a small upload limit)
         run: |
           bash bin/pack-installer.sh
           unzip -Z1 dist-theme/acreline-installer.zip | grep -qx 'acreline-installer/acreline-installer.php'
+
+      # The repository is public, so these are the only files that may be published.
+      # acreline.zip and the install pack hold Pro. Pro goes to buyers through Freemius.
+      - name: Published zips hold no Pro code
+        run: |
+          listing="$(unzip -Z1 dist-theme/acreline-free.zip)"
+          grep -qx 'acreline/style.css' <<<"$listing"
+          if grep '__premium_only' <<<"$listing" | grep -v '^acreline/vendor/'; then
+            echo "::error::acreline-free.zip contains Pro files" >&2
+            exit 1
+          fi
+          unzip -p dist-theme/acreline-free.zip acreline/functions.php | grep -q "'is_premium' => false,"
 
       - name: Read theme version
         id: version
@@ -79,10 +88,8 @@ jobs:
           name: Acreline ${{ steps.version.outputs.version }}
           body_path: release-notes.md
           files: |
-            dist-theme/acreline.zip
             dist-theme/acreline-free.zip
             dist-theme/acreline-installer.zip
-            dist-install/acreline-*.zip
           fail_on_unmatched_files: true
           make_latest: true
           target_commitish: ${{ github.sha }}
@@ -96,15 +103,12 @@ jobs:
             Built Sage theme (Composer vendor + Vite `public/build`).
             Commit: ${{ github.sha }}
 
-            Regular WordPress install: download `acreline-*.zip`, extract it, then Appearance → Themes → Upload Theme and choose the inner `acreline.zip`.
-            Host update: Appearance → Update Theme (theme zip only).
-            Free edition: `acreline-free.zip` (no Pro code). The shop's "Download free" button links here.
+            Free edition: `acreline-free.zip`. Upload it under Appearance → Themes → Add New → Upload Theme. The shop's "Download free" button links here.
+            Acreline Pro is not on GitHub. Buyers download it from Freemius.
             Upload limit too small? `acreline-installer.zip` is a small plugin that installs `acreline-free.zip` server to server.
           files: |
-            dist-theme/acreline.zip
             dist-theme/acreline-free.zip
             dist-theme/acreline-installer.zip
-            dist-install/acreline-*.zip
           fail_on_unmatched_files: true
           # The numbered release stays "Latest": sites read releases/latest to find updates.
           make_latest: false
@@ -113,6 +117,6 @@ jobs:
       - name: Upload zip artifact
         uses: actions/upload-artifact@v4
         with:
-          name: acreline-theme
-          path: dist-theme/acreline.zip
+          name: acreline-free
+          path: dist-theme/acreline-free.zip
           if-no-files-found: error
